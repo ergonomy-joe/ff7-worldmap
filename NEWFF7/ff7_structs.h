@@ -9,20 +9,10 @@
 //====---- ----====
 typedef union {
 	struct {
-		unsigned char r,g,b,a;
-	} c;
-	unsigned int rgba;
-} tRGBA;
-
-typedef union {
-	struct {
 		unsigned char b,g,r,a;
 	} c;
 	unsigned int bgra;
 } tBGRA;
-
-//tRGBA rgba = {rr, gg, bb};
-//#define tRGBA_init(rgba,rr,gg,bb) ((rgba).c.r = (rr), (rgba).c.g = (gg), (rgba).c.b = (bb), memset(&((rgba).c.a), 0, 1))
 
 //tBGRA bgra = {bb, gg, rr};
 #define tBGRA_init(bgra,bb,gg,rr) ((bgra).c.b = (bb), (bgra).c.g = (gg), (bgra).c.r = (rr), memset(&((bgra).c.a), 0, 1))
@@ -34,81 +24,24 @@ struct fBGRA {
 typedef char t_string_20[0x20];//for scripts?
 
 struct tVECTOR_F4 {//size 0x10
-#if 1
 	/*00*/float x;
 	/*04*/float y;
 	/*08*/float z;
 	/*0c*/float w;
-#else	//devel
-	/*00*/union {
-		float f_00;
-		float x;
-	};
-	/*04*/union {
-		float f_04;
-		float y;
-	};
-	/*08*/union {
-		float f_08;
-		float z;
-	};
-	/*0c*/union {
-		float f_0c;
-		float w;
-	};
-#endif
 };
 
 struct VECTOR {//size 0x10
-#if 1
 	/*00*/int vx;
 	/*04*/int vy;
 	/*08*/int vz;
 	/*0c*/int pad;
-#else	//devel
-	/*00*/union {
-		int f_00;
-		int vx;
-	};
-	/*04*/union {
-		int f_04;
-		int vy;
-	};
-	/*08*/union {
-		int f_08;
-		int vz;
-	};
-	/*0c*/union {
-		int f_0c;
-		int pad;
-	};
-#endif
 };
 
 struct SVECTOR {//size 8
-#if 1
 	/*00*/short vx;
 	/*02*/short vy;
 	/*04*/short vz;
 	/*06*/short pad;
-#else	//devel
-	/*00*/union {
-		short f_00;
-		short vx;
-	};
-	/*02*/union {
-		short f_02;
-		short vy;
-	};
-	/*04*/union {
-		short f_04;
-		short vz;
-	};
-	/*06*/union {
-		short f_06;
-		short pad;
-	};
-#endif
 };
 
 //SVECTOR sv = {x, y, z};
@@ -118,21 +51,14 @@ struct SVECTOR {//size 8
 
 #pragma pack(1)
 struct MATRIX {//size 0x1e
-#if 1
 	/*00*/short m[3][3];/*3x3 rotation matrix*/
 	/*12*/int t[3];/*transfer vector*/
-#else	//devel
-	/*00*/union {
-		short f_00[3][3];
-		short m[3][3];
-	};
-	/*12*/union {
-		int f_12[3];
-		int t[3];
-	};
-#endif
 };
 #pragma pack()
+
+struct CVECTOR {
+	unsigned char r,g,b,cd;
+};
 
 struct tBlendModeInfo {//size 0x24
 	/*00*/int __00;//unused flag?
@@ -143,7 +69,7 @@ struct tBlendModeInfo {//size 0x24
 	/*14*/D3DBLEND dwDstBlend;
 	/*18*/int dwDestBlendCaps;
 	/*1c*/int f_1c;//STIPPLED option?
-	/*20*/int f_20;//goest to "struct tRenderState::f_60"
+	/*20*/int f_20_unused;//goest to "struct tRenderState::f_60"
 };
 
 //gl_code driver?
@@ -341,9 +267,9 @@ struct t_polygon_TriangleInfo {//size 0x18
 struct t_dx_sfx_84 {//size 0x84
 	/*00*/struct t_dx_sfx_e0 *f_00;
 	/*04*/int dwPolygonType;
-	/*08*/int f_08;//[unused?]
+	/*08*/int f_08_unused;//[unused?]
 	/*0c*/D3DVECTOR f_0c[4];
-	/*3c*/struct { float f_00,f_04; } f_3c[4];//texcoords
+	/*3c*/struct { float fU,fV; } f_3c[4];//texcoords
 	/*5c*/tBGRA f_5c[4];//colors
 	/*6c*/float f_6c[4];
 	/*7c*/void *f_7c;
@@ -458,7 +384,7 @@ struct tRenderState {//size 0x64
 	/*54*/char __54[4];
 	/*58*/int *f_58;
 	/*5c*/int dwBlendAlpha;
-	/*60*/int f_60;//[unused]set only?
+	/*60*/int f_60_unused;//[unused]set only?
 };
 
 //D3DTLVERTEX?D3DLVERTEX?
@@ -595,26 +521,26 @@ struct t_g_drv_LockedVertexBuffer {//size 0x24
 	/*20*/struct tTextureObj *f_20;
 };
 
-#define SWRENDERFLAG_00000001 0x00000001
-#define SWRENDERFLAG_00000002 0x00000002
+#define SWRENDERFLAG_00 BIT(0)
+#define SWRENDERFLAG_01 BIT(1)
 //
 //-- [aligned quad:texture x1] --
-#define SWRENDERFLAG_00000020 0x00000020
+#define SWRENDERFLAG_05 BIT(5)
 //-- [aligned quad:texture x2] --
-#define SWRENDERFLAG_00000040 0x00000040
+#define SWRENDERFLAG_06 BIT(6)
 //-- [aligned quad:texture arbitrary] --
-#define SWRENDERFLAG_00000080 0x00000080
+#define SWRENDERFLAG_07 BIT(7)
 //
-#define SWRENDERFLAG_00000400 0x00000400
-#define SWRENDERFLAG_00000800 0x00000800
+#define SWRENDERFLAG_10 BIT(10)
+#define SWRENDERFLAG_11 BIT(11)
 //
-#define SWRENDERFLAG_00004000 0x00004000
-#define SWRENDERFLAG_00008000 0x00008000
-#define SWRENDERFLAG_00010000 0x00010000
+#define SWRENDERFLAG_14 BIT(14)
+#define SWRENDERFLAG_15 BIT(15)
+#define SWRENDERFLAG_16 BIT(16)
 //
-#define SWRENDERFLAG_00100000 0x00100000
+#define SWRENDERFLAG_20 BIT(20)
 //
-#define SWRENDERFLAG_01000000 0x01000000
+#define SWRENDERFLAG_24 BIT(24)
 
 struct tPolygonInfo {//size 0xb0
 	/*00*/int dwActive;
@@ -709,46 +635,26 @@ struct t_dx_sfx_70 {//size 0x70
 	/*6c*/struct t_aa0 *f_6c;
 };
 
-//"TF2D.P"
-#define DX_SFX_TYPE_00 0x00
-//"TF3D.P"
-#define DX_SFX_TYPE_01 0x01
-//"TG2D.P"
-#define DX_SFX_TYPE_02 0x02
-//"TG3D.P"
-#define DX_SFX_TYPE_03 0x03
-//"T2D.P"
-#define DX_SFX_TYPE_04 0x04
-//"T3D.P"
-#define DX_SFX_TYPE_05 0x05
-//"TGT2D.P"
-#define DX_SFX_TYPE_06 0x06
-//"TGT3D.P"
-#define DX_SFX_TYPE_07 0x07
-//"SF2D.P"
-#define DX_SFX_TYPE_08 0x08
-//"SF3D.P"
-#define DX_SFX_TYPE_09 0x09
-//"SG2D.P"
-#define DX_SFX_TYPE_0A 0x0a
-//"SG3D.P"
-#define DX_SFX_TYPE_0B 0x0b
-//"S2D.P"
-#define DX_SFX_TYPE_0C 0x0c
-//"S3D.P"
-#define DX_SFX_TYPE_0D 0x0d
-//"SGT2D.P"
-#define DX_SFX_TYPE_0E 0x0e
-//"SGT3D.P"
-#define DX_SFX_TYPE_0F 0x0f
-//unused?
-#define DX_SFX_TYPE_10 0x10
-//variation on DX_SFX_TYPE_0C
-#define DX_SFX_TYPE_11 0x11
-//line flat
-#define DX_SFX_TYPE_12 0x12
-//line gouraud
-#define DX_SFX_TYPE_13 0x13
+#define DX_SFX_TYPE_00 0x00	//"TF2D.P"
+#define DX_SFX_TYPE_01 0x01	//"TF3D.P"
+#define DX_SFX_TYPE_02 0x02	//"TG2D.P"
+#define DX_SFX_TYPE_03 0x03	//"TG3D.P"
+#define DX_SFX_TYPE_04 0x04	//"T2D.P"
+#define DX_SFX_TYPE_05 0x05	//"T3D.P"
+#define DX_SFX_TYPE_06 0x06	//"TGT2D.P"
+#define DX_SFX_TYPE_07 0x07	//"TGT3D.P"
+#define DX_SFX_TYPE_08 0x08	//"SF2D.P"
+#define DX_SFX_TYPE_09 0x09	//"SF3D.P"
+#define DX_SFX_TYPE_0A 0x0a	//"SG2D.P"
+#define DX_SFX_TYPE_0B 0x0b	//"SG3D.P"
+#define DX_SFX_TYPE_0C 0x0c	//"S2D.P"
+#define DX_SFX_TYPE_0D 0x0d	//"S3D.P"
+#define DX_SFX_TYPE_0E 0x0e	//"SGT2D.P"
+#define DX_SFX_TYPE_0F 0x0f	//"SGT3D.P"
+#define DX_SFX_TYPE_10 0x10	//unused?
+#define DX_SFX_TYPE_11 0x11	//variation on DX_SFX_TYPE_0C
+#define DX_SFX_TYPE_12 0x12	//line flat
+#define DX_SFX_TYPE_13 0x13	//line gouraud
 
 struct t_dx_sfx_e0 {//size 0xe0
 	/*00*/int dwPolygonType;//polygon type?0x00~0x11
@@ -1473,15 +1379,16 @@ struct t_rsd_0c {//size 0xc
 	/*08*/struct t_plytopd_RSD *f_08;
 };
 
+//[for condor]
 struct tInfoListOfRSD {//size 0x10
-	/*00*/int f_00;
-	/*04*/int f_04;
-	/*08*/int f_08;//# of objects?
+	/*00*/int f_00;//direct read from filesystem?
+	/*04*/int f_04;//path related flag?
+	/*08*/int dwRSDCount;//# of objects?
 	/*0c*/const char **f_0c;
 };
 
 struct tListOfRSD {//size 8
-	/*00*/int f_00;
+	/*00*/int dwRSDCount;
 	/*04*/struct t_rsd_0c **f_04;
 };
 
@@ -1504,45 +1411,45 @@ struct t_rsd_unused_10 {//size 0x10
 struct tScreenInfo {//size 0x24
 	/*00*/int dwSWRenderer;//D_00E3BA68/D_00CFF1D8//D_00C60930
 	/*04*/int dwGrMode;//D_00E3BA6C//D_00CFF1DC//D_00C60934
-	/*08*/int f_08,f_0c,f_10,f_14;//viewport?//D_00E3BA70//D_00CFF1E0//D_00C60938
+	/*08*/int dwX,dwY,dwWidth,dwHeight;//viewport//D_00E3BA70//D_00CFF1E0//D_00C60938
 	/*18*/int f_18;//ratio for hires/lores//D_00E3BA80//D_00CFF1F0//D_00C60948
 	/*1c*/int dwScrXOfs,dwScrYOfs;//D_00E3BA84//D_00CFF1F4//D_00C6094C
 };
 
-#define RSD_00000001 0x00000001
-#define RSD_00000002 0x00000002
-#define RSD_00000004 0x00000004
-//0x00000008
-#define RSD_00000010 0x00000010
-#define RSD_00000020 0x00000020
-//0x00000040
-//0x00000080
-//0x00000100
-#define RSD_00000200 0x00000200
-#define RSD_00000400 0x00000400
-#define RSD_00000800 0x00000800
-//0x00001000
-#define RSD_00002000 0x00002000
-#define RSD_00004000 0x00004000
-//0x00008000
-//0x00010000
-#define RSD_00020000 0x00020000
-//0x00040000
-//0x00080000
-#define RSD_00100000 0x00100000
-#define RSD_00200000 0x00200000
-//0x00400000
-//0x00800000
-//0x01000000
-#define RSD_02000000 0x02000000
-//0x04000000
-#define RSD_08000000 0x08000000
-#define RSD_10000000 0x10000000
-#define RSD_20000000 0x20000000
+#define RSD_00 BIT(0)
+#define RSD_01 BIT(1)
+#define RSD_02 BIT(2)
+//BIT(3)
+#define RSD_04 BIT(4)
+#define RSD_05 BIT(5)
+//BIT(6)
+//BIT(7)
+//BIT(8)
+#define RSD_09 BIT(9)
+#define RSD_10 BIT(10)
+#define RSD_11 BIT(11)
+//BIT(12)
+#define RSD_13 BIT(13)
+#define RSD_14 BIT(14)
+//BIT(15)
+//BIT(16)
+#define RSD_17 BIT(17)
+//BIT(18)
+//BIT(19)
+#define RSD_20 BIT(20)
+#define RSD_21 BIT(21)
+//BIT(22)
+//BIT(23)
+//BIT(24)
+#define RSD_25 BIT(25)
+//BIT(26)
+#define RSD_27 BIT(27)
+#define RSD_28 BIT(28)
+#define RSD_29 BIT(29)
 
 struct t_rsd_74 {//size 0x74
 	/*00*/int dwRSDFlags;
-	/*04*/int f_04;
+	/*04*/int dwActive;
 	/*08*/int dwUsePSXResources;
 	/*0c*/int f_0c;
 	/*10*/int f_10;//some matrix attribute(0:none,1:???,2:???)?
@@ -1565,7 +1472,7 @@ struct t_rsd_74 {//size 0x74
 	/*70*/int f_70;//property mask(copied to "struct tPolygonInfo::dwSWRenderFlags")
 };
 
-#define t_rsd_74_init(obj,f) (obj).dwRSDFlags = (f); memset(&((obj).f_04), 0, sizeof(struct t_rsd_74) - 4);
+#define t_rsd_74_init(obj,f) (obj).dwRSDFlags = (f); memset(&((obj).dwActive), 0, sizeof(struct t_rsd_74) - 4);
 
 //====---- from token.cpp ----====
 struct t_token_14 {//size 0x14
@@ -1649,6 +1556,11 @@ struct t_script_DialogInfo_30 {//size 0x30
 	/*2e*/short f_2e;//0CFF5E6
 };
 //====---- ----====
+//for screen capture
+struct tSomeRectW {//size 8
+	short wX,wY,wWidth,wHeight;
+};
+
 struct t_swirl_118 {
 	/*000*/int f_000;
 	/*004*/struct t_rsd_0c *f_004;
@@ -1692,7 +1604,7 @@ struct t_shp_SPT_Header {//size 8
 	/*00*/unsigned char bMagic;//0x23
 	/*01*/unsigned char bVersion;//0x10 or 0x20
 	/*02*/unsigned char __02[2];//padding
-	/*04*/int f_04;//dwCount or dwFrameCount
+	/*04*/int dwFrameCount;
 };
 
 struct t_shp_Frame_Info {//size 4
@@ -1790,5 +1702,20 @@ struct t_render_local_2c {//size 0x2c
 	/*1c*/struct t_file_10 sLocator;
 };
 //====---- ----====
+struct t_psxgraph_CLUT {//size 0x14
+	/*00*/int dwClutX;
+	/*04*/int dwClutY;
+	/*08*/int f_08;//tpage related
+	/*0c*/int f_0c;//tpage related
+	/*10*/int dwPalette;
+};
+
+//used by Condor, Chocobo
+struct tDDrawForFF7 {
+	/*00*/int f_00;//0=RGB565,1=...
+	/*04*/unsigned dwRedMask,dwGreenMask,dwBlueMask;
+	/*10*/LPDIRECTDRAW lpDD;
+	/*14*/LPDIRECTDRAWSURFACE f_14[2];
+};
 
 #endif

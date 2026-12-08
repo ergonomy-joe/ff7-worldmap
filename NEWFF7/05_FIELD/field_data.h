@@ -25,57 +25,32 @@ struct t_ad_bk_AxisShakeInfo {//size 0xe
 	/*0c*/short wPhase;
 };
 
-//map jump
-#define FIELD_EVENT_01 0x01
-//battle
-#define FIELD_EVENT_02 0x02
-//prepare movie
-#define FIELD_EVENT_03 0x03
-//movie
-#define FIELD_EVENT_04 0x04
-//ending sequence?
-#define FIELD_EVENT_05 0x05
-//"please enter a name"
-#define FIELD_EVENT_06 0x06
-//"please make a party of three"
-#define FIELD_EVENT_07 0x07
-//"shops"
-#define FIELD_EVENT_08 0x08
-//tutorial
-#define FIELD_EVENT_09 0x09
-//ending sequence[from world map]?
-#define FIELD_EVENT_0A 0x0a
-
-//minigame
-#define FIELD_EVENT_0C 0x0c
-//disk change screen
-#define FIELD_EVENT_0D 0x0d
-//open save menu?
-#define FIELD_EVENT_0E 0x0e
-//Yuffie steals materias?
-#define FIELD_EVENT_0F 0x0f
-//get back materia stolen by Yuffie?
-#define FIELD_EVENT_10 0x10
-//chara stuff-->party stuff
-#define FIELD_EVENT_11 0x11
-//(backup some information to D_00DBFD38.f_0a9c)
-#define FIELD_EVENT_12 0x12
-//(restore some information from D_00DBFD38.f_0a9c)
-#define FIELD_EVENT_13 0x13
+#define FIELD_EVENT_01 0x01	//map jump
+#define FIELD_EVENT_02 0x02	//battle
+#define FIELD_EVENT_03 0x03	//prepare movie
+#define FIELD_EVENT_04 0x04	//movie
+#define FIELD_EVENT_05 0x05	//ending sequence?
+#define FIELD_EVENT_06 0x06	//"please enter a name"
+#define FIELD_EVENT_07 0x07	//"please make a party of three"
+#define FIELD_EVENT_08 0x08	//"shops"
+#define FIELD_EVENT_09 0x09	//tutorial
+#define FIELD_EVENT_0A 0x0a	//ending sequence[from world map]?
 //
+#define FIELD_EVENT_0C 0x0c	//minigame
+#define FIELD_EVENT_0D 0x0d	//disk change screen
+#define FIELD_EVENT_0E 0x0e	//open save menu?
+#define FIELD_EVENT_0F 0x0f	//Yuffie steals materias?
+#define FIELD_EVENT_10 0x10	//get back materia stolen by Yuffie?
+#define FIELD_EVENT_11 0x11	//chara stuff-->party stuff
+#define FIELD_EVENT_12 0x12	//(backup some information to D_00DBFD38.f_0a9c)
+#define FIELD_EVENT_13 0x13	//(restore some information from D_00DBFD38.f_0a9c)
 #define FIELD_EVENT_14 0x14
-//compute HPs after highway?
-#define FIELD_EVENT_15 0x15
-//has all materias of type?
-#define FIELD_EVENT_16 0x16
-//get "MASTER ..." materia?
-#define FIELD_EVENT_17 0x17
-//
+#define FIELD_EVENT_15 0x15	//compute HPs after highway?
+#define FIELD_EVENT_16 0x16	//has all materias of type?
+#define FIELD_EVENT_17 0x17	//get "MASTER ..." materia?
 #define FIELD_EVENT_18 0x18
-//
 #define FIELD_EVENT_19 0x19
-//game over
-#define FIELD_EVENT_1A 0x1a
+#define FIELD_EVENT_1A 0x1a	//game over
 
 struct t_main_infos {//size 0x132?
 	/*00*/char f_00;//0CC0D88
@@ -296,15 +271,6 @@ struct t_local_field_RaindropInfo {//size 0x18
 	/*16*/short wActive;//0CC0EDE
 };
 
-//struct t_local_script_yyy
-struct t_local_field_Raindrop {//size 0x12
-	/*00*/struct t_dx_sfx_e0 *f_00;
-	/*04*/char f_04,f_05,f_06;//set but never read//0CFFEE4,0CFFEE5,0CFFEE6
-	/*07*/char __07[3];
-	/*0a*/short wX0,wY0;//0CFFEEA,0CFFEEC
-	/*0e*/short wX1,wY1;//0CFFEEE/0CFFEF0
-};
-
 //struct t_ad_data___1
 struct t_ad_data_CAM_info {//size 0x28
 	//-- matrix --
@@ -415,7 +381,7 @@ struct t_adimage_temp_10 {//size 0x10
 	/*00*/int f_00;//some index?//0CFF768
 	/*04*/unsigned short f_04;//z?depth?//0CFF76C
 	/*06*/short wX,wY;//[unused]?//0CFF76E/0CFF770
-	/*0a*/char __0a[0x10 - 0x0a];//0CFF772
+	/*0a*/char __0a[6];//0CFF772
 };
 
 struct t_ad_data_40c {//size 0x40c
@@ -527,6 +493,17 @@ struct t_ad_obj_14 {//size 0x14
 	/*0c*/char *f_0c;
 	/*10*/char *f_10;
 };
+
+struct t_ad_data_0c_unused {//xc
+	/*00*/LPDIRECTDRAWSURFACE f_00;
+	/*04*/void *f_04;
+	/*08*/short f_08,f_0a;
+};
+
+struct t_ad_data_06 {//6
+	/*00*/unsigned short wWidth,wHeight;
+	/*04*/unsigned short wTileCount;
+};
 ////////////////////////////////////////
 //-- C_0060B260.cpp --
 extern void C_0060B2C6(void);//field:check random encounter?
@@ -534,6 +511,7 @@ extern int C_0060B9D0(const char *);//load ".ate" file?
 extern void C_0060BACF(struct t_main_88 *);//"Init Event!"?
 extern void C_0060BB58(void);
 //-- C_0060B9D0.cpp --
+extern void C_0060BB9B(void);//field:reset some script parameters?
 extern void C_0060D4C5(struct t_aa0 *, struct t_rsd_74 *);//from script engine?
 extern void C_0060D4F3(void);//manage 2d infos(hand, arrows)?
 extern void C_0060D549(void);//manage 2d infos(hand, arrows)[flag only]?
@@ -820,6 +798,7 @@ extern int   D_00CC0D80;
 extern short D_00CC0D84;//some previous game state
 extern struct t_main_infos D_00CC0D88;
 extern short D_00CC0EC0[];
+extern struct t_local_field_RaindropInfo D_00CC0EC8[/*0x40*/];
 extern short D_00CC14C8[];
 extern unsigned char D_00CC14D0[/*0x100*/];//variable address space(1)
 extern short D_00CC15D0;
@@ -853,14 +832,17 @@ extern short D_00CC1638;
 extern int   D_00CC1644;
 extern int   D_00CC1648;
 extern char  D_00CC164C;//unsigned?
-extern unsigned char  D_00CC1650;
-extern short D_00CC1654;
+//-- --
+//extern unsigned char  D_00CC1650;
+//extern short D_00CC1654;
 extern unsigned char  D_00CC1658;//unsigned?
 extern unsigned char  D_00CC165C;
 extern unsigned char  D_00CC1660;
 extern unsigned char  D_00CC1664;//unsigned?
 extern unsigned short D_00CC1668;//unsigned?
+//-- --
 extern struct t_main_88 D_00CC1670[];
+//-- --
 extern char D_00CC1EF0[];//TODO
 //extern int D_00CC1F70;//TODO
 extern struct t_field_x_18 D_00CC1F70[/*0x20*/];
@@ -899,6 +881,7 @@ extern int D_00CFF28C;
 extern int D_00CFF290;
 extern int D_00CFF294;
 extern int D_00CFF2AC;
+//-- --
 extern char D_00CFF2B0[];
 extern struct MATRIX D_00CFF3B0;
 extern struct MATRIX D_00CFF3D8;
@@ -919,11 +902,11 @@ extern struct t_ad_bk_4 *D_00CFF460;
 extern unsigned short D_00CFF468;//current MAP number?
 extern int D_00CFF47C;
 extern int D_00CFF480;
+//-- --
 extern struct t_dx_sfx_e0 *D_00CFF490;
 extern int D_00CFF494;
 extern struct t_addraw_30 D_00CFF498[/*2*/];
 extern struct t_addraw_30 D_00CFF4F8[/*2*/];
-	//extern struct t_addraw_30 D_00CFF528;
 extern int D_00CFF558;
 extern int D_00CFF55C;
 extern short D_00CFF560;
@@ -944,7 +927,7 @@ extern unsigned short D_00CFF740;
 //extern struct t_adhuman_8 *D_00CFF744;
 extern struct SVECTOR *D_00CFF744;
 extern unsigned short *D_00CFF748;
-extern struct t_adhuman_10 *D_00CFF74C[4];
+//extern struct t_adhuman_10 *D_00CFF74C[4];
 extern struct t_adimage_temp_10 D_00CFF768[];
 extern unsigned short D_00CFF888;
 extern double D_00CFF890;
@@ -963,14 +946,14 @@ extern int D_00CFFA98;//skip frame flag[field]
 extern double D_00CFFAA0;
 extern int D_00CFFAA8;
 extern void *D_00CFFAAC;//tutorial related?
-extern tBGRA D_00CFFAB0;
+//extern tBGRA D_00CFFAB0;
 extern unsigned char D_00CFFAB4;
 extern unsigned char D_00CFFAB8;
 extern unsigned char D_00CFFABC;
-extern struct t_dx_sfx_e0 *D_00CFFAC0[/*3*/];
-extern int D_00CFFACC[];
-extern int D_00CFFAD8;
-extern int D_00CFFADC,D_00CFFAE0,D_00CFFAE4,D_00CFFAE8;//viewport for "fade"?
+//extern struct t_dx_sfx_e0 *D_00CFFAC0[/*3*/];
+//extern int D_00CFFACC[];
+//extern int D_00CFFAD8;
+//extern int D_00CFFADC,D_00CFFAE0,D_00CFFAE4,D_00CFFAE8;//viewport for "fade"?
 extern int D_00CFFAF0;
 extern int D_00CFFAF4;
 extern char D_00CFFAF8[/*128*/];
@@ -978,62 +961,51 @@ extern int D_00CFFB78;
 extern int D_00CFFB7C;
 extern int D_00CFFB80;
 extern int D_00CFFB84;
-extern int D_00CFFB8C;//"exit status"
+//-- --
+//extern int D_00CFFB8C;//"exit status"
+//-- --
 extern struct t_light_5ac *D_00CFFB90[];
 
 extern struct t_ad_data_1c *D_00CFFC70[/*0x2a*/];
 extern struct tTextureInfo D_00CFFD20;
-extern int D_00CFFDA0;
-extern int D_00CFFDA4;
-extern int D_00CFFDA8;
+extern int D_00CFFDA0,D_00CFFDA4,D_00CFFDA8;//ad_ddraw:RGB mask
 extern int D_00CFFDAC;
 
-extern int D_00CFFDB8;
-extern int D_00CFFDBC;
 extern int D_00CFFDB8;
 extern int D_00CFFDBC;
 extern unsigned short D_00CFFDC0;
 extern int D_00CFFDC4;
 extern LPDIRECTDRAW D_00CFFDC8;
-extern LPDIRECTDRAWSURFACE D_00CFFDCC;
-extern LPDIRECTDRAWSURFACE D_00CFFDD0;
+extern LPDIRECTDRAWSURFACE D_00CFFDCC[2];
 extern LPDIRECTDRAWSURFACE D_00CFFDD4;
 extern LPDIRECTDRAWSURFACE D_00CFFDD8;
 extern int D_00CFFDE0;
 extern int D_00CFFDE4;//or short?
 extern LPDIRECTDRAWSURFACE D_00CFFDF0;
-extern unsigned short D_00CFFDF8;
-extern unsigned short D_00CFFDFA;
-extern unsigned short D_00CFFDFC;
-extern unsigned short D_00CFFDFC;
+extern struct t_ad_data_06 D_00CFFDF8;
+	//extern unsigned short D_00CFFDF8;
+	//extern unsigned short D_00CFFDFA;
+	//extern unsigned short D_00CFFDFC;
 
 extern struct t_ad_data_105c *D_00CFFE00;
 extern int D_00CFFE04;
 extern unsigned short D_00CFFE0C;
 extern unsigned short D_00CFFE0E;
-extern LPDIRECTDRAWSURFACE D_00CFFE18;
+extern struct t_ad_data_0c_unused D_00CFFE18;
 
-extern unsigned short D_00CFFE24;
-extern unsigned short D_00CFFE26;
-extern unsigned short D_00CFFE28;
+extern struct t_ad_data_06 D_00CFFE24;
 extern struct t_ad_data_105c *D_00CFFE2C;
 extern unsigned short D_00CFFE30;
 extern int D_00CFFE3C;
 extern int D_00CFFE40;
-extern LPDIRECTDRAWSURFACE D_00CFFE48;
-extern short D_00CFFE50;
-extern short D_00CFFE52;
+extern struct t_ad_data_0c_unused D_00CFFE48;
 extern struct t_ad_data_105c *D_00CFFE54;
-extern unsigned short D_00CFFE58;
-extern unsigned short D_00CFFE5A;
-extern unsigned short D_00CFFE5C;
+extern struct t_ad_data_06 D_00CFFE58;
 extern unsigned short D_00CFFE70;
 extern unsigned short D_00CFFE72;
 extern int D_00CFFE74;
-extern LPDIRECTDRAWSURFACE D_00CFFE80;
-extern unsigned short D_00CFFE8C;
-extern unsigned short D_00CFFE8E;
-extern unsigned short D_00CFFE90;
+extern struct t_ad_data_0c_unused D_00CFFE80;
+extern struct t_ad_data_06 D_00CFFE8C;
 extern struct t_ad_data_105c *D_00CFFE94;
 extern unsigned short D_00CFFE98;
 extern unsigned short D_00CFFE9A;
@@ -1047,8 +1019,8 @@ extern short D_00CFFED8;
 extern short D_00CFFEDC;
 
 extern struct t_dx_sfx_e0 *D_00CFFF00[/*4*/];
-extern float D_00CFFF10;
-extern int D_00CFFF14;
+//extern float D_00CFFF10;
+//extern int D_00CFFF14;
 extern struct t_sound_related_24 *D_00CFFF18;
 extern struct t_sound_related_24 D_00CFFF38;
 extern int D_00CFFF60;//start of a struct/array?
@@ -1087,16 +1059,18 @@ extern int D_00D011A8[/*0xf*/];
 extern void *D_00D011E4;
 
 extern struct t_field_7534 D_00D011F0[/*0x12*/];
-
-extern float D_00D84F9C;
-extern int D_00D84FA0;
-extern unsigned short D_00D84FA8;
+//-- --
+//extern float D_00D84F9C;
+//extern int D_00D84FA0;
+//-- --
+//extern unsigned short D_00D84FA8;
 
 extern int D_00D85130[/*x12*/];
-extern int D_00D85178;
-extern struct t_light_5ac D_00D85180;
-extern struct t_light_24 D_00D85730[/*3*/];
-extern int D_00D8579C;
+//-- --
+//extern int D_00D85178;
+//extern struct t_light_5ac D_00D85180;
+//extern struct t_light_24 D_00D85730[/*3*/];
+//extern int D_00D8579C;
 ////////////////////////////////////////
 
 #endif

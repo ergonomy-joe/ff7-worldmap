@@ -5,7 +5,7 @@
 */
 //high-level input module?
 
-#include "ff7.h"
+#include "../ff7.h"
 ////////////////////////////////////////
 int D_009A85C0,D_009A85C4;//pointer x,y
 int D_009A85C8;//repeat delay(1)

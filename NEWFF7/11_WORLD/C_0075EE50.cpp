@@ -5,21 +5,21 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
-#include "field_data.h"
-#include "menu_data.h"
+#include "../05_FIELD/field_data.h"
+#include "../08_FF7MENU/menu_data.h"
 ////////////////////////////////////////
 short D_00E36100;
 short D_00E36104;
 short D_00E36108;
 int D_00E3610C;
 ////////////////////////////////////////
-void C_0075EE50(void *bp08) {
+void C_0075EE50(struct t_wm_mes_1008 *bp08) {
 	D_00CC0960[0] = 0xff;
 	D_00CC0964 = 0xff;
 	D_00CBF5E8 = (struct t_script_20 *)bp08;
-	D_00CBF5E8->f_04 = 8;//force offset to string
+	D_00CBF5E8->f_04 = 8;//offsetof(struct t_wm_mes_1008, f_08);//force offset to string
 	C_00768C7A();
 	D_00CBF9D8 = &D_00CC0D88;
 }
@@ -28,7 +28,7 @@ void C_0075EE86(int bp08) {
 	if(D_00CFF5B8[0].wStatus == 0) {
 		D_00E36108 =
 		D_00E36100 = 0;
-		C_00769050(0, bp08);//dialog:refresh(1)
+		C_00769050(0, bp08);//dialog:refresh
 	}
 }
 
@@ -36,7 +36,7 @@ void C_0075EEBB(short bp08, short bp0c, short bp10) {
 	if(D_00CFF5B8[0].wStatus == 0) {
 		D_00E36108 = bp0c;
 		D_00E36100 = bp10;
-		C_007693A1(0, bp08, (unsigned char)D_00E36108, (unsigned char)D_00E36100, &D_00E36104);//dialog:refresh(2)
+		C_007693A1(0, bp08, (unsigned char)D_00E36108, (unsigned char)D_00E36100, &D_00E36104);//dialog:refresh(for ASK)
 	}
 }
 
@@ -66,9 +66,9 @@ void C_0075EF46() {
 		D_00CBF9D8->f_78.dwKEYON = lolo.dwInputMask & ~D_00CBF9D8->f_78.dwKEY;
 		D_00CBF9D8->f_78.dwKEY = lolo.dwInputMask;
 		if(D_00E36108 == 0 && D_00E36100 == 0) {
-			lolo.local_2 = C_00769050(0, 0);//dialog:refresh(1)
+			lolo.local_2 = C_00769050(0, 0);//dialog:refresh
 		} else {
-			lolo.local_2 = C_007693A1(0, 0, (unsigned char)D_00E36108, (unsigned char)D_00E36100, &D_00E36104);//dialog:refresh(2)
+			lolo.local_2 = C_007693A1(0, 0, (unsigned char)D_00E36108, (unsigned char)D_00E36100, &D_00E36104);//dialog:refresh(for ASK)
 		}
 		D_00E3610C = 1;
 	}

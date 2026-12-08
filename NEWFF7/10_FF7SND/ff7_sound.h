@@ -141,8 +141,8 @@ extern void C_0074580A(int);//sound:play SE?
 extern void C_00745873(void);//sound:pause
 extern void C_00745995(void);//sound:resume
 extern void C_00745B64(void);//sound:stop(2)?
-/*C_00745CF3*/extern int sound_load(int, LPDIRECTSOUNDBUFFER *);
-/*C_00745DBB*/extern void sound_unload(int, int);
+/*00745CF3*/extern int sound_load(int, LPDIRECTSOUNDBUFFER *);
+/*00745DBB*/extern void sound_unload(int, int);
 extern void C_007478BD(int, int);
 extern void C_00747AED(void);//sound:stop?
 extern void C_00747B53(void);
@@ -174,8 +174,8 @@ extern void C_0074933D(int);//set SE volume?
 extern void C_0074934A(int);//set SE main volume?
 extern int C_00749366(void);//get SE main volume?
 extern int C_00749370(void);//get SE volume?
-/*C_0074938D*/extern void sound_group_init(struct t_sound_thread_10 **);
-/*C_00749404*/extern void sound_group_play(unsigned char, int);
+/*0074938D*/extern void sound_group_init(struct t_sound_thread_10 **);
+/*00749404*/extern void sound_group_play(unsigned char, int);
 extern void C_007497AC(void);
 extern void C_007498AF(void);
 extern void C_007498FA(void);

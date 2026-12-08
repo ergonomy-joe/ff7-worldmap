@@ -5,7 +5,7 @@
 */
 //WORLD MAP -- map/radar
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 ////////////////////////////////////////
 //-- color on map --
@@ -43,20 +43,20 @@ void C_00767D40() {
 	D_00E3A89C = D_00DE69D8 * 8;
 }
 
-void C_00768366(float, float, float, float);//display "big map"
-void C_00768530(float, float, float, float);//display "small map"
-void C_007686FA(float, float, float, int, struct t_dx_sfx_e0 *);//display radar stuff?
+void C_00768366(float, float, float, float);//[local]display "big map"
+void C_00768530(float, float, float, float);//[local]display "small map"
+void C_007686FA(float, float, float, int, struct t_dx_sfx_e0 *);//[local]display radar stuff?
 
 //wm:render map/radar
 void C_00767D68(short wAngle/*bp08*/) {
 	struct {//xd8
 		//above local_34 for compiler
-		struct t_dx_rend_vertex_20 *local_33;
-		struct t_dx_rend_vertex_20 *local_32;
-		struct t_dx_rend_vertex_20 *local_31;
-		short local_30[2];
-		short local_29[2];
-		short local_28[2];
+//		struct t_dx_rend_vertex_20 *local_33;
+//		struct t_dx_rend_vertex_20 *local_32;
+//		struct t_dx_rend_vertex_20 *local_31;
+		struct {
+			short vx,vy;
+		}local_30[3];
 		int _ocal_27;
 		DECL_struct_MATRIX(local_26);
 		int i;//local_18
@@ -96,18 +96,18 @@ void C_00767D68(short wAngle/*bp08*/) {
 					(float)lolo.local_10.wV,
 					D_0096DEF0[lolo.i],
 					D_00E2C3E4
-				);//display radar stuff?
+				);//[local]display radar stuff?
 			}
 		}
 		//-- view cone --
 		if(C_0074D28E() == 2 || C_0074D28E() == 3) {//wm:get view mode?//else 00768232
 			C_00762798(&lolo.local_14);//wm:get model pos(2)?
-			lolo.local_30[0] = lolo.dwMapX + ((D_00E3A89C * lolo.local_14.vx) >> 0xf) + D_00E2C424;
-			lolo.local_30[1] = lolo.dwMapY + ((D_00E3A89C * lolo.local_14.vz) >> 0xf) + D_00E2C428;
+			lolo.local_30[0].vx = lolo.dwMapX + ((D_00E3A89C * lolo.local_14.vx) >> 0xf) + D_00E2C424;
+			lolo.local_30[0].vy = lolo.dwMapY + ((D_00E3A89C * lolo.local_14.vz) >> 0xf) + D_00E2C428;
 			lolo.local_2.vx =
 			lolo.local_2.vy = 0;
 			lolo.local_2.vz = wAngle;
-			psx_RotMatrixXYZ(&lolo.local_2, &lolo.local_26);
+			psx_RotMatrix(&lolo.local_2, &lolo.local_26);
 			lolo.local_6.vx = 
 			lolo.local_6.vy =
 			lolo.local_6.vz = 0;
@@ -121,25 +121,25 @@ void C_00767D68(short wAngle/*bp08*/) {
 			lolo.local_2.vx = lolo.i >> 1;
 			lolo.local_2.vy = lolo.i;
 			psx_RotTrans(&lolo.local_2, &lolo.local_6, &lolo.dwFlags_unused);
-			lolo.local_29[0] = lolo.local_30[0] + lolo.local_6.vx;
-			lolo.local_29[1] = lolo.local_30[1] + lolo.local_6.vy;
+			lolo.local_30[1].vx = lolo.local_30[0].vx + lolo.local_6.vx;
+			lolo.local_30[1].vy = lolo.local_30[0].vy + lolo.local_6.vy;
 			lolo.local_2.vx = -lolo.local_2.vx;
 			psx_RotTrans(&lolo.local_2, &lolo.local_6, &lolo.dwFlags_unused);
-			lolo.local_28[0] = lolo.local_30[0] + lolo.local_6.vx;
-			lolo.local_28[1] = lolo.local_30[1] + lolo.local_6.vy;
-			if(C_0066E272(1, D_00E2C3E0)) {//else 00768232
+			lolo.local_30[2].vx = lolo.local_30[0].vx + lolo.local_6.vx;
+			lolo.local_30[2].vy = lolo.local_30[0].vy + lolo.local_6.vy;
+			if(dx_spr_StartPolygon(1, D_00E2C3E0)) {//else 00768232
 				if(C_0074C969()) {//wm:get "isRendering"?//else 00768232
-					MK_VERTEX_NOTEXTURE(&(D_00E2C3E0->f_70.asVertex[0]), lolo.local_31, (float)lolo.local_30[0], (float)lolo.local_30[1], 0.01f, 1.0f, 0x80606000, 0xff000000);
-					MK_VERTEX_NOTEXTURE(&(D_00E2C3E0->f_70.asVertex[1]), lolo.local_32, (float)lolo.local_29[0], (float)lolo.local_29[1], 0.01f, 1.0f, 0x80101000, 0xff000000);
-					MK_VERTEX_NOTEXTURE(&(D_00E2C3E0->f_70.asVertex[2]), lolo.local_33, (float)lolo.local_28[0], (float)lolo.local_28[1], 0.01f, 1.0f, 0x80101000, 0xff000000);
+					MK_VERTEX_NOTEXTURE(D_00E2C3E0, 0, (float)lolo.local_30[0].vx, (float)lolo.local_30[0].vy, 0.01f, 1.0f, 0x80606000, 0xff000000);
+					MK_VERTEX_NOTEXTURE(D_00E2C3E0, 1, (float)lolo.local_30[1].vx, (float)lolo.local_30[1].vy, 0.01f, 1.0f, 0x80101000, 0xff000000);
+					MK_VERTEX_NOTEXTURE(D_00E2C3E0, 2, (float)lolo.local_30[2].vx, (float)lolo.local_30[2].vy, 0.01f, 1.0f, 0x80101000, 0xff000000);
 				}
 			}
 		}
 		//-- map --
 		if(D_00E3A89C == D_00DE69D8 * 8)
-			C_00768530((float)(lolo.dwMapX + D_00E2C424), (float)(lolo.dwMapY + D_00E2C428), (float)(D_00DE69D8 * 72), (float)(D_00DE69D8 * 56));//display "small map"
+			C_00768530((float)(lolo.dwMapX + D_00E2C424), (float)(lolo.dwMapY + D_00E2C428), (float)(D_00DE69D8 * 72), (float)(D_00DE69D8 * 56));//[local]display "small map"
 		else
-			C_00768366((float)(lolo.dwMapX + D_00E2C424), (float)(lolo.dwMapY + D_00E2C428), (float)(D_00E3A89C * 9), (float)(D_00E3A89C * 7));//display "big map"
+			C_00768366((float)(lolo.dwMapX + D_00E2C424), (float)(lolo.dwMapY + D_00E2C428), (float)(D_00E3A89C * 9), (float)(D_00E3A89C * 7));//[local]display "big map"
 	}
 }
 
@@ -162,10 +162,10 @@ void C_0076834E() {
 		D_00E3A898 = D_00E3A8A0;
 }
 
-//display "big map"
+//[local]display "big map"
 void C_00768366(float fX/*bp08*/, float fY/*bp0c*/, float fWidth/*bp10*/, float fHeight/*bp14*/) {
 	struct {
-		struct t_dx_rend_vertex_20 *local_9[4];
+//		struct t_dx_rend_vertex_20 *local_9[4];
 		float fTexHeight;//local_5
 		float fTexWidth;//local_4
 		float fZ;//local_3
@@ -173,22 +173,22 @@ void C_00768366(float fX/*bp08*/, float fY/*bp0c*/, float fWidth/*bp10*/, float 
 		float fU;//local_1
 	}lolo;
 
-	if(C_0066E272(1, D_00E2C3DC)) {
+	if(dx_spr_StartPolygon(1, D_00E2C3DC)) {
 		if(C_0074C969()) {//wm:get "isRendering"?
 			lolo.fZ = 0.001f;
 			lolo.fU = (1.0f/256.0f);
 			lolo.fV = (1.0f/256.0f);
 			lolo.fTexWidth = (214.0f/256.0f);
 			lolo.fTexHeight = (166.0f/256.0f);
-			MK_QUAD_2D(D_00E2C3DC->f_70.asVertex, lolo.local_9, fX, fY, fWidth, fHeight, lolo.fZ, 1.0f, 0x80ffffff, 0xff000000, lolo.fU, lolo.fV, lolo.fTexWidth, lolo.fTexHeight);
+			MK_QUAD_2D(fX, fY, fWidth, fHeight, lolo.fZ, 1.0f, 0x80ffffff, 0xff000000, lolo.fU, lolo.fV, lolo.fTexWidth, lolo.fTexHeight, D_00E2C3DC);
 		}
 	}
 }
 
-//display "small map"
+//[local]display "small map"
 void C_00768530(float fX/*bp08*/, float fY/*bp0c*/, float fWidth/*bp10*/, float fHeight/*bp14*/) {
 	struct {
-		struct t_dx_rend_vertex_20 *local_9[4];
+//		struct t_dx_rend_vertex_20 *local_9[4];
 		float fTexHeight;//local_5
 		float fTexWidth;//local_4
 		float fZ;//local_3
@@ -196,22 +196,22 @@ void C_00768530(float fX/*bp08*/, float fY/*bp0c*/, float fWidth/*bp10*/, float 
 		float fU;//local_1
 	}lolo;
 
-	if(C_0066E272(1, D_00E2C3D8)) {
+	if(dx_spr_StartPolygon(1, D_00E2C3D8)) {
 		if(C_0074C969()) {//wm:get "isRendering"?
 			lolo.fZ = 0.001f;
 			lolo.fU = 1.0f/128.0f;
 			lolo.fV = 1.0f/64.0f;
 			lolo.fTexWidth = 70.0f/128.0f;
 			lolo.fTexHeight = 54.0f/64.0f;
-			MK_QUAD_2D(D_00E2C3D8->f_70.asVertex, lolo.local_9, fX, fY, fWidth, fHeight, lolo.fZ, 1.0f, 0x80ffffff, 0xff000000, lolo.fU, lolo.fV, lolo.fTexWidth, lolo.fTexHeight);
+			MK_QUAD_2D(fX, fY, fWidth, fHeight, lolo.fZ, 1.0f, 0x80ffffff, 0xff000000, lolo.fU, lolo.fV, lolo.fTexWidth, lolo.fTexHeight, D_00E2C3D8);
 		}
 	}
 }
 
-//display radar stuff?
+//[local]display radar stuff?
 void C_007686FA(float fX/*bp08*/, float fY/*bp0c*/, float fV/*bp10*/, int dwColor/*bp14*/, struct t_dx_sfx_e0 *bp18) {
 	struct {
-		struct t_dx_rend_vertex_20 *local_10[4];
+//		struct t_dx_rend_vertex_20 *local_10[4];
 		float fTexHeight;//local_6
 		float fTexWidth;//local_5
 		float fZ;//local_4
@@ -220,7 +220,7 @@ void C_007686FA(float fX/*bp08*/, float fY/*bp0c*/, float fV/*bp10*/, int dwColo
 		float fU;//local_1
 	}lolo;
 
-	if(C_0066E272(1, bp18)) {
+	if(dx_spr_StartPolygon(1, bp18)) {
 		if(C_0074C969()) {//wm:get "isRendering"?
 			lolo.fZ = 0;
 			lolo.fWidth = (float)D_00DE69D8 * 8.0f;
@@ -229,7 +229,7 @@ void C_007686FA(float fX/*bp08*/, float fY/*bp0c*/, float fV/*bp10*/, int dwColo
 			fV /= 64.0f;
 			lolo.fTexWidth = 8.0f/128.0f;//0.0625f
 			lolo.fTexHeight = 8.0f/64.0f;//0.125f
-			MK_QUAD_2D(bp18->f_70.asVertex, lolo.local_10, fX, fY, lolo.fWidth, lolo.fHeight, lolo.fZ, 1.0f, dwColor, 0xff000000, lolo.fU, fV, lolo.fTexWidth, lolo.fTexHeight);
+			MK_QUAD_2D(fX, fY, lolo.fWidth, lolo.fHeight, lolo.fZ, 1.0f, dwColor, 0xff000000, lolo.fU, fV, lolo.fTexWidth, lolo.fTexHeight, bp18);
 		}
 	}
 }

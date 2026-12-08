@@ -42,11 +42,11 @@ struct t_menu_battle_700 {//size 0x700 = 0x20 * 0x38
 	/*6c8*/struct t_input_config f_6c8;//menu[0x13]?//00DC2768
 };
 
-struct t_menu_shop_local___ {//size 0x24?
-	/*00*/unsigned char f_00;
-	/*01*/unsigned char f_01;
+struct t_menu_shop_local_MATERIA {//size 0x24?
+	/*00*/unsigned char bLevel;
+	/*01*/unsigned char bMaxLevel;
 	/*02*/char __02[2];
-	/*04*/int f_04;
+	/*04*/int dwNextLevelAP;
 	/*08*/char __08[2];
 	/*0a*/short f_0a[8];
 	/*1a*/unsigned char f_1a[5][2];
@@ -206,22 +206,22 @@ struct t_menu_something_size_5c {//size 0x5c
 struct t_menu_temp_440 {//size 0x440
 	/*000*/unsigned char f_000;//00DBA498
 	/*001*/unsigned char f_001;//00DBA499
-	/*002*/unsigned char f_002;//00DBA49A
-	/*003*/unsigned char f_003;//00DBA49B
-	/*004*/unsigned char f_004;//00DBA49C
-	/*005*/unsigned char f_005;//00DBA49D
-	/*006*/unsigned char f_006;//00DBA49E
-	/*007*/unsigned char f_007;//00DBA49F
-	/*008*/unsigned short f_008;//00DBA4A0
-	/*00a*/unsigned short f_00a;//00DBA4A2
-	/*00c*/unsigned short f_00c;//00DBA4A4
-	/*00e*/unsigned short f_00e;//00DBA4A6
+	/*002*/unsigned char bStrength;//00DBA49A
+	/*003*/unsigned char bVitality;//00DBA49B
+	/*004*/unsigned char bMagic;//00DBA49C
+	/*005*/unsigned char bSpirit;//00DBA49D
+	/*006*/unsigned char bDexterity;//00DBA49E
+	/*007*/unsigned char bLuck;//00DBA49F
+	/*008*/unsigned short wAttack;//00DBA4A0
+	/*00a*/unsigned short wDefense;//00DBA4A2
+	/*00c*/unsigned short wMAttack;//00DBA4A4
+	/*00e*/unsigned short wMDefense;//00DBA4A6
 	/*010*/short wHP,wHPMax;//00DBA4A8,00DBA4AA
 	/*014*/short wMP,wMPMax;//00DBA4AC,00DBA4AE
 	/*018*/unsigned short wWait;//00DBA4B0
 	/*01a*/unsigned short wLimit;//00DBA4B2
-	/*01c*/unsigned short f_01c;//BARRIER(physical)//00DBA4B4
-	/*01e*/unsigned short f_01e;//BARRIER(magical)//00DBA4B6
+	/*01c*/unsigned short wBarrier;//00DBA4B4
+	/*01e*/unsigned short wMBarrier;//00DBA4B6
 	/*020*/unsigned char f_020;//00DBA4B8
 	/*021*/unsigned char bMenuColumnCount;//00DBA4B9
 	/*022*/unsigned char f_022;//00DBA4BA
@@ -414,11 +414,11 @@ extern void C_006CC446(void);
 extern void C_006CC4A8(void);//"Cat's Bell" effect
 extern void C_006CC5A2(void);
 //====---- MENU SYSTEM ----====
-extern void C_006CC623(struct t_aa0 *);//MENU SYSTEM[UPDATE][callback]
-extern void C_006CC619(int, int, int, struct t_aa0 *);//MENU SYSTEM[ONMOUSE][callback]
-extern void C_006CC61E(int, int, int, struct t_aa0 *);//MENU SYSTEM[ONKEY][callback]
-extern void C_006CD3B0(struct t_aa0 *);//MENU SYSTEM[BEGIN][callback]
-extern void C_006CD5B3(struct t_aa0 *);//MENU SYSTEM[END][callback]
+/*006CC623*/extern void MENU_UPDATE(struct t_aa0 *);
+/*006CC619*/extern void MENU_ONMOUSE(int, int, int, struct t_aa0 *);
+/*006CC61E*/extern void MENU_ONKEY(int, int, int, struct t_aa0 *);
+/*006CD3B0*/extern void MENU_BEGIN(struct t_aa0 *);
+/*006CD5B3*/extern void MENU_END(struct t_aa0 *);
 //====---- ----====
 extern void C_006CD64E(unsigned char, float);//draw alpha quad?
 extern void C_006CD808(int);
@@ -463,25 +463,27 @@ extern void C_006DC89A(void);
 extern int C_006DC910(void);
 extern void C_006E434E(void);
 extern void C_006E6C30(tBGRA *, unsigned char, unsigned char, unsigned char);
-extern void C_006E6C5B(int, int, int, float);//draw portrait[HIRES]
+/*006E6C5B*/extern void mnu_drawPortrait_HI(int, int, int, float);
 extern void C_006E6E66(int, int, int, int, int, float);//draw portrait[for preview][HIRES]
 extern void C_006E7B6A(int, int, int, int);//[HIRES]
-extern void C_006E7BA1(struct t_menu_rect *, int, int, int, int);//menu:set rect
-extern void C_006E7BD1(struct t_menu_rect *, int, int);//menu:rect += {x,y}
-extern void C_006E7BF8(struct t_menu_rect *, struct t_menu_rect *);//menu:copy rect
+//-- --
+/*006E7BA1*/extern void mnu_setRect(struct t_menu_rect *, int, int, int, int);
+/*006E7BD1*/extern void mnu_moveRect(struct t_menu_rect *, int, int);
+/*006E7BF8*/extern void mnu_copyRect(struct t_menu_rect *, struct t_menu_rect *);
 extern void C_006E7C33(void);//menu:backup color option?
 extern void C_006E7C69(void);//menu:restore color option?
 extern void C_006E7C9F(tBGRA *);//menu:set color option?
+//-- --
 extern void C_006E7CD9(struct t_menu_rect *, int, float);
-extern void C_006E7D20(struct t_menu_rect *, float);//window frame[HIRES]
-extern void C_006EB3B8(int, int, float);//draw "hand"[HIRES]
+/*006E7D20*/extern void mnu_drawWindowFrame_HI(struct t_menu_rect *, float);
+/*006EB3B8*/extern void mnu_drawHand_HI(int, int, float);
 extern int C_006EBF2C(struct t_script_DialogInfo_30 *, short, int);
 extern void C_006ECA68(void);
-extern void C_006ECECE(int, int, int, float);//draw portrait[LORES]
+/*006ECECE*/extern void mnu_drawPortrait_LO(int, int, int, float);
 extern void C_006ED0EC(int, int, int, int, int, float);//draw portrait[for preview][LORES]
 extern void C_006EDD6F(int, int, int, int);//[LORES]
-extern void C_006EDE1D(struct t_menu_rect *, float);//window frame[LORES]
-extern void C_006F0D7D(int, int, float);//draw "hand"[LORES]
+/*006EDE1D*/extern void mnu_drawWindowFrame_LO(struct t_menu_rect *, float);
+/*006F0D7D*/extern void mnu_drawHand_LO(int, int, float);
 extern void C_006F193E(int);//menu:set graphic mode[world map]
 extern void C_006F19F3(int);//set dialog y offset?
 extern void C_006F1A00(struct t_menu_rect *, float);//window frame(3)[HIRES]
@@ -498,39 +500,39 @@ extern int C_006F53F1(unsigned);//test input mask[w repeat] for menu?
 extern int C_006F5402(unsigned, unsigned, int);//test input mask for menu?
 extern void C_006F5490(int);//menu:set string parameter[unused]
 //-- HIRES --
-extern int C_006F54A2(const unsigned char *);//ff7 string length[HIRES]
-extern int C_006F564E(int, int, int, unsigned short, float);//menu.putchar[HIRES]
-extern void C_006F5B03(int, int, const unsigned char *, unsigned char, float);//menu.drawString[HIRES]
-extern void C_006F5C0C(int, int, unsigned char, unsigned char, float);//menu.putchar(2)[HIRES]
-extern void C_006F62F7(int, int, unsigned char *, unsigned char, float);//menu.drawString(2)[HIRES]
-extern void C_006F638C(struct t_menu_small_gauge_14 *, float);//render small gauge[HIRES]
+/*006F54A2*/extern int mnu_stringWidth_HI(const unsigned char *);
+/*006F564E*/extern int mnu_drawChar_HI(int, int, int, unsigned short, float);
+/*006F5B03*/extern void mnu_drawString_HI(int, int, const unsigned char *, unsigned char, float);
+/*006F5C0C*/extern void mnu_drawCharSymbol_HI(int, int, unsigned char, unsigned char, float);
+/*006F62F7*/extern void mnu_drawStringSymbol_HI(int, int, unsigned char *, unsigned char, float);
+/*006F638C*/extern void mnu_drawSmallGauge_HI(struct t_menu_small_gauge_14 *, float);
 extern void C_006F69AA(int, int, int, int, unsigned);//[HIRES]
 extern void C_006F6A0C(struct t_menu_rect *, float);//"slot" rectangle?[HIRES]
 extern void C_006F713B(struct t_menu_rect *, float);//"cursor" rectangle?[HIRES]
-extern void C_006F7270(struct t_menu_scroller_0e *, float);//"scroller"?[HIRES]
-extern void C_006F7346(int, int, int, int, unsigned, float);//draw gauge[HIRES]
+/*006F7270*/extern void mnu_drawScroller_HI(struct t_menu_scroller_0e *, float);
+/*006F7346*/extern void mnu_drawGauge_HI(int, int, int, int, unsigned, float);
 extern void C_006F7607(int, int, int, int);//round shade box[HIRES]
-extern void C_006F7BFB(int, int, int, int, int, int, int, int, int, float);//2D sprite(for battle)[HIRES]
-extern void C_006F9739(int, int, int, char, char, float);//display integer[HIRES]
-extern void C_006F9C44(int, int, int, unsigned char, unsigned char, float);//display integer(0-padded)[HIRES]
+/*006F7BFB*/extern void mnu_drawIcon_HI(int, int, int, int, int, int, int, int, int, float);
+/*006F9739*/extern void mnu_drawInteger_HI(int, int, int, char, char, float);
+/*006F9C44*/extern void mnu_drawPaddedInteger_HI(int, int, int, unsigned char, unsigned char, float);
 extern void C_006FA12F(int, int, int, int);//"end scene"(1)[HIRES]
 extern void C_006FA347(void);//"end scene"(2)[HIRES]
 //-- LORES --
-extern int C_006FA55D(const unsigned char *);//ff7 string length[LORES]
-extern int C_006FA706(int, int, int, unsigned short, float);//menu.putchar[LORES]
-extern void C_006FAB2F(int, int, const unsigned char *, unsigned char, float);//menu.drawString[LORES]
-extern void C_006FAC38(int, int, unsigned char, unsigned char, float);//menu.putchar(2)[LORES]
-extern void C_006FB35C(int, int, unsigned char *, unsigned char, float);//menu.drawString(2)[LORES]
-extern void C_006FB3FF(struct t_menu_small_gauge_14 *, float);//render small gauge[LORES]
+/*006FA55D*/extern int mnu_stringWidth_LO(const unsigned char *);
+/*006FA706*/extern int mnu_drawChar_LO(int, int, int, unsigned short, float);
+/*006FAB2F*/extern void mnu_drawString_LO(int, int, const unsigned char *, unsigned char, float);
+/*006FAC38*/extern void mnu_drawCharSymbol_LO(int, int, unsigned char, unsigned char, float);
+/*006FB35C*/extern void mnu_drawStringSymbol_LO(int, int, unsigned char *, unsigned char, float);
+/*006FB3FF*/extern void mnu_drawSmallGauge_LO(struct t_menu_small_gauge_14 *, float);
 extern void C_006FBA29(int, int, int, int, unsigned);//[LORES]
 extern void C_006FBAA4(struct t_menu_rect *, float);//"slot" rectangle?[LORES]
 extern void C_006FC218(struct t_menu_rect *, float);//"cursor" rectangle?[LORES]
-extern void C_006FC38C(struct t_menu_scroller_0e *, float);//"scroller"?[LORES]
-extern void C_006FC462(int, int, int, int, unsigned, float);//draw gauge[LORES]
+/*006FC38C*/extern void mnu_drawScroller_LO(struct t_menu_scroller_0e *, float);
+/*006FC462*/extern void mnu_drawGauge_LO(int, int, int, int, unsigned, float);
 extern void C_006FC73A(int, int, int, int);//round shade box[LORES]
-extern void C_006FCD45(int, int, int, int, int, int, int, int, int, float);//2D sprite(for battle)[LORES]
-extern void C_006FCF5B(int, int, int, char, char, float);//display integer[LORES]
-extern void C_006FD48B(int, int, int, unsigned char, unsigned char, float);//display integer(0-padded)[LORES]
+/*006FCD45*/extern void mnu_drawIcon_LO(int, int, int, int, int, int, int, int, int, float);
+/*006FCF5B*/extern void mnu_drawInteger_LO(int, int, int, char, char, float);
+/*006FD48B*/extern void mnu_drawPaddedInteger_LO(int, int, int, unsigned char, unsigned char, float);
 extern void C_006FD9A3(int, int, int, int);//"end scene"(1)[LORES]
 extern void C_006FDAEB(void);//"end scene"(2)[LORES]
 //-- --

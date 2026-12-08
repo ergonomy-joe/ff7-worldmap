@@ -5,10 +5,10 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
-#include "field_data.h"
-#include "menu_data.h"
+#include "../05_FIELD/field_data.h"
+#include "../08_FF7MENU/menu_data.h"
 ////////////////////////////////////////
 int __00969948 = 1;
 int D_0096994C = 1;//isRendering?
@@ -40,23 +40,23 @@ double D_00DE69F0;
 int D_00DE69F8;
 //00DE69FC
 ////////////////////////////////////////
-//WORLD MAP[ONMOUSE][callback]
-void C_0074BA80(int uMsg/*_p08*/, int wParam/*_p0c*/, int lParam/*_p10*/, struct t_aa0 *_p14) {
+//[callback]
+/*0074BA80*/void WORLD_ONMOUSE(int uMsg/*_p08*/, int wParam/*_p0c*/, int lParam/*_p10*/, struct t_aa0 *_p14) {
 }
 
-//WORLD MAP[ONKEY][callback]
-void C_0074BA85(int uMsg/*_p08*/, int wParam/*_p0c*/, int lParam/*_p10*/, struct t_aa0 *_p14) {
+//[callback]
+/*0074BA85*/void WORLD_ONKEY(int uMsg/*_p08*/, int wParam/*_p0c*/, int lParam/*_p10*/, struct t_aa0 *_p14) {
 }
 
 void __0074BA8A(int dwX/*bp08*/, int dwY/*bp0c*/, const char *pString/*bp10*/, HDC hdc/*bp14*/) {
-	SetBkColor(hdc, RGB(0x00,0x00,0xff));
-	SetTextColor(hdc, RGB(0xff,0xff,0x00));
+	SetBkColor(hdc, RGB(0,0,255));
+	SetTextColor(hdc, RGB(255,255,0));
 	TextOut(hdc, dwX, dwY, pString, lstrlen(pString));
 	TextOut(hdc, 0, D_00DE67E8 - 32, D_00E28C48, lstrlen(D_00E28C48));
 }
 
-//WORLD MAP[BEGIN][callback]
-void C_0074BAF5(struct t_aa0 *bp08) {
+//[callback]
+/*0074BAF5*/void WORLD_BEGIN(struct t_aa0 *bp08) {
 	struct {
 		int dwGrMode;//local_3
 		int i;//local_2
@@ -133,8 +133,8 @@ void C_0074BD50() {
 	}
 }
 
-//WORLD MAP[END][callback]
-void C_0074BD77(struct t_aa0 *_p08) {
+//[callback]
+/*0074BD77*/void WORLD_END(struct t_aa0 *_p08) {
 	if(!D_00E045EC) {
 		C_0075A921();//wmfile:clean textures & models?
 		C_00759EEA();//wmfile:release 3d models[world]?
@@ -167,10 +167,10 @@ void C_0074BD77(struct t_aa0 *_p08) {
 	dx_dbg_puts("-=-=[END OF WORLD MAP!!!]=-=-\n");
 }
 
-void C_0074C7E4(struct t_aa0 *);//world.tempo?
+void C_0074C7E4(struct t_aa0 *);//[local]world.tempo?
 
-//WORLD MAP[UPDATE][callback]
-void C_0074BE49(struct t_aa0 *bp08) {
+//[callback]
+/*0074BE49*/void WORLD_UPDATE(struct t_aa0 *bp08) {
 	struct {
 		char __00[0xd0];
 		int local_5_unused;
@@ -180,7 +180,7 @@ void C_0074BE49(struct t_aa0 *bp08) {
 	lolo.local_5_unused = 1;
 	//-- --
 	if(D_00DE69F8)
-		C_0074C7E4(bp08);//world.tempo?
+		C_0074C7E4(bp08);//[local]world.tempo?
 	if(D_00DE69EC)
 		D_00DE69F8 = 0;
 	else
@@ -217,7 +217,7 @@ void C_0074BE49(struct t_aa0 *bp08) {
 		//-------------
 		//-- fade in/out? --
 		C_00660E95(1, bp08);//G_DRV_84:change_layer?
-		C_0066E641(D_00E2C3F4[0], bp08);//dx_spr:render
+		dx_spr_Render(D_00E2C3F4[0], bp08);
 		//-- --
 		if(1) {
 			if(D_00DE69EC) {
@@ -241,7 +241,7 @@ void C_0074BE49(struct t_aa0 *bp08) {
 				//-------------
 				//-- fade in/out? --
 				C_00660E95(1, bp08);//G_DRV_84:change_layer?
-				C_0066E641(D_00E2C3F4[0], bp08);//dx_spr:render
+				dx_spr_Render(D_00E2C3F4[0], bp08);
 				//-- --
 			}
 		}
@@ -255,25 +255,25 @@ void C_0074BE49(struct t_aa0 *bp08) {
 		D_00DE69DC =
 		D_00DE69E0 = 0;//force init/reset
 		C_00666D47(&D_00DE6918, bp08);//get main loop callbacks?
-		D_00DE6918.f_14 = C_00409DF1;//MainDispatcher[ONMOUSE][callback]
-		D_00DE6918.f_18 = C_00409E39;//MainDispatcher[ONKEY][callback]
-		D_00DE6918.f_10 = C_004090E6;//MainDispatcher[UPDATE][callback]
-		D_00DE6918.f_08 = C_00408FA6;//MainDispatcher[BEGIN][callback]
-		D_00DE6918.f_0c = C_004090C7;//MainDispatcher[END][callback]
+		D_00DE6918.f_14 = MAIN_ONMOUSE;
+		D_00DE6918.f_18 = MAIN_ONKEY;
+		D_00DE6918.f_10 = MAIN_UPDATE;
+		D_00DE6918.f_08 = MAIN_BEGIN;
+		D_00DE6918.f_0c = MAIN_END;
 		C_00666CF2(&D_00DE6918, bp08);//set main loop callbacks?
 	} else if(D_00E045EC) {
 		//*** to menu system ***
 		C_00666D47(&D_00DE6918, bp08);//get main loop callbacks?
-		D_00DE6918.f_14 = C_006CC619;//MENU SYSTEM[ONMOUSE][callback]
-		D_00DE6918.f_18 = C_006CC61E;//MENU SYSTEM[ONKEY][callback]
-		D_00DE6918.f_10 = C_006CC623;//MENU SYSTEM[UPDATE][callback]
-		D_00DE6918.f_08 = C_006CD3B0;//MENU SYSTEM[BEGIN][callback]
-		D_00DE6918.f_0c = C_006CD5B3;//MENU SYSTEM[END][callback]
+		D_00DE6918.f_14 = MENU_ONMOUSE;
+		D_00DE6918.f_18 = MENU_ONKEY;
+		D_00DE6918.f_10 = MENU_UPDATE;
+		D_00DE6918.f_08 = MENU_BEGIN;
+		D_00DE6918.f_0c = MENU_END;
 		C_00666CF2(&D_00DE6918, bp08);//set main loop callbacks?
 	}
 }
 
-void C_0074C6B0(struct t_aa0 *);//render 3d objects?
+void C_0074C6B0(struct t_aa0 *);//[local]render 3d objects?
 
 //wm:render_0(surface)(callback)
 void C_0074C179() {
@@ -291,58 +291,58 @@ void C_0074C179() {
 	C_00660E95(0, lolo.local_1);//G_DRV_84:change_layer?
 	//-- terrain mesh? -- "sea"
 	for(lolo.i = 0; lolo.i < 0x16; lolo.i ++) {
-		C_0066E641(D_00E2BBD8[D_0096B418[lolo.i]], lolo.local_1);//dx_spr:render
+		dx_spr_Render(D_00E2BBD8[D_0096B418[lolo.i]], lolo.local_1);
 	}
 	//-- terrain mesh? -- "land"
 	for(lolo.i = 0; lolo.i < D_00E2C420; lolo.i ++) {
 		if(!C_007592E0(lolo.i))//wmfile:texture is animated?
-			C_0066E641(D_00E2BBD8[lolo.i], lolo.local_1);//dx_spr:render
+			dx_spr_Render(D_00E2BBD8[lolo.i], lolo.local_1);
 	}
 	//-- background color --
-	C_0066E641(D_00E2C3E8, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C3E8, lolo.local_1);
 	g_drv_setRenderState(G_DRV_STATE_02, 0, lolo.local_1);
 	//-- midgar zolom --
-	C_0066E641(D_00E2C414, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C414, lolo.local_1);
 	//-------------
 	//-- LAYER 1 -- backround sky?
 	//-------------
 	C_00660E95(1, lolo.local_1);//G_DRV_84:change_layer?
-	C_0066E641(D_00E2C3EC, lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C3F0, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C3EC, lolo.local_1);
+	dx_spr_Render(D_00E2C3F0, lolo.local_1);
 	//-------------
 	//-- LAYER 1 -- shadows?
 	//-------------
 	C_00660E95(1, lolo.local_1);//G_DRV_84:change_layer?
 	g_drv_setRenderState(G_DRV_STATE_02, 0, lolo.local_1);
-	C_0066E641(D_00E2C400, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C400, lolo.local_1);
 	//-------------
 	//-- LAYER 0 --
 	//-------------
 	//-- 3d objects? --
 	C_00660E95(0, lolo.local_1);//G_DRV_84:change_layer?
-	C_0074C6B0(lolo.local_1);//render 3d objects?
+	C_0074C6B0(lolo.local_1);//[local]render 3d objects?
 	//-------------
 	//-- LAYER 1 --
 	//-------------
 	//-- map? --
 	C_00660E95(1, lolo.local_1);//G_DRV_84:change_layer?
-	C_0066E641(D_00E2C3E0, lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C3DC, lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C3D8, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C3E0, lolo.local_1);
+	dx_spr_Render(D_00E2C3DC, lolo.local_1);
+	dx_spr_Render(D_00E2C3D8, lolo.local_1);
 	//-- vehicule fx? --
 	g_drv_setRenderState(G_DRV_STATE_02, 0, lolo.local_1);
-	C_0066E641(D_00E2C404[0], lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C404[1], lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C404[2], lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C404[3], lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C404[0], lolo.local_1);
+	dx_spr_Render(D_00E2C404[1], lolo.local_1);
+	dx_spr_Render(D_00E2C404[2], lolo.local_1);
+	dx_spr_Render(D_00E2C404[3], lolo.local_1);
 	//-- --
 	//
 	//-- radar? --
-	C_0066E641(D_00E2C3E4, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C3E4, lolo.local_1);
 	//-- dialog? --
 	if(D_00E3610C) {
 		C_006F19F3(0);//set dialog y offset?
-		C_006EBF2C(D_00CFF5B8, 1, C_0074C9A5() == 0);
+		C_006EBF2C(D_00CFF5B8, 1, C_0074C9A5() == 0);//draw dialog?
 		C_006ECA68();
 		D_00E3610C = 0;
 		g_drv_viewport(D_00E2C424, D_00E2C428, D_00DE68F8, D_00DE67E8, lolo.local_1);
@@ -365,33 +365,33 @@ void C_0074C3F0() {
 	C_00660E95(0, lolo.local_1);//G_DRV_84:change_layer?
 	//-- terrain mesh? --
 	for(lolo.i = 0; lolo.i < D_00E2C420; lolo.i ++) {
-		C_0066E641(D_00E2BBD8[lolo.i], lolo.local_1);//dx_spr:render
+		dx_spr_Render(D_00E2BBD8[lolo.i], lolo.local_1);
 	}
 	//-- 3d objects? --
 	//
-	C_0074C6B0(lolo.local_1);//render 3d objects?
+	C_0074C6B0(lolo.local_1);//[local]render 3d objects?
 	//-------------
 	//-- LAYER 1 --
 	//-------------
 	//-- map? --
 	C_00660E95(1, lolo.local_1);//G_DRV_84:change_layer?
-	C_0066E641(D_00E2C3E0, lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C3DC, lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C3D8, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C3E0, lolo.local_1);
+	dx_spr_Render(D_00E2C3DC, lolo.local_1);
+	dx_spr_Render(D_00E2C3D8, lolo.local_1);
 	//-- vehicule fx? --
 	g_drv_setRenderState(G_DRV_STATE_02, 0, lolo.local_1);
-	C_0066E641(D_00E2C404[0], lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C404[1], lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C404[2], lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C404[3], lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C404[0], lolo.local_1);
+	dx_spr_Render(D_00E2C404[1], lolo.local_1);
+	dx_spr_Render(D_00E2C404[2], lolo.local_1);
+	dx_spr_Render(D_00E2C404[3], lolo.local_1);
 	//-- shadows? --
-	C_0066E641(D_00E2C400, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C400, lolo.local_1);
 	//-- radar? --
-	C_0066E641(D_00E2C3E4, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C3E4, lolo.local_1);
 	//-- dialog? --
 	if(D_00E3610C) {
 		C_006F19F3(0);//set dialog y offset?
-		C_006EBF2C(D_00CFF5B8, 1, C_0074C9A5() == 0);
+		C_006EBF2C(D_00CFF5B8, 1, C_0074C9A5() == 0);//draw dialog?
 		C_006ECA68();
 		D_00E3610C = 0;
 		g_drv_viewport(D_00E2C424, D_00E2C428, D_00DE68F8, D_00DE67E8, lolo.local_1);
@@ -414,31 +414,31 @@ void C_0074C589() {
 	C_00660E95(0, lolo.local_1);//G_DRV_84:change_layer?
 	//-- terrain mesh? --
 	for(lolo.i = 0; lolo.i < D_00E2C420; lolo.i ++) {
-		C_0066E641(D_00E2BBD8[lolo.i], lolo.local_1);//dx_spr:render
+		dx_spr_Render(D_00E2BBD8[lolo.i], lolo.local_1);
 	}
 	//-- 3d objects? --
 	C_00660E95(0, lolo.local_1);//G_DRV_84:change_layer?
-	C_0074C6B0(lolo.local_1);//render 3d objects?
+	C_0074C6B0(lolo.local_1);//[local]render 3d objects?
 	//-------------
 	//-- LAYER 1 --
 	//-------------
 	C_00660E95(1, lolo.local_1);//G_DRV_84:change_layer?
 	//-- snow --
-	C_0066E641(D_00E2C3F4[1], lolo.local_1);//dx_spr:render
-	C_0066E641(D_00E2C3F4[2], lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C3F4[1], lolo.local_1);
+	dx_spr_Render(D_00E2C3F4[2], lolo.local_1);
 	//-- shadows? --
-	C_0066E641(D_00E2C400, lolo.local_1);//dx_spr:render
+	dx_spr_Render(D_00E2C400, lolo.local_1);
 	//-- dialog? --
 	if(D_00E3610C) {
 		C_006F19F3(0);//set dialog y offset?
-		C_006EBF2C(D_00CFF5B8, 1, C_0074C9A5() == 0);
+		C_006EBF2C(D_00CFF5B8, 1, C_0074C9A5() == 0);//draw dialog?
 		C_006ECA68();
 		D_00E3610C = 0;
 		g_drv_viewport(D_00E2C424, D_00E2C428, D_00DE68F8, D_00DE67E8, lolo.local_1);
 	}
 }
 
-//render 3d objects?
+//[local]render 3d objects?
 void C_0074C6B0(struct t_aa0 *bp08) {
 	struct {
 		int i;//local_2
@@ -463,9 +463,9 @@ void C_0074C6B0(struct t_aa0 *bp08) {
 	}//end for
 }
 
-int C_0074C98D(void);//get "allowsFrameSkip"?
+int C_0074C98D(void);//[local]get "allowsFrameSkip"?
 
-//world.tempo?
+//[local]world.tempo?
 //(credits, battle, world, field, swirl, menu, condor, submarine and chocobo tempo are very close)
 void C_0074C7E4(struct t_aa0 *bp08) {
 //#pragma pack(1)
@@ -493,7 +493,7 @@ void C_0074C7E4(struct t_aa0 *bp08) {
 				D_00DE69EC = 0;
 			} else {
 				D_00DE69F0 = lolo.local_2 - D_00DE6908;
-				if(C_0074C98D())//get "allowsFrameSkip"?
+				if(C_0074C98D())//[local]get "allowsFrameSkip"?
 					D_00DE69EC = 1;
 				else
 					D_00DE69EC = 0;
@@ -525,7 +525,7 @@ void C_0074C980(int bp08) {
 	D_00969950 = bp08;
 }
 
-//get "allowsFrameSkip"?
+//[local]get "allowsFrameSkip"?
 int C_0074C98D() {
 	return D_00969950;
 }

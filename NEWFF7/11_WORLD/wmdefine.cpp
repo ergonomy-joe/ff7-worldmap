@@ -5,7 +5,7 @@
 */
 #define __FF7FILE__ "C:\\FF7\\src\\wm\\wmdefine.cpp"
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 ////////////////////////////////////////
 //TODO in another module?
@@ -16,14 +16,17 @@ short D_00E2D200;
 //char 00E2D204[0x3d4]?
 struct SVECTOR D_00E2D5D8;
 ////////////////////////////////////////
-unsigned char *D_00E2D5E0;
-unsigned char *D_00E2D5E4;
-unsigned char *D_00E2D5E8;
-unsigned char *D_00E2D5EC;
-unsigned char *D_00E2D5F0;
-unsigned char *D_00E2D5F4;
-unsigned char *D_00E2D5F8;
-struct POLY_GT3 *D_00E2D5FC;
+unsigned char *D_00E2D5E0;//[0x80117000]
+unsigned char *D_00E2D5E4;//[0x80190000]
+//-- --
+unsigned char *D_00E2D5E8;//[0x80117000]
+unsigned char *D_00E2D5EC;//[0x8013a800]
+unsigned char *D_00E2D5F0;//[0x8014a600]
+unsigned char *D_00E2D5F4;//[0x8014fc00]
+//-- --
+unsigned char *D_00E2D5F8;//[0x80156000]
+struct POLY_GT3 *D_00E2D5FC;//[0x801bd800]
+//-- --
 char *D_00E2D600;
 ////////////////////////////////////////
 //wmdefine:init?

@@ -5,7 +5,7 @@
 */
 //WORLD MAP -- Manage Terrain
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 ////////////////////////////////////////
 struct t_wm_local_BlockLoadInfo {//size 8
@@ -72,7 +72,7 @@ struct t_wm_local_ChunkLoadInfo *D_00E28CD8;//[2]"must load chunks" pool head
 int D_00E28CDC;//[0]flag:allow control/move?
 //D_00E28CE0
 ////////////////////////////////////////
-//some inflate function[world map]?
+//[local]some inflate function[world map]?
 void C_0074FFC0(unsigned char *src, unsigned char *dst) {
 	struct {
 		unsigned char *pRefEnd;
@@ -189,8 +189,8 @@ void C_0075027C(struct VECTOR *bp08, int bp0c) {
 				D_00E04918.vz += (0x1c << 13);
 			else if(bp08->vz - D_00E04918.vz < -(0xe << 13))
 				D_00E04918.vz -= (0x1c << 13);
-			D_00E04918.vx = (D_00E04918.vx * 3 + bp08->vx) >> 2;
-			D_00E04918.vz = (D_00E04918.vz * 3 + bp08->vz) >> 2;
+			D_00E04918.vx = WM_ATTEN(D_00E04918.vx, bp08->vx, 2);
+			D_00E04918.vz = WM_ATTEN(D_00E04918.vz, bp08->vz, 2);
 			C_00750202(&D_00E04918);//wm:clamp x,z?
 #define LOCAL_ABS(res,val) if((val) > 0) (res) = (val); else (res) = -(val)
 			LOCAL_ABS(lolo.dwDiffX, bp08->vx - D_00E04918.vx);
@@ -219,15 +219,15 @@ void C_00750466(int bp08) {
 	D_00E28CD4 = bp08;
 }
 
-void C_007504D7(void);//this module:init cont'd(1)
-void C_007505D7(void);//this module:init cont'd(2)
-void C_00750641(void);//this module:init cont'd(3)
+void C_007504D7(void);//[local]this module:init cont'd(1)
+void C_007505D7(void);//[local]this module:init cont'd(2)
+void C_00750641(void);//[local]this module:init cont'd(3)
 
 //wm:terrain init/reset stuff?
 void C_00750473() {
-	C_007504D7();//this module:init cont'd(1)
-	C_007505D7();//this module:init cont'd(2)
-	C_00750641();//this module:init cont'd(3)
+	C_007504D7();//[local]this module:init cont'd(1)
+	C_007505D7();//[local]this module:init cont'd(2)
+	C_00750641();//[local]this module:init cont'd(3)
 	D_00E04604 = 0;
 	D_00E28CDC = 0;
 	D_00E28CD0 = 0;
@@ -238,7 +238,7 @@ void C_00750473() {
 	D_00E28CD4 = 0;
 }
 
-//this module:init cont'd(1)
+//[local]this module:init cont'd(1)
 void C_007504D7() {
 	short i;
 
@@ -265,7 +265,7 @@ void C_007504D7() {
 	D_00E28CB4 = 0;
 }
 
-//this module:init cont'd(2)
+//[local]this module:init cont'd(2)
 void C_007505D7() {
 	short i;
 
@@ -278,7 +278,7 @@ void C_007505D7() {
 	D_00E04910 = 0;
 }
 
-//this module:init cont'd(3)
+//[local]this module:init cont'd(3)
 void C_00750641() {
 	short i;
 
@@ -331,14 +331,14 @@ int __00750793() {
 	return D_00E28CBC;
 }
 
-void C_007509B2(struct VECTOR *);//update chunks/blocks lists?
-void C_00750D99(short, short);//try load 1 scheduled chunk data?
-void C_007511CD(void );//remove loaded block from list
-short C_007512EA(void);//count "scheduled to load(2)"?
-void C_00751408(void);//parse "must load chunks" list and decompress block data if present?
-void C_0075164A(struct VECTOR *, short);//make new chunks list?
-void C_00751EFC(struct VECTOR *, struct VECTOR *, struct VECTOR *, short);//render terrain:
-void C_00753348(void);//<empty>
+void C_007509B2(struct VECTOR *);//[local]update chunks/blocks lists?
+void C_00750D99(short, short);//[local]try load 1 scheduled chunk data?
+void C_007511CD(void );//[local]remove loaded block from list
+short C_007512EA(void);//[local]count "scheduled to load(2)"?
+void C_00751408(void);//[local]parse "must load chunks" list and decompress block data if present?
+void C_0075164A(struct VECTOR *, short);//[local]make new chunks list?
+void C_00751EFC(struct VECTOR *, struct VECTOR *, struct VECTOR *, short);//[local]render terrain:
+void C_00753348(void);//[local]<empty>
 
 //wm:refresh terrain stuff?
 void C_0075079D(short wAngle/*bp08*/, int bp0c) {
@@ -373,16 +373,16 @@ void C_0075079D(short wAngle/*bp08*/, int bp0c) {
 			lolo.local_16.vz += (0x1c << 13);
 		else if(lolo.local_16.vz >= (0x1c << 13))
 			lolo.local_16.vz -= (0x1c << 13);
-		C_007509B2(&lolo.local_16);//update chunks/blocks lists?
-		C_0075164A(&lolo.local_8, wAngle);//make new chunks list?
+		C_007509B2(&lolo.local_16);//[local]update chunks/blocks lists?
+		C_0075164A(&lolo.local_8, wAngle);//[local]make new chunks list?
 		C_00750134(&lolo.local_16, 0, &lolo.wChunkX, &lolo.wChunkY);//wm:world to chunk coordinates?
-		C_00750D99(lolo.wChunkX, lolo.wChunkY);//try load 1 scheduled chunk data?
-		C_007511CD();//remove loaded block from list
-		C_00751408();//parse "must load chunks" list and decompress block data if present?
+		C_00750D99(lolo.wChunkX, lolo.wChunkY);//[local]try load 1 scheduled chunk data?
+		C_007511CD();//[local]remove loaded block from list
+		C_00751408();//[local]parse "must load chunks" list and decompress block data if present?
 		//-- fade in/out --
 		//(in case more than 2 new chunks for 5 seconds(300 frames)?)
 		lolo.local_20 = D_00E28C40;
-		D_00E28C40 = /*lolo.local_22*/(C_007512EA() > 2)?D_00E28C40 + 1:0;//count "scheduled to load(2)"?
+		D_00E28C40 = /*lolo.local_22*/(C_007512EA() > 2)?D_00E28C40 + 1:0;//[local]count "scheduled to load(2)"?
 		if(lolo.local_20 < 300 && D_00E28C40 >= 300)
 			C_0074D955(1/*fade out*/);//wm:start some fade in/out?
 		else if(lolo.local_20 >= 300 && D_00E28C40 == 0)
@@ -400,17 +400,17 @@ void C_0075079D(short wAngle/*bp08*/, int bp0c) {
 	D_00E37524 = (C_0074D330() == 2)?16000:0;//[undersea fog]distance threshold?
 	//-- --
 	if(bp0c)
-		C_00751EFC(&lolo.local_4, &lolo.local_8, &lolo.local_12, wAngle);//render terrain:
+		C_00751EFC(&lolo.local_4, &lolo.local_8, &lolo.local_12, wAngle);//[local]render terrain:
 	//-- --
 	if(C_0074D4DC())//wm:returns true[debug stuff?]
-		C_00753348();//<empty>
+		C_00753348();//[local]<empty>
 	//-- --
 }
 
-short C_00750C20(short, short);//make blockId
-struct t_wm_local_BlockLoadInfo *C_00750C84(struct t_wm_local_BlockLoadInfo *);
+short C_00750C20(short, short);//[local]make blockId
+struct t_wm_local_BlockLoadInfo *C_00750C84(struct t_wm_local_BlockLoadInfo *);//[local]
 
-//update chunks/blocks lists?
+//[local]update chunks/blocks lists?
 void C_007509B2(struct VECTOR *bp08) {
 	struct {
 		int dwY_1;//local_11
@@ -444,7 +444,7 @@ void C_007509B2(struct VECTOR *bp08) {
 			D_00E28B7C = lolo.pElt->pNext;
 			lolo.pElt->pNext = lolo.pMustLoadHead;
 			lolo.pMustLoadHead = lolo.pElt;
-			lolo.pElt->wBlockId = C_00750C20(lolo.dwX, lolo.dwY);//make blockId
+			lolo.pElt->wBlockId = C_00750C20(lolo.dwX, lolo.dwY);//[local]make blockId
 		}//end for
 	}//end for
 	//-- remove duplicates --
@@ -494,11 +494,11 @@ void C_007509B2(struct VECTOR *bp08) {
 	for(
 		lolo.pElt = lolo.pMustLoadHead;
 		lolo.pElt;
-		lolo.pElt = C_00750C84(lolo.pElt)
+		lolo.pElt = C_00750C84(lolo.pElt)//[local]
 	);
 }
 
-//make blockId
+//[local]make blockId
 short C_00750C20(short wX/*bp08*/, short wY/*bp0c*/) {
 	if(wX < 0)
 		wX += 9;
@@ -512,8 +512,9 @@ short C_00750C20(short wX/*bp08*/, short wY/*bp0c*/) {
 	return wY * 9 + wX;
 }
 
-struct t_wm_local_BlockLoadInfo *C_00750D06(void);//new "scheduled" element
+struct t_wm_local_BlockLoadInfo *C_00750D06(void);//[local]new "scheduled" element
 
+//[local]
 struct t_wm_local_BlockLoadInfo *C_00750C84(struct t_wm_local_BlockLoadInfo *bp08) {
 	struct {
 		struct t_wm_local_BlockLoadInfo *pNextElt;//local_2
@@ -521,7 +522,7 @@ struct t_wm_local_BlockLoadInfo *C_00750C84(struct t_wm_local_BlockLoadInfo *bp0
 	}lolo;
 
 	lolo.pNextElt = 0;
-	lolo.pNewElt = C_00750D06();//new "scheduled" element
+	lolo.pNewElt = C_00750D06();//[local]new "scheduled" element
 	if(lolo.pNewElt) {
 		bp08->f_06 = (lolo.pNewElt - &(D_00E04928[0]));
 		D_00E04928[bp08->f_06].wBlockId = bp08->wBlockId;
@@ -537,7 +538,7 @@ struct t_wm_local_BlockLoadInfo *C_00750C84(struct t_wm_local_BlockLoadInfo *bp0
 	return lolo.pNextElt;
 }
 
-//new "scheduled" element
+//[local]new "scheduled" element
 struct t_wm_local_BlockLoadInfo *C_00750D06() {
 	struct {
 		struct t_wm_local_BlockLoadInfo *pPrevElt;//local_2
@@ -570,9 +571,9 @@ struct t_wm_local_BlockLoadInfo *C_00750D06() {
 	return lolo.pNewElt;
 }
 
-void C_00750EFA(struct t_wm_local_BlockLoadInfo *, struct t_wm_local_BlockLoadInfo *);//remove from scheduled list->load
+void C_00750EFA(struct t_wm_local_BlockLoadInfo *, struct t_wm_local_BlockLoadInfo *);//[local]remove from scheduled list->load
 
-//try load 1 scheduled chunk data?
+//[local]try load 1 scheduled chunk data?
 void C_00750D99(short wChunkX/*bp08*/, short wChunkY/*bp0c*/) {
 	struct {
 		int dwDstChunkY;//local_10
@@ -616,23 +617,23 @@ void C_00750D99(short wChunkX/*bp08*/, short wChunkY/*bp0c*/) {
 		if(lolo.local_7 == 0)
 			C_0074C9A0(0x22);//<empty>:some error management?
 		//-- --
-		C_00750EFA(lolo.local_7, lolo.local_9);//remove from scheduled list->load
+		C_00750EFA(lolo.local_7, lolo.local_9);//[local]remove from scheduled list->load
 	}
 }
 
-void C_00750F3C(struct t_wm_local_BlockLoadInfo *);//load block data
+void C_00750F3C(struct t_wm_local_BlockLoadInfo *);//[local]load block data
 
-//remove from scheduled list->load
+//[local]remove from scheduled list->load
 void C_00750EFA(struct t_wm_local_BlockLoadInfo *bp08, struct t_wm_local_BlockLoadInfo *bp0c) {
 	LIST_REMOVE(bp08, bp0c, D_00E28C24);//head of "scheduled to load"
-	C_00750F3C(bp08);//load block data
+	C_00750F3C(bp08);//[local]load block data
 	//-- put back in "pool" --
 	LIST_PUSH(bp08, D_00E28B7C);
 }
 
-void C_007512C2(void);//set "latency" counter?
+void C_007512C2(void);//[local]set "latency" counter?
 
-//load block data
+//[local]load block data
 void C_00750F3C(struct t_wm_local_BlockLoadInfo *bp08) {
 	struct {
 		int local_6;
@@ -692,12 +693,12 @@ void C_00750F3C(struct t_wm_local_BlockLoadInfo *bp08) {
 	//-- --
 	D_00E28CAC = D_00DFC480 * 5;
 	D_00E04600 = bp08->f_06;
-	C_007512C2();//set "latency" counter?
+	C_007512C2();//[local]set "latency" counter?
 }
 
-void C_00751322(struct t_wm_local_BlockLoadInfo *);
+void C_00751322(struct t_wm_local_BlockLoadInfo *);//[local]
 
-//remove loaded block from list
+//[local]remove loaded block from list
 void C_007511CD() {
 	struct {
 		struct t_wm_local_BlockLoadInfo *pPrevElt;//local_2
@@ -721,14 +722,14 @@ void C_007511CD() {
 		//
 		LIST_PUSH(lolo.pElt, D_00E28C28);//head of "loaded blocks"?
 		//-- --
-		C_00751322(lolo.pElt);
+		C_00751322(lolo.pElt);//[local]
 		D_00E04600 = -1;
 	}
 	//-- decrement "latency" counter --
 	D_00E28CAC -= /*lolo.local_3*/(D_00E28CAC != 0 && D_00E28CAC < D_00DFC480 * 5);
 }
 
-//set "latency" counter?
+//[local]set "latency" counter?
 void C_007512C2() {
 	if(D_00E04600 >= 0) {
 		D_00E28CAC = D_00DFC480 * 5 - 1;
@@ -736,7 +737,7 @@ void C_007512C2() {
 	}
 }
 
-//count "scheduled to load(2)"?
+//[local]count "scheduled to load(2)"?
 short C_007512EA() {
 	struct {
 		int dwCount;//local_2
@@ -752,18 +753,19 @@ short C_007512EA() {
 	return lolo.dwCount;
 }
 
-void C_00751374(struct t_wm_TerrainChunkInfo *);//check for loaded chunks?
+void C_00751374(struct t_wm_TerrainChunkInfo *);//[local]check for loaded chunks?
 
+//[local]
 void C_00751322(struct t_wm_local_BlockLoadInfo *bp08) {
 	struct t_wm_TerrainChunkInfo *pChunk;
 
 	for(pChunk = D_00E28CC4; pChunk; pChunk = pChunk->pNext) {
 		if((pChunk->wChunkY >> 2) * 9 + (pChunk->wChunkX >> 2) == bp08->wBlockId)
-			C_00751374(pChunk);//check for loaded chunks?
+			C_00751374(pChunk);//[local]check for loaded chunks?
 	}//end for
 }
 
-//check for loaded chunks?
+//[local]check for loaded chunks?
 void C_00751374(struct t_wm_TerrainChunkInfo *pChunk/*bp08*/) {
 	struct t_wm_local_ChunkLoadInfo *local_1;
 
@@ -785,9 +787,9 @@ void C_00751374(struct t_wm_TerrainChunkInfo *pChunk/*bp08*/) {
 	}
 }
 
-void C_0075155A(struct t_wm_TerrainChunkInfo *, struct t_wm_local_BlockLoadInfo *);//decompress/get chunk data?
+void C_0075155A(struct t_wm_TerrainChunkInfo *, struct t_wm_local_BlockLoadInfo *);//[local]decompress/get chunk data?
 
-//parse "must load chunks" list and decompress block data if present?
+//[local]parse "must load chunks" list and decompress block data if present?
 void C_00751408() {
 	struct {
 		struct t_wm_local_BlockLoadInfo *pBlock;//local_6
@@ -811,7 +813,7 @@ void C_00751408() {
 			lolo.pBlock = lolo.pBlock->pNext
 		);
 		if(lolo.pBlock) {//else 00751547
-			C_0075155A(lolo.local_2->pChunk, lolo.pBlock);//decompress/get chunk data?
+			C_0075155A(lolo.local_2->pChunk, lolo.pBlock);//[local]decompress/get chunk data?
 			for(
 				lolo.pPrevChunk = 0, lolo.pChunk = D_00E28CC4;
 				lolo.pChunk && lolo.pChunk != lolo.local_2->pChunk;
@@ -830,7 +832,7 @@ void C_00751408() {
 	D_00E04910 = 1;
 }
 
-//decompress/get chunk data?
+//[local]decompress/get chunk data?
 void C_0075155A(struct t_wm_TerrainChunkInfo *pChunk/*bp08*/, struct t_wm_local_BlockLoadInfo *pBlock/*bp0c*/) {
 	struct {
 		short *local_3;
@@ -841,7 +843,7 @@ void C_0075155A(struct t_wm_TerrainChunkInfo *pChunk/*bp08*/, struct t_wm_local_
 	lolo.pCompressed = (unsigned *)D_00E045FC[pBlock - &(D_00E04928[0])];
 	lolo.pInflated = D_00E04970[pChunk - &(D_00E04610[0])];
 	lolo.pCompressed += lolo.pCompressed[((pChunk->wChunkY & 3) << 2) | (pChunk->wChunkX & 3)] >> 2;
-	C_0074FFC0((unsigned char *)lolo.pCompressed, lolo.pInflated);//some inflate function[world map]?
+	C_0074FFC0((unsigned char *)lolo.pCompressed, lolo.pInflated);//[local]some inflate function[world map]?
 	lolo.local_3 = (short *)lolo.pInflated;
 	pChunk->f_04 = (struct t_wm_TerrainTriangle *)&(lolo.local_3[2]);
 	pChunk->wTriangleCount = lolo.local_3[0];
@@ -850,14 +852,14 @@ void C_0075155A(struct t_wm_TerrainChunkInfo *pChunk/*bp08*/, struct t_wm_local_
 	C_00760E1D(&(pChunk->f_04[0]), &(pChunk->f_04[pChunk->wTriangleCount]), 1);//wm:adjust terrain triangle u,v?
 }
 
-struct t_wm_local_BlockLoadInfo *C_007518F6(short);//look for in "loaded blocks"?
-int C_00751962(short);//block already in "scheduled to load(2)"?
-int C_0075199C(void);//refresh/count loaded chunks?
-void C_00751AC4(struct VECTOR *, short, int [][5]);//make chunk "flag map"?
-int C_00751D44(struct t_wm_TerrainChunkInfo *, short, short, short *, short *);//make chunk distance?
-struct t_wm_TerrainChunkInfo *C_00751E43(void);//"alloc" element?
+struct t_wm_local_BlockLoadInfo *C_007518F6(short);//[local]look for in "loaded blocks"?
+int C_00751962(short);//[local]block already in "scheduled to load(2)"?
+int C_0075199C(void);//[local]refresh/count loaded chunks?
+void C_00751AC4(struct VECTOR *, short, int [][5]);//[local]make chunk "flag map"?
+int C_00751D44(struct t_wm_TerrainChunkInfo *, short, short, short *, short *);//[local]make chunk distance?
+struct t_wm_TerrainChunkInfo *C_00751E43(void);//[local]"alloc" element?
 
-//make new chunks list?
+//[local]make new chunks list?
 void C_0075164A(struct VECTOR *sWorldPos/*bp08*/, short wAngle/*bp0c*/) {
 	struct {
 		struct t_wm_local_BlockLoadInfo *pBlock;//bp_8c
@@ -874,17 +876,17 @@ void C_0075164A(struct VECTOR *sWorldPos/*bp08*/, short wAngle/*bp0c*/) {
 	}lolo;
 
 	//-- --
-	if(C_0075199C() >= 16)//refresh/count loaded chunks?
+	if(C_0075199C() >= 16)//[local]refresh/count loaded chunks?
 		return;
 	//-- --
 	C_00750134(sWorldPos, 0, &lolo.wChunkX, &lolo.wChunkY);//wm:world to chunk coordinates?
-	C_00751AC4(sWorldPos, wAngle, lolo.bp_74);//make chunk "flag map"?
+	C_00751AC4(sWorldPos, wAngle, lolo.bp_74);//[local]make chunk "flag map"?
 	for(lolo.pChunk = D_00E045F8; lolo.pChunk; lolo.pChunk = lolo.pChunk->pNext) {
-		if(C_00751D44(lolo.pChunk, lolo.wChunkX, lolo.wChunkY, &lolo.i, &lolo.j))//make chunk distance?
+		if(C_00751D44(lolo.pChunk, lolo.wChunkX, lolo.wChunkY, &lolo.i, &lolo.j))//[local]make chunk distance?
 			lolo.bp_74[lolo.j + 2][lolo.i + 2] = 0;
 	}//end for
 	for(lolo.pChunk = D_00E28CC4; lolo.pChunk; lolo.pChunk = lolo.pChunk->pNext) {
-		if(C_00751D44(lolo.pChunk, lolo.wChunkX, lolo.wChunkY, &lolo.i, &lolo.j))//make chunk distance?
+		if(C_00751D44(lolo.pChunk, lolo.wChunkX, lolo.wChunkY, &lolo.i, &lolo.j))//[local]make chunk distance?
 			lolo.bp_74[lolo.j + 2][lolo.i + 2] = 0;
 	}//end for
 	for(lolo.j = 0; lolo.j < 5; lolo.j ++) {
@@ -903,22 +905,22 @@ void C_0075164A(struct VECTOR *sWorldPos/*bp08*/, short wAngle/*bp0c*/) {
 				else if(lolo.wNewChunkY >= 0x1c)
 					lolo.wNewChunkY -= 0x1c;
 				//-- --
-				lolo.pChunk = C_00751E43();//"alloc" element?
+				lolo.pChunk = C_00751E43();//[local]"alloc" element?
 				if(lolo.pChunk) {//else 007518E8
 					lolo.pChunk->wChunkX = lolo.wNewChunkX;
 					lolo.pChunk->wChunkY = lolo.wNewChunkY;
 					lolo.dwBlockId = (lolo.wNewChunkY >> 2) * 9 + (lolo.wNewChunkX >> 2);
-					lolo.pBlock = C_007518F6(lolo.dwBlockId);//look for in "loaded blocks"?
+					lolo.pBlock = C_007518F6(lolo.dwBlockId);//[local]look for in "loaded blocks"?
 					if(lolo.pBlock) {
-						C_00751374(lolo.pChunk);//check for loaded chunks?
-					} else if(!C_00751962(lolo.dwBlockId)) {//block already in "scheduled to load(2)"?
+						C_00751374(lolo.pChunk);//[local]check for loaded chunks?
+					} else if(!C_00751962(lolo.dwBlockId)) {//[local]block already in "scheduled to load(2)"?
 						//-- --
 						if(D_00E28B7C == 0)
 							C_0074C9A0(0xf);//<empty>:some error management?
 						//-- --
 						LIST_POP(lolo.bp_0c, D_00E28B7C);
 						lolo.bp_0c->wBlockId = lolo.dwBlockId;
-						C_00750C84(lolo.bp_0c);
+						C_00750C84(lolo.bp_0c);//[local]
 					}
 				}
 			}
@@ -926,7 +928,7 @@ void C_0075164A(struct VECTOR *sWorldPos/*bp08*/, short wAngle/*bp0c*/) {
 	}//end for
 }
 
-//look for in "loaded blocks"?
+//[local]look for in "loaded blocks"?
 struct t_wm_local_BlockLoadInfo *C_007518F6(short wBlockId/*bp08*/) {
 	struct {
 		struct t_wm_local_BlockLoadInfo *pPrevBlock;//local_2
@@ -948,7 +950,7 @@ struct t_wm_local_BlockLoadInfo *C_007518F6(short wBlockId/*bp08*/) {
 	return lolo.pBlock;
 }
 
-//block already in "scheduled to load(2)"?
+//[local]block already in "scheduled to load(2)"?
 int C_00751962(short wBlockId/*bp08*/) {
 	struct t_wm_local_BlockLoadInfo *pElt;
 
@@ -961,7 +963,7 @@ int C_00751962(short wBlockId/*bp08*/) {
 	return pElt != 0;
 }
 
-//refresh/count loaded chunks?
+//[local]refresh/count loaded chunks?
 int C_0075199C() {
 	struct {
 		int dwCount;//local_5
@@ -995,7 +997,7 @@ int C_0075199C() {
 	return lolo.dwCount;
 }
 
-//make chunk "flag map"?
+//[local]make chunk "flag map"?
 void C_00751AC4(struct VECTOR *bp08, short wAngle/*bp0c*/, int bp10[][5]) {
 	struct {//xb8
 		struct VECTOR bp_ac;
@@ -1026,12 +1028,12 @@ void C_00751AC4(struct VECTOR *bp08, short wAngle/*bp0c*/, int bp10[][5]) {
 	psx_SetTransMatrix(&lolo.bp_9c);
 
 	lolo.sRot.vy = -wAngle + 0x380;
-	psx_RotMatrixXYZ(&lolo.sRot, &lolo.bp_9c);
+	psx_RotMatrix(&lolo.sRot, &lolo.bp_9c);
 	psx_SetRotMatrix(&lolo.bp_9c);
 	psx_RotTrans(&lolo.bp_7c, &lolo.bp_10, &lolo.dwFlags_unused);
 
 	lolo.sRot.vy = -wAngle - 0x380;
-	psx_RotMatrixXYZ(&lolo.sRot, &lolo.bp_9c);
+	psx_RotMatrix(&lolo.sRot, &lolo.bp_9c);
 	psx_SetRotMatrix(&lolo.bp_9c);
 	psx_RotTrans(&lolo.bp_7c, &lolo.bp_30, &lolo.dwFlags_unused);
 	//-- --
@@ -1055,7 +1057,7 @@ void C_00751AC4(struct VECTOR *bp08, short wAngle/*bp0c*/, int bp10[][5]) {
 	}//end for
 }
 
-//make chunk distance?
+//[local]make chunk distance?
 int C_00751D44(
 	struct t_wm_TerrainChunkInfo *bp08,
 		short wChunkX/*bp0c*/, short wChunkY/*bp10*/,
@@ -1078,7 +1080,7 @@ int C_00751D44(
 	return inline_abs(*pwChunkX) <= 2 && inline_abs(*pwChunkY) <= 2;
 }
 
-//"alloc" element?
+//[local]"alloc" element?
 struct t_wm_TerrainChunkInfo *C_00751E43() {
 	struct {
 		struct t_wm_TerrainChunkInfo *pPrevChunk;//local_2
@@ -1125,10 +1127,10 @@ struct t_wm_f0_temp {//size 0xf0
 	/*00*/struct t_wm_30_temp f_00[5];
 };
 
-struct t_wm_30_temp *C_00752D02(struct t_wm_TerrainChunkInfo *, struct t_wm_f0_temp *, short, short);
-void C_007530B3(struct t_wm_f0_temp *, struct SVECTOR *, struct SVECTOR *, int);//make 5 chunks info?
+struct t_wm_30_temp *C_00752D02(struct t_wm_TerrainChunkInfo *, struct t_wm_f0_temp *, short, short);//[local]
+void C_007530B3(struct t_wm_f0_temp *, struct SVECTOR *, struct SVECTOR *, int);//[local]make 5 chunks info?
 
-//render terrain:
+//[local]render terrain:
 void C_00751EFC(struct VECTOR *pVectPrevPos/*bp08*/, struct VECTOR *pVectPos_1/*bp0c*/, struct VECTOR *pVectPos_2/*bp10*/, short wAngle/*bp14*/) {
 	struct {//x1034
 		//local_1036 and above is for compiler
@@ -1224,12 +1226,12 @@ void C_00751EFC(struct VECTOR *pVectPrevPos/*bp08*/, struct VECTOR *pVectPos_1/*
 	lolo.dwDiff = (C_00761735() == WM_MODELID_05)?350:200;//wm:get model type(2)?
 	lolo.dwIncrY = /*lolo.local_1036*/(0x500 << ((D_00E28CC0 != 1 && D_00E28CD4 == 0)?0:1)) >> 3;
 	for(lolo.bp_ec = &(lolo.bp_102c[0][0]); lolo.bp_ec < &(lolo.bp_102c[0][8]); lolo.bp_ec ++) {
-		C_007530B3(lolo.bp_ec, &lolo.bp_c0, &lolo.sVectRot, lolo.dwDiff);//make 5 chunks info?
+		C_007530B3(lolo.bp_ec, &lolo.bp_c0, &lolo.sVectRot, lolo.dwDiff);//[local]make 5 chunks info?
 		lolo.sVectRot.vy += lolo.dwIncrY;
 	}//end for
 	lolo.sVectRot.vy = 0;
 	for(lolo.bp_ec = &(lolo.bp_102c[1][0]); lolo.bp_ec < &(lolo.bp_102c[1][8]); lolo.bp_ec ++) {
-		C_007530B3(lolo.bp_ec, &lolo.bp_c0, &lolo.sVectRot, lolo.dwDiff);//make 5 chunks info?
+		C_007530B3(lolo.bp_ec, &lolo.bp_c0, &lolo.sVectRot, lolo.dwDiff);//[local]make 5 chunks info?
 		lolo.sVectRot.vy -= lolo.dwIncrY;
 	}//end for
 	lolo.bp_e8[0] = &(lolo.bp_102c[0][0]);
@@ -1267,7 +1269,7 @@ void C_00751EFC(struct VECTOR *pVectPrevPos/*bp08*/, struct VECTOR *pVectPos_1/*
 		lolo.bp_18->pNext = lolo.bp_04;
 		lolo.bp_18 = lolo.bp_04;
 		//-- --
-		C_00751D44(lolo.bp_04, lolo.wPlayerChunkX, lolo.wPlayerChunkY, &lolo.wDiffChunkX, &lolo.wDiffChunkY);//make chunk distance?
+		C_00751D44(lolo.bp_04, lolo.wPlayerChunkX, lolo.wPlayerChunkY, &lolo.wDiffChunkX, &lolo.wDiffChunkY);//[local]make chunk distance?
 		lolo.bp_48.vx = (lolo.wDiffChunkX << 13) - lolo.bp_0c.vx;
 		lolo.bp_48.vy = -lolo.bp_0c.vy;
 		lolo.bp_48.vz = (lolo.wDiffChunkY << 13) - lolo.bp_0c.vz;
@@ -1279,7 +1281,7 @@ void C_00751EFC(struct VECTOR *pVectPrevPos/*bp08*/, struct VECTOR *pVectPos_1/*
 		if(lolo.bp_f4 == &(lolo.bp_e8[1]))
 			C_00758DA5(lolo.wPlayerChunkX, lolo.wPlayerChunkY);//wm:refresh bridge at?
 		//-- --
-		lolo.bp_38 = C_00752D02(lolo.bp_04, lolo.bp_102c[D_00E28CB8], lolo.wTerrainChunkX, lolo.wTerrainChunkY);
+		lolo.bp_38 = C_00752D02(lolo.bp_04, lolo.bp_102c[D_00E28CB8], lolo.wTerrainChunkX, lolo.wTerrainChunkY);//[local]
 		if(lolo.bp_38) {//else 00752546
 			for(
 				lolo.bp_3c = lolo.bp_f4;
@@ -1296,7 +1298,7 @@ void C_00751EFC(struct VECTOR *pVectPrevPos/*bp08*/, struct VECTOR *pVectPos_1/*
 			}
 		}
 		//-- --
-		lolo.bp_38 = C_00752D02(lolo.bp_04, lolo.bp_102c[!D_00E28CB8], lolo.wTerrainChunkX, lolo.wTerrainChunkY);
+		lolo.bp_38 = C_00752D02(lolo.bp_04, lolo.bp_102c[!D_00E28CB8], lolo.wTerrainChunkX, lolo.wTerrainChunkY);//[local]
 		if(lolo.bp_38) {//else 0075260E
 			for(
 				lolo.bp_3c = lolo.bp_f4;
@@ -1394,11 +1396,11 @@ C_00752AB6:
 	//-- --
 	D_00E28C44 ++;
 	C_00750134(pVectPos_1, &lolo.bp_100, &lolo.wTerrainChunkX, &lolo.wTerrainChunkY);//wm:world to chunk coordinates?
-	C_00751AC4(pVectPos_1, wAngle, lolo.bp_b4);//make chunk "flag map"?
+	C_00751AC4(pVectPos_1, wAngle, lolo.bp_b4);//[local]make chunk "flag map"?
 	lolo.bp_b8 = 0, lolo.bp_04 = D_00E045F8;
 	while(lolo.bp_04) {
 		if(
-			C_00751D44(lolo.bp_04, lolo.wTerrainChunkX, lolo.wTerrainChunkY, &lolo.wDiffChunkX, &lolo.wDiffChunkY) &&//make chunk distance?
+			C_00751D44(lolo.bp_04, lolo.wTerrainChunkX, lolo.wTerrainChunkY, &lolo.wDiffChunkX, &lolo.wDiffChunkY) &&//[local]make chunk distance?
 			lolo.bp_b4[lolo.wDiffChunkY + 2][lolo.wDiffChunkX + 2]
 		) {//else 00752CC2
 			lolo.bp_48.vx = (lolo.wDiffChunkX << 13) - lolo.bp_0c.vx;
@@ -1433,6 +1435,7 @@ C_00752AB6:
 	}
 }
 
+//[local]
 struct t_wm_30_temp *C_00752D02(struct t_wm_TerrainChunkInfo *bp08, struct t_wm_f0_temp *bp0c, short wChunkX/*bp10*/, short wChunkY/*bp14*/) {
 	struct {
 		int local_11;
@@ -1523,7 +1526,7 @@ struct t_wm_30_temp *C_00752D02(struct t_wm_TerrainChunkInfo *bp08, struct t_wm_
 	return lolo.local_10;
 }
 
-//make 5 chunks info?
+//[local]make 5 chunks info?
 /*
 	    +---+
 	    |   |
@@ -1541,7 +1544,7 @@ void C_007530B3(struct t_wm_f0_temp *bp08, struct SVECTOR *bp0c, struct SVECTOR 
 		struct t_wm_30_temp *local_1;
 	}lolo;
 
-	psx_RotMatrixXYZ(pSVectRot, &lolo.local_14);
+	psx_RotMatrix(pSVectRot, &lolo.local_14);
 	psx_SetRotMatrix(&lolo.local_14);
 	lolo.local_1 = &(bp08->f_00[0]);
 	psx_RotTrans(bp0c, &lolo.local_6, &lolo.dwFlags_unused);
@@ -1595,7 +1598,7 @@ void C_007530B3(struct t_wm_f0_temp *bp08, struct SVECTOR *bp0c, struct SVECTOR 
 	lolo.local_1->f_26 = pSVectRot->vy;
 }
 
-//<empty>
+//[local]<empty>
 void C_00753348() {
 }
 

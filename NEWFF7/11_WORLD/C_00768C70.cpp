@@ -5,10 +5,10 @@
 */
 //WORLD MAP -- dialog?[very similar to C_00630940.cpp]
 
-#include "ff7.h"
-#include "loadmenu.h"
-#include "menu_data.h"
-#include "field_data.h"
+#include "../ff7.h"
+#include "../08_FF7MENU/loadmenu.h"
+#include "../08_FF7MENU/menu_data.h"
+#include "../05_FIELD/field_data.h"
 ////////////////////////////////////////
 short D_00E3B130[4];
 short D_00E3B138[4][8];
@@ -28,7 +28,7 @@ short D_00E3B620[4];
 void __00768C70() {
 }
 
-//<empty>
+//[local]<empty>
 void C_00768C75(const char *_p08) {
 	//
 }
@@ -148,13 +148,13 @@ void __00769039(short wDialogId/*bp08*/, short bp0c) {
 
 int C_00769836(short, short);//open dialog window?
 void C_00769A66(short);//"1" -- expand window?
-void C_00769C02(short);//"2" --
+void C_00769C02(short);//"2" -- write text content?
 void C_0076ABE9(short);//"8" --
 void C_0076AC4F(short);//"0xc" --
 void C_0076AD5E(short);//"0xe/9" --
 int C_0076ADF7(short);//refresh/close dialog window?
 
-//dialog:refresh(1)
+//dialog:refresh
 int C_00769050(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/) {
 	switch(D_00CFF5B8[wDialogId].wStatus) {
 		case 0:
@@ -165,7 +165,7 @@ int C_00769050(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/)
 			C_00769A66(wDialogId);//"1" -- expand window?
 		break;
 		case 2:
-			C_00769C02(wDialogId);//"2" --
+			C_00769C02(wDialogId);//"2" -- write text content?
 		break;
 		case 8:
 			C_0076ABE9(wDialogId);//"8" --
@@ -192,12 +192,32 @@ int C_00769050(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/)
 				}
 			}
 		break;
-		case 6:
+		case 6://wait user input
 			if(D_00CFF5B8[wDialogId].f_2e & 1) {
 				;//
-			} else if(D_00CBF9D8->f_78.dwKEYON & BIT(5)) {
-				D_00CFF5B8[wDialogId].wStatus = 7;
-				C_0076ADF7(wDialogId);//refresh/close dialog window?
+			} else {
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				//
+				if(D_00CBF9D8->f_78.dwKEYON & BIT(5)) {
+					//
+					D_00CFF5B8[wDialogId].wStatus = 7;
+					C_0076ADF7(wDialogId);//refresh/close dialog window?
+				}
 			}
 		break;
 		case 0xe:
@@ -215,17 +235,20 @@ int C_00769050(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/)
 			C_0076AD5E(wDialogId);//"0xe/9" --
 		break;
 		case 5: case 7:
-			if(C_0076ADF7(wDialogId))//refresh/close dialog window?
+			if(C_0076ADF7(wDialogId)) {//refresh/close dialog window?
+				//
 				return 1;
+			}
+			//
 		break;
 	}//end switch
 
 	return 0;
 }
 
-void C_00769827(void);//play SE 1
+void C_00769827(void);//[local]play SE 1
 
-//dialog:refresh(2)
+//dialog:refresh(for ASK)
 int C_007693A1(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/, unsigned char bp10, unsigned char bp14, short *bp18) {
 	switch(D_00CFF5B8[wDialogId].wStatus) {
 		case 0:
@@ -236,7 +259,7 @@ int C_007693A1(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/,
 			C_00769A66(wDialogId);//"1" -- expand window?
 		break;
 		case 2:
-			C_00769C02(wDialogId);//"2" --
+			C_00769C02(wDialogId);//"2" -- write text content?
 		break;
 		case 8:
 			C_0076ABE9(wDialogId);//"8" --
@@ -263,19 +286,19 @@ int C_007693A1(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/,
 				}
 			}
 		break;
-		case 6:
+		case 6://wait user input
 			if(D_00CFF5B8[wDialogId].f_2e & 1) {
 				;//goto 007696DE
 			} else {
 				D_00CFF5B8[wDialogId].cDisplayHand = 1;
 				if(D_00CBF9D8->f_68.dwKEYON & BIT(12)) {
 					if(*bp18 > bp10)
-						C_00769827();//play SE 1
+						C_00769827();//[local]play SE 1
 					(*bp18) --;
 				}
 				if(D_00CBF9D8->f_68.dwKEYON & BIT(14)) {
 					if(*bp18 < bp14)
-						C_00769827();//play SE 1
+						C_00769827();//[local]play SE 1
 					(*bp18) ++;
 				}
 				if(*bp18 < bp10)
@@ -285,7 +308,7 @@ int C_007693A1(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/,
 				D_00CFF5B8[wDialogId].wRelHandX = 5;
 				D_00CFF5B8[wDialogId].wRelHandY = *bp18 * 0x10 + 6;
 				if(D_00CBF9D8->f_78.dwKEYON & BIT(5)) {//else 007696DE
-					C_00769827();//play SE 1
+					C_00769827();//[local]play SE 1
 					D_00CFF5B8[wDialogId].wStatus = 7;
 					C_0076ADF7(wDialogId);//refresh/close dialog window?
 				}
@@ -317,7 +340,7 @@ int C_007693A1(unsigned char wDialogId/*bp08*/, unsigned char wScriptId/*bp0c*/,
 	return 0;
 }
 
-//play SE 1
+//[local]play SE 1
 void C_00769827() {
 	C_0074580A(0x001);//sound:play SE?
 	//
@@ -329,7 +352,7 @@ void C_00769827() {
 //open dialog window?
 int C_00769836(short wDialogId/*bp08*/, short wScriptId/*bp0c*/) {
 	if(D_00E3B178 == 0) {
-		C_00768C75("No mes data!");
+		C_00768C75("No mes data!");//[local]<empty>
 		return 1;
 	}
 	if(D_00CC0960[wDialogId] != 0xff)
@@ -385,12 +408,12 @@ void C_00769A66(short wDialogId/*bp08*/) {
 		D_00CFF5B8[wDialogId].wStatus = 2;
 }
 
-short C_0076AF3D(short);
-void C_0076B375(unsigned short, unsigned char *);//int to FF7 string(1)
-void C_0076B432(unsigned short, unsigned char *);//int to FF7 string(2)
-void C_0076B515(unsigned short, unsigned char *);//int to FF7 string(3)
+short C_0076AF3D(short);//[local]
+void C_0076B375(unsigned short, unsigned char *);//[local]int to FF7 string(dec)
+void C_0076B432(unsigned short, unsigned char *);//[local]int to FF7 string(dec/leading spaces)
+void C_0076B515(unsigned short, unsigned char *);//[local]int to FF7 string(hex)
 
-//"2" --
+//"2" -- write text content?
 void C_00769C02(short wDialogId/*bp08*/) {
 	struct {
 		DECL_unsigned_short(bp_18);
@@ -433,7 +456,7 @@ void C_00769C02(short wDialogId/*bp08*/) {
 				D_00CFF5B8[wDialogId].wStatus = 6;
 				D_00E3B1E8[wDialogId] = 0;
 				goto C_0076AB44;
-			case 0xe7:
+			case 0xe7://CR
 				if(D_00CFF5B8[wDialogId].wDispCRCount == (D_00CFF5B8[wDialogId].wDialogHeight - 9) / 0x10 + D_00E3B620[wDialogId] - 1) {
 					D_00CFF5B8[wDialogId].wStatus = 4;
 					D_00E3B1F0[wDialogId] = 1;
@@ -491,7 +514,7 @@ void C_00769C02(short wDialogId/*bp08*/) {
 			//
 			//
 			//
-			case 0xea: case 0xeb: case 0xec: case 0xed: case 0xee: case 0xef: case 0xf0: case 0xf1: case 0xf2:
+			case 0xea: case 0xeb: case 0xec: case 0xed: case 0xee: case 0xef: case 0xf0: case 0xf1: case 0xf2://char names
 				lolo.bp_04 = *D_00E3B210[wDialogId] - 0xea;
 				lolo.bp_08 = C_006CB9B8(lolo.bp_04);//get character's name?
 				if(lolo.bp_08[D_00E3B1F8[wDialogId]] == 0xff || D_00E3B1F8[wDialogId] >= 9) {
@@ -505,7 +528,7 @@ void C_00769C02(short wDialogId/*bp08*/) {
 					D_00E3B1E8[wDialogId] -= lolo.bp_0c;
 				}
 			break;
-			case 0xf3: case 0xf4: case 0xf5:
+			case 0xf3: case 0xf4: case 0xf5://party names
 				lolo.bp_04 = D_00DC08F2[*D_00E3B210[wDialogId]];
 				if(lolo.bp_04 == 0xff) {//else 0076A148
 					if(D_00E3B1F8[wDialogId] >= 9) {
@@ -555,11 +578,11 @@ void C_00769C02(short wDialogId/*bp08*/) {
 						D_00CFF5B8[wDialogId].wDispTextLen --;
 						D_00E3B210[wDialogId] --;
 						if(D_00E3B1E0[wDialogId] == -1) {//else 0076A4C8
-							lolo.bp_04 = C_0076AF3D(wDialogId);
+							lolo.bp_04 = C_0076AF3D(wDialogId);//[local]
 							switch(D_00E3B210[wDialogId][1]) {
-								case 0xde: C_0076B375(lolo.bp_04, D_00E3B1A0[wDialogId]); break;//int to FF7 string(1)
-								case 0xe1: C_0076B432(lolo.bp_04, D_00E3B1A0[wDialogId]); break;//int to FF7 string(2)
-								case 0xdf: C_0076B515(lolo.bp_04, D_00E3B1A0[wDialogId]); break;//int to FF7 string(3)
+								case 0xde: C_0076B375(lolo.bp_04, D_00E3B1A0[wDialogId]); break;//[local]int to FF7 string(dec)
+								case 0xe1: C_0076B432(lolo.bp_04, D_00E3B1A0[wDialogId]); break;//[local]int to FF7 string(dec/leading spaces)
+								case 0xdf: C_0076B515(lolo.bp_04, D_00E3B1A0[wDialogId]); break;//[local]int to FF7 string(hex)
 							}//end switch
 							D_00E3B1E0[wDialogId] ++;
 						} else if(D_00E3B1A0[wDialogId][D_00E3B1E0[wDialogId]] == 0xff || D_00E3B1E0[wDialogId] >= 0x10) {//else 0076A545
@@ -597,7 +620,7 @@ void C_00769C02(short wDialogId/*bp08*/) {
 							D_00E3B1E8[wDialogId] -= lolo.bp_0c;
 						}
 					break;
-					case 0xd2: case 0xd3: case 0xd4: case 0xd5:
+					case 0xd2: case 0xd3: case 0xd4: case 0xd5://color
 					case 0xd6: case 0xd7: case 0xd8: case 0xd9:
 					case 0xda: case 0xdb: case 0xe9:
 						D_00E3B220[wDialogId][D_00CFF5B8[wDialogId].wDispTextLen] = *D_00E3B210[wDialogId];
@@ -708,6 +731,7 @@ int C_0076ADF7(short wDialogId/*bp08*/) {
 	return 0;
 }
 
+//[local]
 short C_0076AF3D(short wDialogId/*bp08*/) {
 	unsigned short bp_08;
 	unsigned short bp_04;
@@ -777,10 +801,10 @@ short C_0076AF3D(short wDialogId/*bp08*/) {
 	return bp_08;
 }
 
-//FF7 codes for '0123456789abcdef'
+//FF7 codes for '0123456789ABCDEF'[japanese version encoding: bug?]
 unsigned char D_0096E0B0[] = {0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x3A,0x3B,0x3C,0xB4,0xB5,0xB6,0xB7,0xB8,0xB9};
 
-//int to FF7 string(1)
+//[local]int to FF7 string(dec)
 void C_0076B375(unsigned short wValue/*bp08*/, unsigned char *bp0c) {
 	struct {
 		int local_4;
@@ -808,7 +832,7 @@ void C_0076B375(unsigned short wValue/*bp08*/, unsigned char *bp0c) {
 	bp0c[lolo.local_2 + 1] = 0xff;
 }
 
-//int to FF7 string(2)
+//[local]int to FF7 string(dec/leading spaces)
 void C_0076B432(unsigned short wValue/*bp08*/, unsigned char *bp0c) {
 	struct {
 		int local_4;
@@ -827,7 +851,7 @@ void C_0076B432(unsigned short wValue/*bp08*/, unsigned char *bp0c) {
 			bp0c[lolo.local_2] = D_0096E0B0[lolo.local_1];
 			lolo.local_2 ++;
 		} else if(lolo.local_4 == 0) {
-			bp0c[lolo.local_2] = 0x3f;
+			bp0c[lolo.local_2] = 0x3f;//space(japanese version)
 			lolo.local_2 ++;
 		}
 		wValue -= lolo.local_1 * lolo.local_3;
@@ -836,7 +860,7 @@ void C_0076B432(unsigned short wValue/*bp08*/, unsigned char *bp0c) {
 	bp0c[lolo.local_2 + 1] = 0xff;
 }
 
-//int to FF7 string(3)
+//[local]int to FF7 string(hex)
 void C_0076B515(unsigned short wValue/*bp08*/, unsigned char *bp0c) {
 	struct {
 		int local_4;
@@ -848,7 +872,7 @@ void C_0076B515(unsigned short wValue/*bp08*/, unsigned char *bp0c) {
 	lolo.local_4 = 0;
 	lolo.local_3 = 0x1000;
 	lolo.local_2 = 0;
-	for(; lolo.local_3 > 1; lolo.local_3 /= 0x10) {
+	for(; lolo.local_3 > 1; lolo.local_3 /= 16) {
 		lolo.local_1 = wValue / lolo.local_3;
 		if(lolo.local_4 || lolo.local_1) {
 			lolo.local_4 = 1;
@@ -876,7 +900,7 @@ int __0076B5D3(short bp08) {
 
 	//
 	if(D_00E3B178 == 0) {
-		C_00768C75("No mes data!");
+		C_00768C75("No mes data!");//[local]<empty>
 		return 0;
 	}
 	lolo.bp_14 = (unsigned char *)D_00E3B178;
@@ -946,7 +970,7 @@ void __0076B787(short bp08, short bp0c) {
 	}lolo;
 
 	if(D_00E3B178 == 0) {
-		C_00768C75("No mes data!");
+		C_00768C75("No mes data!");//[local]<empty>
 		return;
 	}
 	lolo.local_3 = (unsigned char *)D_00E3B178;

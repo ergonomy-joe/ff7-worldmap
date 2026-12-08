@@ -25,20 +25,37 @@
 #define setShadeTex(p, tge) \
 	((tge)?setcode(p, getcode(p)|0x01):setcode(p, getcode(p)&~0x01))
 
+#define setPolyF3(p)	setlen(p, 4),  setcode(p, 0x20)
 #define setPolyFT3(p)	setlen(p, 7),  setcode(p, 0x24)
+#define setPolyG3(p)	setlen(p, 6),  setcode(p, 0x30)
 #define setPolyGT3(p)	setlen(p, 9),  setcode(p, 0x34)
 #define setPolyF4(p)	setlen(p, 5),  setcode(p, 0x28)
 #define setPolyFT4(p)	setlen(p, 9),  setcode(p, 0x2c)
 #define setPolyG4(p)	setlen(p, 8),  setcode(p, 0x38)
 #define setPolyGT4(p)	setlen(p, 12),  setcode(p, 0x3c)
 
+#define setLineF2(p)	setlen(p, 3),  setcode(p, 0x40)
 #define setLineG2(p)	setlen(p, 4),  setcode(p, 0x50)
 #define setLineG3(p)	setlen(p, 7),  setcode(p, 0x58),(p)->pad   = 0x55555555
 
 #define setTile(p)	setlen(p, 3),  setcode(p, 0x60)
 #define setTile1(p)	setlen(p, 2),  setcode(p, 0x68)
 
- /*
+/*
+ *	Set/Add Vector/Rectangle Attributes
+ */
+#define setVector(v, _x, _y, _z) \
+	(v)->vx = _x, (v)->vy = _y, (v)->vz = _z	
+
+#define copyVector(v0, v1) \
+	(v0)->vx = (v1)->vx, (v0)->vy = (v1)->vy, (v0)->vz = (v1)->vz 
+
+#define addVector(v0, v1) \
+	(v0)->vx += (v1)->vx,	\
+	(v0)->vy += (v1)->vy,	\
+	(v0)->vz += (v1)->vz	
+
+/*
  * Set Primitive Colors
  */
 #define setRGB0(p,_r0,_g0,_b0)						\
@@ -285,7 +302,7 @@ struct TILE_8 {//size 0xc
 };
 
 struct TILE_1 {//size 0xc
-	/*00*/char __00[4];
+	/*00*/unsigned tag;
 	/*04*/unsigned char r0,g0,b0;
 	/*07*/unsigned char code;
 	//

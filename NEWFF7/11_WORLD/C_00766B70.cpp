@@ -5,11 +5,11 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
-#include "field_data.h"
-#include "menu_data.h"
-#include "loadmenu.h"
+#include "../05_FIELD/field_data.h"
+#include "../08_FF7MENU/menu_data.h"
+#include "../08_FF7MENU/loadmenu.h"
 ////////////////////////////////////////
 int D_00E3A87C;//counter to next encounter test
 int D_00E3A880;//flag countdown[for battle]?
@@ -44,10 +44,10 @@ int C_00766C6E() {
 	return D_00DC0CDA;
 }
 
-void C_007671CB(void);
-void C_00767218(unsigned char *, unsigned char *, int);//update characters list?
+void C_007671CB(void);//[local]
+void C_00767218(unsigned char *, unsigned char *, int);//[local]update characters list?
 
-void C_00766C7A(int *pForDispatcher/*bp08*/, int *forField/*bp0c*/, int bp10) {
+void C_00766C7A(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int bp10) {
 	struct {
 		struct VECTOR local_7;
 		int i;//local_3
@@ -63,13 +63,13 @@ void C_00766C7A(int *pForDispatcher/*bp08*/, int *forField/*bp0c*/, int bp10) {
 		C_0074C9A0(2);//<empty>:some error management?
 	//-- --
 	D_00E3A884 = /*lolo.local_8*/pForDispatcher?*pForDispatcher:0;
-	D_00E3A894 = /*lolo.local_9*/forField?*forField:0;
+	D_00E3A894 = /*lolo.local_9*/pForField?*pForField:0;
 	lolo.local_2 = (D_00DC0CD4 >> 12) & 3;
 	C_0074D3D1((lolo.local_2 >= 0 && lolo.local_2 < 3)?lolo.local_2:0);//wm:set view mode?
 	if((D_00E3A884 == 0 && D_00E3A894 == 0) || D_00E3A884 == 1 || D_00E3A884 == 2)
 		C_0074D2B9(D_00DC0CD4 & 0xfff);
 	C_0076831F((D_00DC0CD4 >> 14) & 3);//wm:set map/radar state
-	C_00767218(D_00DC09E5, D_00DBFD38.f_04f8, 0);//update characters list?
+	C_00767218(D_00DC09E5, D_00DBFD38.f_04f8, 0);//[local]update characters list?
 	C_00753A01(D_00DBFD38.dwPlayTime);//wm:randomize
 	C_00758D17(D_00DC0CD0);//wm:set bridges info word?
 	C_00750466(D_00DC0C92);//wm:set bridge move counter?
@@ -95,7 +95,7 @@ void C_00766C7A(int *pForDispatcher/*bp08*/, int *forField/*bp0c*/, int bp10) {
 				D_00DC0CC4[lolo.i] = 0;
 		}
 	}
-	C_007671CB();
+	C_007671CB();//[local]
 }
 
 void C_00766ECB() {
@@ -192,6 +192,7 @@ void C_007671AD(int bp08) {
 	D_00DC093B = 1;
 }
 
+//[local]
 void C_007671CB() {
 	D_00E3A880 = 0;
 	D_00DC093B = 0;
@@ -213,7 +214,7 @@ int C_0076720E() {
 	return D_00E3A894;
 }
 
-//update characters list?
+//[local]update characters list?
 void C_00767218(unsigned char *bp08, unsigned char *bp0c, int bp10) {
 	struct {
 		int dwCharMask_old;//local_5
@@ -259,7 +260,7 @@ int C_0076736E() {
 }
 
 void C_0076741C() {
-	C_00767218(D_00DC09E5, D_00DBFD38.f_04f8, C_0074D330() != 2);//update characters list?
+	C_00767218(D_00DC09E5, D_00DBFD38.f_04f8, C_0074D330() != 2);//[local]update characters list?
 	if(C_0074D330() != 2)
 		(C_00766560()?C_00766553:C_00762102)(C_0076736E());
 }
@@ -306,7 +307,7 @@ void C_00767533(int bp08) {
 	D_00E3A890 = bp08;
 }
 
-int C_00767641(void);
+int C_00767641(void);//[local]check encounter
 
 void C_00767540() {
 	struct {
@@ -332,7 +333,7 @@ void C_00767540() {
 				//-- --
 				if(D_00E3A87C ++ >= 16) {//else 00767631
 					D_00E3A87C = 0;
-					lolo.dwEncounterId = C_00767641();//check encounter
+					lolo.dwEncounterId = C_00767641();//[local]check encounter
 					if(lolo.dwEncounterId != -1) {//else 00767631
 						C_00762465(&lolo.local_11);
 						C_0074D7CD(lolo.dwEncounterId);
@@ -384,16 +385,16 @@ unsigned char D_0096DEE0[16] = {
 	0x80
 };
 
-int C_00767C55(void);//Enemy Lure/Away?
-int C_00767C77(void);//Pre-Emptive
-int C_00767C9E(void);//Pre-Emptive is level 5
-int C_00767CB5(void);//chocobo probability
-int C_00767CC1(void);//yuffie flag
-int C_00767CD0(void);//returns 1
-int C_00767CDA(void);//at least 2 members
-int C_00767D2C(void);//returns 1(bis)
+int C_00767C55(void);//[local]Enemy Lure/Away?
+int C_00767C77(void);//[local]Pre-Emptive
+int C_00767C9E(void);//[local]Pre-Emptive is level 5
+int C_00767CB5(void);//[local]chocobo probability
+int C_00767CC1(void);//[local]yuffie flag
+int C_00767CD0(void);//[local]returns 1
+int C_00767CDA(void);//[local]at least 2 members
+int C_00767D2C(void);//[local]returns 1(bis)
 
-//check encounter
+//[local]check encounter
 int C_00767641() {
 	struct {
 		//local_15 and above for compiler
@@ -451,7 +452,7 @@ int C_00767641() {
 			if(
 				C_00753BE8() < D_0096DEE0[lolo.dwLocation] &&//wm:random?
 				(C_00762136() == 1 || C_00762136() == 0x19) &&//wm:get current terrain?
-				C_00767CC1()//yuffie flag
+				C_00767CC1()//[local]yuffie flag
 			) {//else 00767853
 				lolo.dwLVL = C_006CB8D6(0);
 				for(
@@ -468,7 +469,7 @@ int C_00767641() {
 				D_00E3A888 = 0;
 				if(
 					C_00762191() &&//wm:is chocobo location?
-					C_00767CB5() &&//chocobo probability
+					C_00767CB5() &&//[local]chocobo probability
 					C_00761769(BIT(WM_MODELID_02)|BIT(WM_MODELID_01)|BIT(WM_MODELID_00))//wm:is current model in list(1)?
 				) {
 					lolo.local_3 = (C_00753BE8() << 12) / C_00767CB5();
@@ -487,11 +488,11 @@ int C_00767641() {
 						C_007674D2(D_00DE6B78.f_020[lolo.local_13][1]);
 					lolo.local_6 = lolo.dwEncounterId != -1;
 				}
-				lolo.local_2 = C_00753BE8() < C_00767C77();//Pre-Emptive
+				lolo.local_2 = C_00753BE8() < C_00767C77();//[local]Pre-Emptive
 				if(lolo.local_2 == 0) {//else 00767AC3
 					//-- --
 					if(C_00767CD0() && lolo.dwEncounterId < 0) {//else 00767A38
-						lolo.local_3 = C_00753BE8() << (C_00767C9E() + 8);//Pre-Emptive is level 5
+						lolo.local_3 = C_00753BE8() << (C_00767C9E() + 8);//[local]Pre-Emptive is level 5
 						lolo.local_5 = lolo.local_1->f_0e;
 						if(lolo.local_5 > lolo.local_3) {
 							lolo.dwEncounterId = lolo.local_1->f_0e & 0x3ff;
@@ -512,7 +513,7 @@ int C_00767641() {
 					}
 					//-- --
 					if(C_00767D2C() && lolo.dwEncounterId < 0) {//else 00767AC3
-						lolo.local_3 = C_00753BE8() << (C_00767C9E() + 8);//Pre-Emptive is level 5
+						lolo.local_3 = C_00753BE8() << (C_00767C9E() + 8);//[local]Pre-Emptive is level 5
 						lolo.local_5 = lolo.local_1->f_14;
 						if(lolo.local_5 > lolo.local_3) {
 							lolo.dwEncounterId = lolo.local_1->f_14 & 0x3ff;
@@ -554,39 +555,39 @@ int C_00767641() {
 	return lolo.dwEncounterId | (lolo.local_2 << 0x1f) | (lolo.local_9 << 0x1e);
 }
 
-//Enemy Lure/Away?
+//[local]Enemy Lure/Away?
 int C_00767C55() {
 	return D_00DBCAD9 * ((D_00DBCAD9 > 0x10) + 1);
 }
 
-//Pre-Emptive
+//[local]Pre-Emptive
 int C_00767C77() {
 	int local_1 = D_00DBCADB & 0x7f;
 
 	return local_1 * ((local_1 > 0x10) + 1);
 }
 
-//Pre-Emptive is level 5
+//[local]Pre-Emptive is level 5
 int C_00767C9E() {
 	return (D_00DBCADB & 0x80) != 0;
 }
 
-//chocobo probability
+//[local]chocobo probability
 int C_00767CB5() {
 	return D_00DBCADA;
 }
 
-//yuffie flag
+//[local]yuffie flag
 int C_00767CC1() {
 	return D_00DC0A61 & 1;
 }
 
-//returns 1
+//[local]returns 1
 int C_00767CD0() {
 	return 1;
 }
 
-//at least 2 members
+//[local]at least 2 members
 int C_00767CDA() {
 	struct {
 		int i;//local_2
@@ -600,7 +601,7 @@ int C_00767CDA() {
 	return lolo.dwCount > 1;
 }
 
-//returns 1(bis)
+//[local]returns 1(bis)
 int C_00767D2C() {
 	return 1;
 }

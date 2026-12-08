@@ -26,7 +26,7 @@
 //====---- ----====
 #include "ff7_macros.h"
 #include "ff7_structs.h"
-#include "ff7_sound.h"
+#include "10_FF7SND/ff7_sound.h"
 
 //====---- from init.cpp ----====
 extern void C_00401000(void);//battle:yama:init:...
@@ -66,12 +66,12 @@ extern const char *C_00407933(void);//minigame path(6)?
 extern void C_00408116(void);//main:after field?
 extern int C_004082BF(void);//main:open main archives?
 extern void C_00408747(int, int, const char *, HDC);//main:debug printf?
-extern void C_00408FA6(struct t_aa0 *);//MainDispatcher[BEGIN][callback]
-extern void C_004090C7(struct t_aa0 *);//MainDispatcher[END][callback]
-extern void C_004090E6(struct t_aa0 *);//MainDispatcher[UPDATE][callback]
-extern void C_00409DF1(int, int, int, struct t_aa0 *);//MainDispatcher[ONMOUSE][callback]
-extern void C_00409E39(int, int, int, struct t_aa0 *);//MainDispatcher[ONKEY][callback]
-extern void C_0040A091(int, int);//main:some base init/config?
+/*00408FA6*/extern void MAIN_BEGIN(struct t_aa0 *);
+/*004090C7*/extern void MAIN_END(struct t_aa0 *);
+/*004090E6*/extern void MAIN_UPDATE(struct t_aa0 *);
+/*00409DF1*/extern void MAIN_ONMOUSE(int, int, int, struct t_aa0 *);
+/*00409E39*/extern void MAIN_ONKEY(int, int, int, struct t_aa0 *);
+/*0040A091*/extern void main(int, char **);//main:some base init/config?
 //====---- from C_0040A460.cpp ----====
 extern int C_0040AAB0(void);//set time event -- counters?
 extern void C_0040AB52(void);//kill time event -- counters?
@@ -81,7 +81,7 @@ extern int *C_0040AC9A(void);//sm_movie:...
 extern void C_0040B1C0(void);
 extern void C_0040B27B(void);//sm_movie:...
 //====---- smcdfile.cpp ----====
-extern void *D_007B7470;//in scmdfile.cpp
+extern const unsigned D_007B7470;//in scmdfile.cpp
 
 extern unsigned char *D_009A13A8;
 extern void *D_009A13AC;
@@ -90,6 +90,22 @@ extern void *D_009A13BC;//in smcdfile.cpp?C_00419360.cpp?
 extern int C_00419210(const char *, int, int, void **, void (*)(void));//smcdfile:load file?
 extern int C_004192D9(const char *, int, void **, void (*)(void));//smcdfile:load & inflate file?
 //====---- from C_00419360.cpp ----====
+#define STR_SECTION_0 0	//Magic descriptions
+#define STR_SECTION_1 1	//Magic descriptions
+#define STR_SECTION_2 2	//Magic descriptions
+#define STR_SECTION_3 3	//Magic descriptions
+#define STR_SECTION_4 4	//Item descriptions
+#define STR_SECTION_5 5	//Command descriptions
+#define STR_SECTION_6 6	//Summon descriptions
+#define STR_SECTION_7 7
+#define STR_SECTION_8 8
+#define STR_SECTION_9 9	//Monster Magic descriptions
+#define STR_SECTION_A 0xa	//Weapon descriptions
+#define STR_SECTION_B 0xb	//Amor descriptions
+#define STR_SECTION_C 0xc	//Accessory descriptions
+#define STR_SECTION_D 0xd	//Materia descriptions
+#define STR_SECTION_E 0xe	//Key Item descriptions
+
 extern void C_00419360(void);//reset "TEXT heap"?
 extern void *C_00419379(int);//alloc memory on "TEXT heap"?
 extern int C_004193C2(int, int);
@@ -236,18 +252,18 @@ extern int C_0065EC65(int, int, int, int, int, int);//unused_console:init?
 extern void C_0065ED18(int);//unused_console:refresh/reset?
 extern void C_0065ED27(void);//unused_console:clean?
 //====---- from C_0065ED50.cpp ----====
-extern struct MATRIX *C_0065EE0C(struct MATRIX *, struct MATRIX *, struct MATRIX *);
-extern struct VECTOR *C_0065EF96(struct MATRIX *, struct SVECTOR *, struct VECTOR *);
-extern struct SVECTOR *C_0065F08B(struct MATRIX *, struct SVECTOR *, struct SVECTOR *);
-extern struct VECTOR *C_0065F257(struct MATRIX *, struct VECTOR *, struct VECTOR *);
-extern void C_0065F56D(short, struct MATRIX *);//rotation y
-extern void C_0065F5FA(short, struct MATRIX *);
-extern struct MATRIX *C_0065F687(struct SVECTOR *, struct MATRIX *);
-extern struct MATRIX *C_0065F6FC(struct SVECTOR *, struct MATRIX *);
-extern struct MATRIX *C_0065F76F(struct MATRIX *);
-extern struct MATRIX *C_0065F7E5(struct MATRIX *, struct MATRIX *, struct MATRIX *);
-extern void C_0065F85B(LPD3DVECTOR, LPD3DMATRIX);//general rotation matrix(1)
-extern void C_0065F987(LPD3DVECTOR, LPD3DMATRIX);//general rotation matrix(2)
+/*0065EE0C*/extern struct MATRIX *alt_MulMatrix0(struct MATRIX *, struct MATRIX *, struct MATRIX *);
+/*0065EF96*/extern struct VECTOR *alt_ApplyMatrix(struct MATRIX *, struct SVECTOR *, struct VECTOR *);
+/*0065F08B*/extern struct SVECTOR *alt_ApplyMatrixSV(struct MATRIX *, struct SVECTOR *, struct SVECTOR *);
+/*0065F257*/extern struct VECTOR *alt_ApplyMatrixLV(struct MATRIX *, struct VECTOR *, struct VECTOR *);
+/*0065F56D*/extern void alt_RotY(short, struct MATRIX *);
+/*0065F5FA*/extern void alt_RotZ(short, struct MATRIX *);
+/*0065F687*/extern struct MATRIX *alt_RotMatrix(struct SVECTOR *, struct MATRIX *);
+/*0065F6FC*/extern struct MATRIX *alt_RotMatrixYXZ(struct SVECTOR *, struct MATRIX *);
+extern struct MATRIX *C_0065F76F(struct MATRIX *);//identity matrix[for highway]
+/*0065F7E5*/extern struct MATRIX *alt_CompMatrix(struct MATRIX *, struct MATRIX *, struct MATRIX *);
+/*0065F85B*/extern void alt_RotMatrixYXZ_float(LPD3DVECTOR, LPD3DMATRIX);
+/*0065F987*/extern void alt_RotMatrix_float(LPD3DVECTOR, LPD3DMATRIX);
 //====---- from mem.cpp ----====
 /*0065FB40*/extern void mem_free(void *, const char *, int);
 /*0065FDA1*/extern void *mem_malloc(int, const char *, int);
@@ -267,50 +283,28 @@ extern void C_006602EC(void);//mem:USAGE(2)?
 /*00660457*/extern void TS_doubleToTimestamp(double, PLARGE_INTEGER);//double to LARGE_INTEGER?
 /*00660489*/extern double TS_getCyclesPerSecond(PLARGE_INTEGER);
 //====---- from g_drv.cpp ----====
-//WIREFRAME
-#define G_DRV_STATE_00 0
-//TEXTURE
-#define G_DRV_STATE_01 1
-//FILTER
-#define G_DRV_STATE_02 2
-//TEXTUREPERSPECTIVE
-#define G_DRV_STATE_03 3
-//TEXTUREMAPBLEND
-#define G_DRV_STATE_04 4
-//WRAPU
-#define G_DRV_STATE_05 5
-//WRAPV
-#define G_DRV_STATE_06 6
-//???
-//#define G_DRV_STATE_07 7
-//COLORKEY
-#define G_DRV_STATE_08 8
-//DITHER
-#define G_DRV_STATE_09 9
-//ALPHABLEND
-#define G_DRV_STATE_0A 0xa
-//ALPHATEST
-#define G_DRV_STATE_0B 0xb
-//ANTIALIAS
-#define G_DRV_STATE_0C 0xc
-//CULLMODE
-#define G_DRV_STATE_0D 0xd
-//NOCULL
-#define G_DRV_STATE_0E 0xe
-//DEPTHTEST
-#define G_DRV_STATE_0F 0xf
-//DEPTHMASK
-#define G_DRV_STATE_10 0x10
-//SHADEMODE
-#define G_DRV_STATE_11 0x11
-//SPECULAR
-#define G_DRV_STATE_12 0x12
-//light related
-#define G_DRV_STATE_13 0x13
-//FOG
-#define G_DRV_STATE_14 0x14
-//TEXTUREADDRESS
-#define G_DRV_STATE_15 0x15
+#define G_DRV_STATE_00 0	//WIREFRAME
+#define G_DRV_STATE_01 1	//TEXTURE
+#define G_DRV_STATE_02 2	//FILTER
+#define G_DRV_STATE_03 3	//TEXTUREPERSPECTIVE
+#define G_DRV_STATE_04 4	//TEXTUREMAPBLEND
+#define G_DRV_STATE_05 5	//WRAPU
+#define G_DRV_STATE_06 6	//WRAPV
+//#define G_DRV_STATE_07 7	//???
+#define G_DRV_STATE_08 8	//COLORKEY
+#define G_DRV_STATE_09 9	//DITHER
+#define G_DRV_STATE_0A 0xa	//ALPHABLEND
+#define G_DRV_STATE_0B 0xb	//ALPHATEST
+#define G_DRV_STATE_0C 0xc	//ANTIALIAS
+#define G_DRV_STATE_0D 0xd	//CULLMODE
+#define G_DRV_STATE_0E 0xe	//NOCULL
+#define G_DRV_STATE_0F 0xf	//DEPTHTEST
+#define G_DRV_STATE_10 0x10	//DEPTHMASK
+#define G_DRV_STATE_11 0x11	//SHADEMODE
+#define G_DRV_STATE_12 0x12	//SPECULAR
+#define G_DRV_STATE_13 0x13	//light related
+#define G_DRV_STATE_14 0x14	//FOG
+#define G_DRV_STATE_15 0x15	//TEXTUREADDRESS
 
 extern float C_006605CC(struct t_aa0 *);//g_drv:get some screen ratio?
 /*00660540*/extern int g_drv_lockSurface(int);//G_DRV_08:
@@ -358,8 +352,8 @@ extern void C_006619AA(double);
 /*00661A1C*/extern void psx_SetGeomScreen(int);
 /*00661AF1*/extern void psx_ReadGeomOffset(int *, int *);
 /*00661B12*/extern int psx_ReadGeomScreen(void);
-extern void C_00661B23(int, int);//psx:set view x,y(2)?
-extern void C_00661B68(int, int);//psx:set view x,y?
+/*00661B23*/extern void psx_SetGeomOffset_0(int, int);
+/*00661B68*/extern void psx_SetGeomOffset_alt(int, int);
 /*00661C07*/extern struct VECTOR *psx_ApplyMatrix(struct MATRIX *, struct SVECTOR *, struct VECTOR *);
 /*00661CA3*/extern struct VECTOR *psx_ApplyMatrixLV(struct MATRIX *, struct VECTOR *, struct VECTOR *);
 /*00661D3F*/extern struct SVECTOR *psx_ApplyMatrixSV(struct MATRIX *, struct SVECTOR *, struct SVECTOR *);
@@ -378,14 +372,14 @@ extern void C_00661B68(int, int);//psx:set view x,y?
 /*006625AB*/extern struct MATRIX *psx_RotMatrixX(int, struct MATRIX *);
 /*006626BC*/extern struct MATRIX *psx_RotMatrixY(int, struct MATRIX *);
 /*006627CD*/extern struct MATRIX *psx_RotMatrixZ(int, struct MATRIX *);
-/*006628DE*/extern struct MATRIX *psx_RotMatrixXYZ(struct SVECTOR *, struct MATRIX *);
+/*006628DE*/extern struct MATRIX *psx_RotMatrix(struct SVECTOR *, struct MATRIX *);//(XYZ)
 /*00662AD8*/extern struct MATRIX *psx_RotMatrixYXZ(struct SVECTOR *, struct MATRIX *);
 /*00662CD2*/extern struct MATRIX *psx_RotMatrixZYX(struct SVECTOR *, struct MATRIX *);
 /*00662ECC*/extern void psx_RotTrans(struct SVECTOR *, struct VECTOR *, int *);
 /*00662FA3*/extern void psx_RotTransSV(struct SVECTOR *, struct SVECTOR *, int *);
 /*0066307D*/extern int psx_RotTransPers(struct SVECTOR *, int *, int *, int *);
 extern void C_0066316F(int, int, int, struct MATRIX *, LPD3DVECTOR, struct SVECTOR *);
-extern int C_0066327E(struct SVECTOR *, int *, int *, int *);
+/*0066327E*/extern int psx_RotTransPers_alt(struct SVECTOR *, int *, int *, int *);
 /*0066332E*/extern void psx_SetBackColor(unsigned char, unsigned char, unsigned char);
 /*0066335F*/extern void psx_SetFarColor(int, int, int);
 /*00663390*/extern struct MATRIX *psx_ScaleMatrix(struct MATRIX *, struct VECTOR *);
@@ -403,10 +397,10 @@ extern struct MATRIX *C_00663813(struct MATRIX *, struct MATRIX *);
 /*00663A48*/extern int psx_VectorNormalSS(struct SVECTOR *, struct SVECTOR *);
 /*00663B32*/extern void psx_OuterProduct0(struct VECTOR *, struct VECTOR *, struct VECTOR *);
 /*00663B9F*/extern void psx_OuterProduct12(struct VECTOR *, struct VECTOR *, struct VECTOR *);
-extern void C_00663C1B(int);
-extern void C_00663C20(void);
-extern void C_00663C25(void);
-extern void C_00663C2A(int, int);
+/*00663C1B*/extern void psx_ResetGraph(int);
+/*00663C20*/extern void psx_PadStop(void);
+/*00663C25*/extern void psx_StopCallback(void);
+/*00663C2A*/extern void psx_SystemError(int, int);
 //====---- from dx_dbg.cpp ----====
 /*00664C09*/extern int dx_dbg_Try(HRESULT, const char *, int);
 /*00664C8B*/extern void dx_dbg_fclose(struct t_dx_dbg_14 *);
@@ -456,7 +450,7 @@ extern void *C_00667297(void);//psxgraph:get some scratchpad?
 extern void C_006672D0(void);//psxgraph:...
 extern void C_006672FA(int, int, struct t_dx_sfx_e0 *);//psxgraph:...
 extern void C_006673E4(unsigned char, unsigned char, unsigned char, int, tBGRA *);//psxgraph:...
-extern void C_00667482(int, int, struct t_dx_sfx_e0 *, int *);//psxgraph:...
+extern void C_00667482(int, int, struct t_dx_sfx_e0 *, struct t_psxgraph_CLUT *);//psxgraph:something about texturing?
 extern void C_00667A1E(struct SVECTOR *);//psxgraph:"gte_ldv0"?
 /*00667A2B*/extern void psxgraph_gte_ldv3(struct SVECTOR *, struct SVECTOR *, struct SVECTOR *);
 extern void C_00667A4A(void);//psxgraph:"gte_rtps"?
@@ -497,8 +491,8 @@ extern void C_0066A47E(void *);//psxgraph:DrawPrim?
 extern void C_0066BF08(void);//psxgraph:clean something?
 extern int C_0066BF8E(struct t_instance_8 *, struct t_dx_sfx_70 *);//psxgraph:"CREATE PRIMITIVE SYSTEM"
 extern void C_0066C19E(int);//psxgraph:...
-/*0066C287*/extern void psxgraph_DpqColor(unsigned char *, int, unsigned char *);
-/*0066C371*/extern void psxgraph_DpqColor3(unsigned char *, unsigned char *, unsigned char *, int, unsigned char *, unsigned char *, unsigned char *);
+/*0066C287*/extern void psxgraph_DpqColor(struct CVECTOR *, int, struct CVECTOR *);
+/*0066C371*/extern void psxgraph_DpqColor3(struct CVECTOR *, struct CVECTOR *, struct CVECTOR *, int, struct CVECTOR *, struct CVECTOR *, struct CVECTOR *);
 extern void C_0066C3B2(int);//psxgraph:set some flag
 extern int C_0066C3BF(void);//psxgraph:get some flag
 //====---- C_0066C3D0.cpp ----====
@@ -506,26 +500,26 @@ extern void C_0066C42E(int, struct t_rsd_0c *);
 extern void C_0066C49E(int, struct t_dx_sfx_e0 *);
 extern void C_0066C4BC(int, struct tSkeleton *);
 //====---- from C_0066C4F0.cpp ----====
-/*C_0066C4F0*/extern void fast_MatrixSetIdentity(LPD3DMATRIX);
-/*C_0066C53C*/extern void fast_MatrixResetTrans(LPD3DMATRIX);
-/*C_0066C56E*/extern void fast_MatrixMultiplication3x3(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
-/*C_0066C6CD*/extern void fast_MatrixMultiplication4x4_transpose(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
-/*C_0066C984*/extern void fast_MatrixMultiplication4x4(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
-/*C_0066CC3B*/extern void fast_MatrixMultiplicationRotTrans(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
-/*C_0066CDD6*/extern void fast_multVectorByRot(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
-/*C_0066CE40*/extern void fast_multVectorByTransform(LPD3DMATRIX, LPD3DVECTOR, struct tVECTOR_F4 *);
-/*C_0066CED8*/extern void fast_multVectorByRotTrans(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
-/*C_0066CF4D*/extern void fast_multVectorByRotTrans_Z_only(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
-/*C_0066CF7E*/extern void fast_multRotByVector(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
-/*C_0066CFE8*/extern void fast_multRotTransByVector(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
+/*0066C4F0*/extern void fast_MatrixSetIdentity(LPD3DMATRIX);
+/*0066C53C*/extern void fast_MatrixResetTrans(LPD3DMATRIX);
+/*0066C56E*/extern void fast_MatrixMultiplication3x3(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
+/*0066C6CD*/extern void fast_MatrixMultiplication4x4_transpose(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
+/*0066C984*/extern void fast_MatrixMultiplication4x4(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
+/*0066CC3B*/extern void fast_MatrixMultiplicationRotTrans(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
+/*0066CDD6*/extern void fast_multVectorByRot(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
+/*0066CE40*/extern void fast_multVectorByTransform(LPD3DMATRIX, LPD3DVECTOR, struct tVECTOR_F4 *);
+/*0066CED8*/extern void fast_multVectorByRotTrans(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
+/*0066CF4D*/extern void fast_multVectorByRotTrans_Z_only(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
+/*0066CF7E*/extern void fast_multRotByVector(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
+/*0066CFE8*/extern void fast_multRotTransByVector(LPD3DMATRIX, LPD3DVECTOR, LPD3DVECTOR);
 //====---- from dx_spr.cpp ----====
 extern void C_0066D95D(unsigned, struct t_dx_sfx_e0 *);//dx_spr:prepare some render state?
 extern void C_0066E104(int, struct t_dx_sfx_70 *);
-extern int C_0066E272(int, struct t_dx_sfx_e0 *);//dx_spr:alloc/prepare polygon?
-extern void C_0066E62C(struct t_dx_sfx_e0 *);//dx_spr:reset something?
-extern void C_0066E641(struct t_dx_sfx_e0 *, struct t_aa0 *);//dx_spr:render something?
+/*0066E272*/extern int dx_spr_StartPolygon(int, struct t_dx_sfx_e0 *);
+/*0066E62C*/extern void dx_spr_Reset(struct t_dx_sfx_e0 *);
+/*0066E641*/extern void dx_spr_Render(struct t_dx_sfx_e0 *, struct t_aa0 *);
 extern void C_0066E70A(int, LPD3DMATRIX, struct t_dx_sfx_e0 *);//dx_spr:...
-extern int C_0066E74C(int, struct t_dx_sfx_e0 *);//dx_spr:alloc/prepare line?
+/*0066E74C*/extern int dx_spr_StartLine(int, struct t_dx_sfx_e0 *);
 //====---- from dx_sfx.cpp ----====
 extern void C_00670483(struct tRenderState *);//dx_sfx:...
 extern void C_006700E0(int, struct t_g_drv_LockedVertexBuffer *);
@@ -557,6 +551,14 @@ extern void C_00673C30(void (*)(int, void *, void *), struct tPolygonInfo *);//d
 extern void C_00674402(struct t_dx_sfx_b8 *);//dx_sfx:...
 extern struct t_dx_sfx_e0 *C_00674418(int, int, int, struct t_dx_sfx_b8 *, struct t_instance_8 *, struct t_dx_sfx_70 *);//dx_sfx:...
 //====---- from rsd.cpp ----====
+#define BLEND_MODE_0 0
+#define BLEND_MODE_1 1
+#define BLEND_MODE_2 2
+#define BLEND_MODE_3 3
+#define BLEND_MODE_4 4	//Alpha blend?
+#define BLEND_MODE_5 5
+#define BLEND_MODE_6 6
+
 extern int C_00674530(void);//rsd:get "use PSX resources" flag
 extern void C_0067453A(int);//rsd:set "use PSX resources" flag
 extern void C_00674551(int);//rsd:set "RSD" flags
@@ -611,13 +613,13 @@ extern LPDIRECT3DMATERIAL C_0067A083(struct t_aa0 *);//dx_mat:create material?
 extern void C_0067A11B(int, struct fBGRA *, D3DMATERIAL *);//set some D3DMATERIAL content?
 extern void C_0067A1B6(struct tRenderState *);//dx_mat:release "struct tRenderState"
 extern struct tRenderState *C_0067A1D4(void);//dx_mat:init structure(size 0x64)?
-/*C_0067A254*/extern float dx_mat_degreeToRadian(float);
-/*C_0067A268*/extern float dx_mat_radianToDegree(float);//dx_mat:radian2degree?
-/*C_0067A3AF*/extern void dx_mat_D3DMATRIX_free(LPD3DMATRIX);
-/*C_0067A3D0*/extern LPD3DMATRIX dx_mat_D3DMATRIX_alloc(void);//(size 0x40)
-/*C_0067A5AF*/extern void dx_mat_MatrixMultiplication3x3_transpose(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
-/*C_0067AF75*/extern void dx_mat_MatrixMultiplication4x4_noCopy(LPD3DMATRIX, LPD3DMATRIX);
-/*C_0067B706*/extern void dx_mat_multTransformByVector(LPD3DMATRIX, LPD3DVECTOR, struct tVECTOR_F4 *);
+/*0067A254*/extern float dx_mat_degreeToRadian(float);
+/*0067A268*/extern float dx_mat_radianToDegree(float);//dx_mat:radian2degree?
+/*0067A3AF*/extern void dx_mat_D3DMATRIX_free(LPD3DMATRIX);
+/*0067A3D0*/extern LPD3DMATRIX dx_mat_D3DMATRIX_alloc(void);//(size 0x40)
+/*0067A5AF*/extern void dx_mat_MatrixMultiplication3x3_transpose(LPD3DMATRIX, LPD3DMATRIX, LPD3DMATRIX);
+/*0067AF75*/extern void dx_mat_MatrixMultiplication4x4_noCopy(LPD3DMATRIX, LPD3DMATRIX);
+/*0067B706*/extern void dx_mat_multTransformByVector(LPD3DMATRIX, LPD3DVECTOR, struct tVECTOR_F4 *);
 extern void C_0067B9F7(struct tVECTOR_F4 *, struct tVECTOR_F4 *);//dx_mat:normalize vector(1)
 extern void C_0067BA56(struct tVECTOR_F4 *, struct t_dx_3d2d_14 *);//dx_mat:normalize vector(2)
 extern void C_0067BAB4(struct tVECTOR_F4 *, struct t_SW_Vertex *);//dx_mat:normalize vector(3)
@@ -765,9 +767,9 @@ extern void C_0068D2B8(int, struct tPolygonInfo *, struct t_ComplexBlendInfo *);
 extern void C_0068D68F(struct t_ComplexBlendInfo *, struct tPolygonInfo *);
 extern void C_0068D947(struct fBGRA *, struct fBGRA *, tBGRA *);
 extern void C_0068DAE1(LPD3DMATRIX, LPD3DVECTOR, struct fBGRA *, tBGRA *, tBGRA *);
-extern void C_0068DBF4(tBGRA, fBGRA *, LPD3DMATRIX, LPD3DVECTOR, struct fBGRA *, tBGRA *, tBGRA *);
+extern void C_0068DBF4(tBGRA, struct fBGRA *, LPD3DMATRIX, LPD3DVECTOR, struct fBGRA *, tBGRA *, tBGRA *);
 extern void C_0068DD1E(LPD3DMATRIX, LPD3DVECTOR, struct fBGRA *, tBGRA *, tBGRA *);
-extern void C_0068DE75(tBGRA, fBGRA *, LPD3DMATRIX, LPD3DVECTOR, struct fBGRA *, tBGRA *, tBGRA *);
+extern void C_0068DE75(tBGRA, struct fBGRA *, LPD3DMATRIX, LPD3DVECTOR, struct fBGRA *, tBGRA *, tBGRA *);
 extern void C_0068DFF4(unsigned, int, struct tPolygonInfo *);
 extern void C_0068E071(unsigned char, int, struct tPolygonInfo *);
 extern void C_0068E0FD(unsigned, int, struct tPolygonInfo *);
@@ -1068,63 +1070,38 @@ extern void C_006B4AF2(struct tRenderState *, struct t_aa0 *);//GRAPHIC_3_68:Set
 extern void C_006B57B8(struct tPolygonInfo *, struct t_aa0 *);//GRAPHIC_3_78?
 //====---- end of FF7 Library ----====
 
-//====---- from MENU/COMBAT ... hard to tell put let's put them here ----====
+//====---- from MENU/COMBAT ... hard to tell but let's put them here ----====
 extern unsigned char D_00DC0E6C;//pause related?
 extern unsigned char D_00DC0E70;
 //====---- from FIELD ----====
-//FIELD
-#define MAIN_STATE_01 0x01
-//BATTLE
-#define MAIN_STATE_02 0x02
-//WORLD MAP
-#define MAIN_STATE_03 0x03
-
-//MENU
-#define MAIN_STATE_05 0x05
-//HIGHWAY
-#define MAIN_STATE_06 0x06
-//CHOCOBO
-#define MAIN_STATE_07 0x07
-//SNOWBOARD
-#define MAIN_STATE_08 0x08
-//CONDOR
-#define MAIN_STATE_09 0x09
-//SUBMARINE
-#define MAIN_STATE_0A 0x0a
-//COASTER
-#define MAIN_STATE_0B 0x0b
-//CD_REQUEST
-#define MAIN_STATE_0C 0x0c
-//(execute field special event)
-#define MAIN_STATE_0D 0x0d
-//SNOWBOARD2
-#define MAIN_STATE_0E 0x0e
-
-//empty?not implemented?
-#define MAIN_STATE_10 0x10
-//after battle?gained ap/xp
-#define MAIN_STATE_11 0x11
-
-//CLOSE_APP
-#define MAIN_STATE_13 0x13
-//"new game/continue" menu
-#define MAIN_STATE_14 0x14
-//CONTINUE
-#define MAIN_STATE_15 0x15
-//NEW_GAME
-#define MAIN_STATE_16 0x16
-//SWIRL
-#define MAIN_STATE_17 0x17
+#define MAIN_STATE_01 0x01	//FIELD
+#define MAIN_STATE_02 0x02	//BATTLE
+#define MAIN_STATE_03 0x03	//WORLD MAP
 //
+#define MAIN_STATE_05 0x05	//MENU
+#define MAIN_STATE_06 0x06	//HIGHWAY
+#define MAIN_STATE_07 0x07	//CHOCOBO
+#define MAIN_STATE_08 0x08	//SNOWBOARD
+#define MAIN_STATE_09 0x09	//CONDOR
+#define MAIN_STATE_0A 0x0a	//SUBMARINE
+#define MAIN_STATE_0B 0x0b	//COASTER
+#define MAIN_STATE_0C 0x0c	//CD_REQUEST
+#define MAIN_STATE_0D 0x0d	//(execute field special event)
+#define MAIN_STATE_0E 0x0e	//SNOWBOARD2
+//
+#define MAIN_STATE_10 0x10	//empty?not implemented?
+#define MAIN_STATE_11 0x11	//after battle?gained ap/xp
+//
+#define MAIN_STATE_13 0x13	//CLOSE_APP
+#define MAIN_STATE_14 0x14	//"new game/continue" menu
+#define MAIN_STATE_15 0x15	//CONTINUE
+#define MAIN_STATE_16 0x16	//NEW_GAME
+#define MAIN_STATE_17 0x17	//SWIRL
 #define MAIN_STATE_18 0x18
-//ENDING
-#define MAIN_STATE_19 0x19
-//GAME_OVER
-#define MAIN_STATE_1A 0x1a
-//OPENING
-#define MAIN_STATE_1B 0x1b
-//END_CREDITS
-#define MAIN_STATE_1C 0x1c
+#define MAIN_STATE_19 0x19	//ENDING
+#define MAIN_STATE_1A 0x1a	//GAME_OVER
+#define MAIN_STATE_1B 0x1b	//OPENING
+#define MAIN_STATE_1C 0x1c	//END_CREDITS
 
 extern short D_00CBF9DC;//current game state?
 extern short D_00CC0828;

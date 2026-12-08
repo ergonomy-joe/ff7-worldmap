@@ -5,13 +5,13 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 //////////////////////////////////////////////////
 //TODO in another module?
 struct t_wm_TerrainTriangle *D_00E36110;
 int *D_00E36114;
-unsigned char D_00E36118[8 + 0x1000];//"mes"
+struct t_wm_mes_1008 D_00E36118;//"mes"
 short D_00E37120[0x200];//"atn.tbl"
 int D_00E37520;//[camera occlusion]flag?
 int D_00E37524;//[undersea fog]distance threshold?
@@ -146,19 +146,19 @@ void C_0075F263() {
 	}//end for
 }
 
-float C_00760CC4(LPD3DVECTOR, LPD3DVECTOR, LPD3DVECTOR);
-void C_00760D1B(float *, float *, float*, int *, int *, int *);//Z-sort indexes
+float C_00760CC4(LPD3DVECTOR, LPD3DVECTOR, LPD3DVECTOR);//[local]
+void C_00760D1B(float *, float *, float*, int *, int *, int *);//[local]Z-sort indexes
 
 //render terrain:1 "square"?
 void C_0075F68C(struct t_wm_TerrainTriangle *bp08, struct t_wm_TerrainTriangle *bp0c, struct SVECTOR *pNormals/*bp10*/, struct POLY_GT3 *bp14_unused) {
 	struct {
 		//bp_100 and above for compiler
-		struct t_dx_rend_vertex_20 *bp_fc;
-		float fRHW2;//bp_f8
-		struct t_dx_rend_vertex_20 *bp_f4;
-		float fRHW1;//bp_f0
-		struct t_dx_rend_vertex_20 *bp_ec;
-		float fRHW0;//bp_e8
+//		struct t_dx_rend_vertex_20 *bp_fc;
+//		float fRHW2;//bp_f8
+//		struct t_dx_rend_vertex_20 *bp_f4;
+//		float fRHW1;//bp_f0
+//		struct t_dx_rend_vertex_20 *bp_ec;
+//		float fRHW0;//bp_e8
 		tBGRA vcolor_0;//bp_e4
 		DECL_unsigned_char(bClipSup2);
 		int dwInd2;//bp_dc//check
@@ -219,7 +219,7 @@ void C_0075F68C(struct t_wm_TerrainTriangle *bp08, struct t_wm_TerrainTriangle *
 		//--  --
 		lolo.fDiffZ01 = D_00E38938[lolo.bp_04->vect0].z - D_00E38938[lolo.bp_04->vect1].z;
 		lolo.fTriangleZ = D_00E38938[lolo.bp_04->vect2].z;
-		lolo.fSomeDeterminant = C_00760CC4(&(D_00E38938[lolo.bp_04->vect0]), &(D_00E38938[lolo.bp_04->vect1]), &(D_00E38938[lolo.bp_04->vect2]));
+		lolo.fSomeDeterminant = C_00760CC4(&(D_00E38938[lolo.bp_04->vect0]), &(D_00E38938[lolo.bp_04->vect1]), &(D_00E38938[lolo.bp_04->vect2]));//[local]
 		//-- chocobo related? --
 		if(D_00E36110 == 0)
 			goto C_0075F866;//through 00760853
@@ -308,7 +308,7 @@ occlusion_end://0075FD4D:
 				&lolo.dwInd0,
 				&lolo.dwInd1,
 				&lolo.dwInd2
-			);//Z-sort indexes
+			);//[local]Z-sort indexes
 
 			lolo.bp_20[lolo.dwInd0].bgra = D_00E2B778[0].bgra;
 			lolo.bp_20[lolo.dwInd1].bgra = D_00E2B778[4].bgra;
@@ -386,7 +386,7 @@ palette_fog_end://00760243
 			lolo.dwTex >>= 2;
 			if(C_0074C969()) {//wm:get "isRendering"?//else 007607FA
 				//====---- terrain triangle rendering? ----====
-				if(C_0066E272(1, D_00E2BBD8[lolo.dwTex])) {//else 007607FA
+				if(dx_spr_StartPolygon(1, D_00E2BBD8[lolo.dwTex])) {//else 007607FA
 					lolo.fU0 = (float)/*lolo.bp_138*/(lolo.bp_04->u0 - D_00E2D168[lolo.dwTex].u) * D_00E2BBD8[lolo.dwTex]->f_24;
 					lolo.fV0 = (float)/*lolo.bp_13c*/(lolo.bp_04->v0 - D_00E2D168[lolo.dwTex].v) * D_00E2BBD8[lolo.dwTex]->f_28;
 
@@ -412,12 +412,9 @@ palette_fog_end://00760243
 					C_0068DAE1(&(D_00E360F4->f_0f8), &lolo.sNormalF1, &(lolo.bp_c8[1]), &(lolo.bp_20[1]), &lolo.vcolor_1);//compute light at vertex(no flag)
 					C_0068DAE1(&(D_00E360F4->f_0f8), &lolo.sNormalF2, &(lolo.bp_c8[2]), &(lolo.bp_20[2]), &lolo.vcolor_2);//compute light at vertex(no flag)
 
-					lolo.fRHW0 = 1.0f / D_00E38F38[lolo.bp_04->vect0].w;
-					MK_VERTEX_0(&(D_00E2BBD8[lolo.dwTex]->f_70.asVertex[0]), lolo.bp_ec, D_00E38F38[lolo.bp_04->vect0].x * lolo.fRHW0, D_00E38F38[lolo.bp_04->vect0].y * lolo.fRHW0, D_00E38F38[lolo.bp_04->vect0].z * lolo.fRHW0, lolo.fRHW0, lolo.vcolor_0.bgra, lolo.fU0, lolo.fV0);
-					lolo.fRHW1 = 1.0f / D_00E38F38[lolo.bp_04->vect1].w;
-					MK_VERTEX_0(&(D_00E2BBD8[lolo.dwTex]->f_70.asVertex[1]), lolo.bp_f4, D_00E38F38[lolo.bp_04->vect1].x * lolo.fRHW1, D_00E38F38[lolo.bp_04->vect1].y * lolo.fRHW1, D_00E38F38[lolo.bp_04->vect1].z * lolo.fRHW1, lolo.fRHW1, lolo.vcolor_1.bgra, lolo.fU1, lolo.fV1);
-					lolo.fRHW2 = 1.0f / D_00E38F38[lolo.bp_04->vect2].w;
-					MK_VERTEX_0(&(D_00E2BBD8[lolo.dwTex]->f_70.asVertex[2]), lolo.bp_fc, D_00E38F38[lolo.bp_04->vect2].x * lolo.fRHW2, D_00E38F38[lolo.bp_04->vect2].y * lolo.fRHW2, D_00E38F38[lolo.bp_04->vect2].z * lolo.fRHW2, lolo.fRHW2, lolo.vcolor_2.bgra, lolo.fU2, lolo.fV2);
+					MK_VERTEX_0_F4(&(D_00E38F38[lolo.bp_04->vect0]), lolo.vcolor_0.bgra, lolo.fU0, lolo.fV0, 0, D_00E2BBD8[lolo.dwTex]);
+					MK_VERTEX_0_F4(&(D_00E38F38[lolo.bp_04->vect1]), lolo.vcolor_1.bgra, lolo.fU1, lolo.fV1, 1, D_00E2BBD8[lolo.dwTex]);
+					MK_VERTEX_0_F4(&(D_00E38F38[lolo.bp_04->vect2]), lolo.vcolor_2.bgra, lolo.fU2, lolo.fV2, 2, D_00E2BBD8[lolo.dwTex]);
 				}
 			}
 		}
@@ -430,7 +427,7 @@ next_triangle://00760803
 	} while(lolo.bp_04 != bp0c);
 }
 
-void C_00760C64(LPD3DVECTOR, LPD3DVECTOR, LPD3DVECTOR);//cross product?
+void C_00760C64(LPD3DVECTOR, LPD3DVECTOR, LPD3DVECTOR);//[local]cross product?
 
 int C_0076085F(struct t_wm_TerrainTriangle *bp08, struct SVECTOR *bp0c, int *bp10) {
 	struct {
@@ -482,7 +479,7 @@ int C_0076085F(struct t_wm_TerrainTriangle *bp08, struct SVECTOR *bp0c, int *bp1
 	lolo.sVect2.y = D_00E38338[bp08->vect2].y - D_00E38338[bp08->vect0].y;
 	lolo.sVect1.z = D_00E38338[bp08->vect1].z - D_00E38338[bp08->vect0].z;
 	lolo.sVect2.z = D_00E38338[bp08->vect2].z - D_00E38338[bp08->vect0].z;
-	C_00760C64(&lolo.sVect1, &lolo.sVect2, &lolo.sVectR);//cross product?
+	C_00760C64(&lolo.sVect1, &lolo.sVect2, &lolo.sVectR);//[local]cross product?
 	lolo.sVectR.y *= 1.0f/256.0f;
 	if(C_0075F090(lolo.sVectR.y) == 0)//wm:float to int
 		goto C_00760BFC;//00760C58
@@ -512,7 +509,7 @@ C_00760C52:
 	return 0;
 }
 
-//cross product?
+//[local]cross product?
 void C_00760C64(LPD3DVECTOR bp08, LPD3DVECTOR bp0c, LPD3DVECTOR bp10) {
 	bp10->x = bp08->y * bp0c->z - bp08->z * bp0c->y;
 	bp10->y = bp08->z * bp0c->x - bp08->x * bp0c->z;
@@ -524,6 +521,7 @@ void C_00760C64(LPD3DVECTOR bp08, LPD3DVECTOR bp0c, LPD3DVECTOR bp10) {
 	|bp08->f_04 bp0c->f_04 bp10->f_04|
 	|         1          1          1|
 */
+//[local]
 float C_00760CC4(LPD3DVECTOR bp08, LPD3DVECTOR bp0c, LPD3DVECTOR bp10) {
 	float local_1 =
 		  bp08->x * bp0c->y + bp0c->x * bp10->y + bp10->x * bp08->y
@@ -533,7 +531,7 @@ float C_00760CC4(LPD3DVECTOR bp08, LPD3DVECTOR bp0c, LPD3DVECTOR bp10) {
 	return local_1;
 }
 
-//Z-sort indexes
+//[local]Z-sort indexes
 void C_00760D1B(
 	float *pfZ0/*bp08*/,
 	float *pfZ1/*bp0c*/,

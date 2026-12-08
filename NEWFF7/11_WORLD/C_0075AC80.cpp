@@ -5,7 +5,7 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 ////////////////////////////////////////
 struct t_wm_local_54 {//size 0x54
@@ -65,7 +65,7 @@ void C_0075AC80() {
 		D_00E35638[i][2] = 0;
 }
 
-void C_0075B8F3(short, short, short, int);
+void C_0075B8F3(short, short, short, int);//[local]
 
 //wm:terrain, vehicle 2D fx?
 void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
@@ -109,19 +109,19 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 			D_00E2D1F8.vx = 300;
 			D_00E2D1F8.vy = 400 - max(0, lolo.local_4);
 			D_00E2D1F8.vz = -90;
-			C_0075B8F3(lolo.local_5, 0, ((lolo.local_4 * 4 < 200)?0x24:0x27) + lolo.local_6, 0);
-			C_0075B8F3(lolo.local_5, 0, lolo.local_7 + 50, 0);
+			C_0075B8F3(lolo.local_5, 0, ((lolo.local_4 * 4 < 200)?0x24:0x27) + lolo.local_6, 0);//[local]
+			C_0075B8F3(lolo.local_5, 0, lolo.local_7 + 50, 0);//[local]
 
 			D_00E2D1F8.vx = -300;
 			D_00E2D1F8.vy = 400 + min(0, lolo.local_4);
-			C_0075B8F3(lolo.local_5, 0, ((lolo.local_4 * 4 > -200)?0x27:0x24) + lolo.local_6, 0);
-			C_0075B8F3(lolo.local_5, 0, lolo.local_7 + 50, 0);
+			C_0075B8F3(lolo.local_5, 0, ((lolo.local_4 * 4 > -200)?0x27:0x24) + lolo.local_6, 0);//[local]
+			C_0075B8F3(lolo.local_5, 0, lolo.local_7 + 50, 0);//[local]
 
 			D_00E2D1F8.vx = 0;
 			D_00E2D1F8.vy = 300;
 			D_00E2D1F8.vz = -300;
-			C_0075B8F3(lolo.local_5, 0, lolo.local_6 + 0x2a, 0);
-			C_0075B8F3(lolo.local_5, 0, lolo.local_7 + 50, 0);
+			C_0075B8F3(lolo.local_5, 0, lolo.local_6 + 0x2a, 0);//[local]
+			C_0075B8F3(lolo.local_5, 0, lolo.local_7 + 50, 0);//[local]
 		}
 		//-- water splash --
 		if(
@@ -137,8 +137,8 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 				D_00E2D1E0.vx -= D_00E2D1F0.vx * 4;
 				D_00E2D1E0.vy = bp08->f_42;
 				D_00E2D1E0.vz -= D_00E2D1F0.vz * 4;
-				C_0075B8F3(0, 0x700, 0, 0);
-				C_0075B8F3(0, 0x900, 1, 0);
+				C_0075B8F3(0, 0x700, 0, 0);//[local]
+				C_0075B8F3(0, 0x900, 1, 0);//[local]
 			}
 		}
 		return;//goto 0075B8EF
@@ -156,7 +156,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 		D_00E2D1E0.vx -= D_00E2D1F0.vx;
 		D_00E2D1E0.vy += 100;
 		D_00E2D1E0.vz -= D_00E2D1F0.vz;
-		C_0075B8F3(0, 0x800, (lolo.dwTerrainType != 0xa) + 5, 50);
+		C_0075B8F3(0, 0x800, (lolo.dwTerrainType != 0xa) + 5, 50);//[local]
 		return;//goto 0075B8EF
 	}
 	//-- SNOW --
@@ -168,14 +168,14 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 		if(C_00761805(7, bp08->bModelType) && (bp08->bAnimFrame == 1 || bp08->bAnimFrame == 8)) {//else 0075B2B5
 			//human
 			D_00E2D1F8.vz = 0x28;
-			C_0075B8F3(((bp08->bAnimFrame >> 3)?0x400:0xc00) + lolo.local_3, 0, (bp08->bAnimFrame >> 3)?2:3, 0);
+			C_0075B8F3(((bp08->bAnimFrame >> 3)?0x400:0xc00) + lolo.local_3, 0, (bp08->bAnimFrame >> 3)?2:3, 0);//[local]
 		} else if(
 			C_0076192A(bp08->bModelType) &&//wm:is model a chocobo?
 			(bp08->bAnimFrame == 1 || bp08->bAnimFrame == 0xd)
 		) {//else 0075B318
 			//chocobo
 			D_00E2D1F8.vz = 120;
-			C_0075B8F3(((bp08->bAnimFrame >> 3)?0xc00:0x400) + lolo.local_3, 0, 4, 0);
+			C_0075B8F3(((bp08->bAnimFrame >> 3)?0xc00:0x400) + lolo.local_3, 0, 4, 0);//[local]
 		}
 		return;//goto 0075B8EF
 	}
@@ -188,7 +188,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 		D_00E2D1F0.vx = 0;
 		D_00E2D1F0.vy = 20;
 		D_00E2D1F0.vz = 0;
-		C_0075B8F3(0, 0, 8, 0);
+		C_0075B8F3(0, 0, 8, 0);//[local]
 		return;//goto 0075B8EF
 	}
 	//-- TINY BRONCO --
@@ -198,10 +198,10 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 	) {//else 0075B404
 		if(dwDoAnim && (bp08->bAnimFrame % 3) == 0) {//else 0075B3FF
 			D_00E2D1F8.vx = 400;
-			C_0075B8F3(lolo.local_3, 0, 9, 0);
+			C_0075B8F3(lolo.local_3, 0, 9, 0);//[local]
 
 			D_00E2D1F8.vx = -500;
-			C_0075B8F3(lolo.local_3, 0, 9, 0);
+			C_0075B8F3(lolo.local_3, 0, 9, 0);//[local]
 		}
 		return;//goto 0075B8EF
 	}
@@ -213,7 +213,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 		(bp08->bAnimFrame % 3) == 0
 	) {//else 0075B47C
 		D_00E2D1E0.vy += 300;
-		C_0075B8F3(lolo.local_3, 0, 0xa, 0);
+		C_0075B8F3(lolo.local_3, 0, 0xa, 0);//[local]
 		return;//goto 0075B8EF
 	}
 	//-- HUMAN swamp splash --
@@ -224,7 +224,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 		if(dwDoAnim && (bp08->bAnimFrame == 1 || bp08->bAnimFrame == 8)) {
 			D_00E2D1F0.vx = bp08->sPos.vx - bp08->sPrevPos.vx;
 			D_00E2D1F0.vz = bp08->sPos.vz - bp08->sPrevPos.vz;
-			C_0075B8F3(0, 0x800, 0xc, 0);
+			C_0075B8F3(0, 0x800, 0xc, 0);//[local]
 		}
 		return;//goto 0075B8EF
 	}
@@ -236,7 +236,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 		(bp08->bAnimFrame == 1 || bp08->bAnimFrame == 0xd)
 	) {//else 0075B553
 		D_00E2D1F8.vz = -100;
-		C_0075B8F3(lolo.local_3, 0, 0xd, 0);
+		C_0075B8F3(lolo.local_3, 0, 0xd, 0);//[local]
 		return;//goto 0075B8EF
 	}
 	//-- BUGGY --
@@ -246,7 +246,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 			(bp08->bAnimFrame % 3) == 0
 		) {//else 0075B5B5
 			D_00E2D1E0.vy += 300;
-			C_0075B8F3(0, 0, 0xe, 0);
+			C_0075B8F3(0, 0, 0xe, 0);//[local]
 		} else if((bp08->bAnimFrame % 3) == 0) {
 			lolo.local_10 = (lolo.dwTerrainType != 4)?0x10:0xf;
 
@@ -282,7 +282,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 			D_00E2D1F8.vx = lolo.local_14.vx;
 			D_00E2D1F8.vy = lolo.local_14.vy;
 			D_00E2D1F8.vz = lolo.local_14.vz;
-			C_0075B8F3(0, 0, lolo.local_10, 0xa);
+			C_0075B8F3(0, 0, lolo.local_10, 0xa);//[local]
 
 			psx_SetRotMatrix(&lolo.local_22);
 
@@ -294,7 +294,7 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 			D_00E2D1F8.vy = lolo.local_14.vy;
 			D_00E2D1F8.vz = lolo.local_14.vz;
 
-			C_0075B8F3(0, 0, lolo.local_10, 0xa);
+			C_0075B8F3(0, 0, lolo.local_10, 0xa);//[local]
 		}
 		return;//goto 0075B8EF
 	}
@@ -305,12 +305,12 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 			D_00E2D1F8.vy = 200;
 			D_00E2D1F8.vz = -400;
 			D_00E2D1F0.vy = 50;
-			C_0075B8F3(lolo.local_3, lolo.local_3, 0x11, 0);
+			C_0075B8F3(lolo.local_3, lolo.local_3, 0x11, 0);//[local]
 		} else if(C_0074D330() == 0) {//wm:get current map id?
 			//surface
 			D_00E2D1F8.vy = 0xf0;
 			D_00E2D1F8.vz = -500;
-			C_0075B8F3(lolo.local_3, 0, (D_00E35610 & 3) + 0x2d, 0);
+			C_0075B8F3(lolo.local_3, 0, (D_00E35610 & 3) + 0x2d, 0);//[local]
 		}
 		return;//goto 0075B8EF
 	}
@@ -320,19 +320,19 @@ void C_0075AD28(struct t_local_unknown_c0 *bp08, int dwDoAnim/*bp0c*/) {
 		D_00E2D1F8.vy = 1000;
 		D_00E2D1F8.vz = -400;
 		D_00E2D1F0.vy = 50;
-		C_0075B8F3(lolo.local_3, lolo.local_3, 0x11, 0);
+		C_0075B8F3(lolo.local_3, lolo.local_3, 0x11, 0);//[local]
 
 		D_00E2D1F8.vx = -600;
 		D_00E2D1F8.vy = 1000;
 		D_00E2D1F8.vz = -400;
 		D_00E2D1F0.vy = 50;
-		C_0075B8F3(lolo.local_3, lolo.local_3, 0x11, 0);
+		C_0075B8F3(lolo.local_3, lolo.local_3, 0x11, 0);//[local]
 		return;//goto 0075B8EF
 	}
 	//-- WARSHIP --
 	if(dwDoAnim && bp08->bModelType == WM_MODELID_08 && (bp08->bAnimFrame & 3) == 0) {//else 0075B8EF
 		D_00E2D1F8.vz = -700;
-		C_0075B8F3(lolo.local_3, 0, 0x12, 0);
+		C_0075B8F3(lolo.local_3, 0, 0x12, 0);//[local]
 		return;
 	}
 //0075B8EF
@@ -510,6 +510,7 @@ struct t_wm_local_spr_0c D_0096D6A8[] = {
 //0096DD74 00 00 00 00
 };
 
+//[local]
 void C_0075B8F3(short bp08, short bp0c, short bp10, int bp14) {
 	struct {//x44
 		struct VECTOR local_17;
@@ -534,7 +535,7 @@ void C_0075B8F3(short bp08, short bp0c, short bp10, int bp14) {
 		lolo.local_4.vx =
 		lolo.local_4.vz = 0;
 		lolo.local_4.vy = bp0c;
-		psx_RotMatrixXYZ(&lolo.local_4, &lolo.local_13);
+		psx_RotMatrix(&lolo.local_4, &lolo.local_13);
 		psx_SetRotMatrix(&lolo.local_13);
 		psx_RotTrans(&D_00E2D1F0, &lolo.local_17, &lolo.dwFlags_unused);
 		lolo.local_1->f_14.vx = lolo.local_17.vx;
@@ -543,7 +544,7 @@ void C_0075B8F3(short bp08, short bp0c, short bp10, int bp14) {
 
 		lolo.local_1->f_04 = D_00E2D1E0;
 		lolo.local_4.vy = bp08;
-		psx_RotMatrixXYZ(&lolo.local_4, &lolo.local_13);
+		psx_RotMatrix(&lolo.local_4, &lolo.local_13);
 		psx_SetRotMatrix(&lolo.local_13);
 		psx_RotTrans(&D_00E2D1F8, &lolo.local_17, &lolo.dwFlags_unused);
 		lolo.local_1->f_04.vx = D_00E2D1E0.vx + lolo.local_17.vx;
@@ -573,7 +574,7 @@ void C_0075BB25() {
 	D_00E2D200 = 0;
 	C_00762798(&D_00E2D1E0);//wm:get model pos(2)?
 	D_00E2D1F8.vx = D_00E2D1F8.vy =  D_00E2D1F8.vz = 0;
-	C_0075B8F3(0, 0, 7, 0);
+	C_0075B8F3(0, 0, 7, 0);//[local]
 	local_1 = &(D_0096D6A8[D_0096D5B8[7][0]]);
 	local_1->bWidth =
 	local_1->bHeight = 0x10;
@@ -596,64 +597,64 @@ void C_0075BBB3(struct t_local_unknown_c0 *bp08, int dwAnimType/*bp0c*/) {
 		case 0x14: case 0x15: case 0x16:
 			D_00E2D1F8.vy = (C_0074D28E() != 0)?300:600;//wm:get view mode?
 			D_00E2D1F8.vz = -200;
-			C_0075B8F3(bp08->f_3c, 0, dwAnimType, 0);
+			C_0075B8F3(bp08->f_3c, 0, dwAnimType, 0);//[local]
 		break;
 		case 0x17:
 			D_00E2D1F8.vy = (C_0074D28E() != 0)?300:600;//wm:get view mode?
 			D_00E2D1F8.vz = -200;
 			D_00E2D1F0.vy = 50;
-			C_0075B8F3(bp08->f_3c, 0, dwAnimType, 0);
+			C_0075B8F3(bp08->f_3c, 0, dwAnimType, 0);//[local]
 		break;
 		case 0x01:
 			D_00E2D200 = 0;
 			D_00E2D1F8.vz = 500;
 			D_00E2D1F0.vz = 30;
-			C_0075B8F3(0, 0, 0x1c, 0);
+			C_0075B8F3(0, 0, 0x1c, 0);//[local]
 			D_00E2D1F8.vz = -500;
 			D_00E2D1F0.vz = -30;
-			C_0075B8F3(0, 0, 0x20, 0);
+			C_0075B8F3(0, 0, 0x20, 0);//[local]
 			D_00E2D1F8.vz = 0x161;
 			D_00E2D1F0.vz = 0x15;
 			D_00E2D1F8.vx = 0x161;
 			D_00E2D1F0.vx = 0x15;
-			C_0075B8F3(0, 0, 0x23, 0);
+			C_0075B8F3(0, 0, 0x23, 0);//[local]
 			D_00E2D1F8.vx = -0x161;
 			D_00E2D1F0.vx = -0x15;
-			C_0075B8F3(0, 0, 0x1d, 0);
+			C_0075B8F3(0, 0, 0x1d, 0);//[local]
 			D_00E2D1F8.vz = -0x161;
 			D_00E2D1F0.vz = -0x15;
-			C_0075B8F3(0 ,0, 0x1f, 0);
+			C_0075B8F3(0 ,0, 0x1f, 0);//[local]
 			D_00E2D1F8.vx = 0x161;
 			D_00E2D1F0.vx = 0x15;
-			C_0075B8F3(0, 0, 0x21, 0);
+			C_0075B8F3(0, 0, 0x21, 0);//[local]
 			D_00E2D1F8.vz = 0;
 			D_00E2D1F0.vz = 0;
 			D_00E2D1F8.vx = 500;
 			D_00E2D1F0.vx = 30;
-			C_0075B8F3(0, 0, 0x22, 0);
+			C_0075B8F3(0, 0, 0x22, 0);//[local]
 			D_00E2D1F8.vx = -500;
 			D_00E2D1F0.vx = -30;
-			C_0075B8F3(0, 0, 30, 0);
+			C_0075B8F3(0, 0, 30, 0);//[local]
 		break;
 		case 0x02:
 			lolo.bp_0c = C_00753BE8() << 4;
 			D_00E2D1F0.vx = psx_rcos(lolo.bp_0c) >> 6;
 			D_00E2D1F0.vy = 120;
 			D_00E2D1F8.vz = 500;
-			C_0075B8F3(lolo.bp_0c, 0, 0x31, 0x14);
+			C_0075B8F3(lolo.bp_0c, 0, 0x31, 0x14);//[local]
 		break;
 		case 0x03:
 			D_00E2D1F8.vy = 300;
 			D_00E2D1F8.vz = -1000;
 			D_00E2D1F0.vy = 20;
 			D_00E2D1F0.vz = -10;
-			C_0075B8F3(bp08->f_3c, bp08->f_3c + C_00753BE8() * 8 - 0x400, 0x38, 1);
+			C_0075B8F3(bp08->f_3c, bp08->f_3c + C_00753BE8() * 8 - 0x400, 0x38, 1);//[local]
 		break;
 		case 0x04:
 			D_00E2D1F8.vx = 30;
 			D_00E2D1F8.vy = 400;
 			D_00E2D1F8.vz = 500;
-			C_0075B8F3(bp08->f_3c, 0, 0x39, 0);
+			C_0075B8F3(bp08->f_3c, 0, 0x39, 0);//[local]
 			lolo.bp_04 = &(D_0096D6A8[D_0096D5B8[0x39][0]]);
 			lolo.bp_04->bWidth =
 			lolo.bp_04->bHeight = 0xb;
@@ -662,12 +663,12 @@ void C_0075BBB3(struct t_local_unknown_c0 *bp08, int dwAnimType/*bp0c*/) {
 			D_00E2D1F8.vx = 30;
 			D_00E2D1F8.vy = 400;
 			D_00E2D1F8.vz = 500;
-			C_0075B8F3(bp08->f_3c, 0, 0x3a, 0);
+			C_0075B8F3(bp08->f_3c, 0, 0x3a, 0);//[local]
 		break;
 		case 0x06:
 			D_00E2D1F0.vy = 50;
 			D_00E2D200 = 0;
-			C_0075B8F3(0, 0, 7, 0);
+			C_0075B8F3(0, 0, 7, 0);//[local]
 			lolo.bp_04 = &(D_0096D6A8[D_0096D5B8[7][0]]);
 			lolo.bp_04->bWidth =
 			lolo.bp_04->bHeight = 0x10;
@@ -691,8 +692,8 @@ void C_0075C01B(int dwIndex/*bp08*/) {
 	D_00E35638[dwIndex][2] = 0;
 }
 
-void C_0075C0FD(void);//vehicule/model fx[flames, smoke, ...](1)?
-void C_0075CEED(void);//vehicule/model fx[flames, smoke, ...](2)?
+void C_0075C0FD(void);//[local]vehicule/model fx[flames, smoke, ...](1)?
+void C_0075CEED(void);//[local]vehicule/model fx[flames, smoke, ...](2)?
 
 //2danimfx:refresh
 void C_0075C02B() {
@@ -704,8 +705,8 @@ void C_0075C02B() {
 		D_00E35650 = 
 		D_00E2D60C = 0;
 	}
-	C_0075C0FD();//vehicule/model fx[flames, smoke, ...](1)?
-	C_0075CEED();//vehicule/model fx[flames, smoke, ...](2)?
+	C_0075C0FD();//[local]vehicule/model fx[flames, smoke, ...](1)?
+	C_0075CEED();//[local]vehicule/model fx[flames, smoke, ...](2)?
 	for(local_1 = D_00E35638[0]; local_1 < D_00E35638[2]/*00E35640*/; local_1 += 4) {
 		if(local_1[2] > 0 && (local_1[3] --) <= 1) {//else 0075C0F7
 			if(C_00762047(local_1[0])) {//wm:set current model//else 0075C0F0
@@ -718,9 +719,9 @@ void C_0075C02B() {
 	}//end for
 }
 
-void C_0075C283(struct t_wm_local_30 *, struct t_wm_local_spr_0c *, struct SVECTOR *, short);//put 1 sprite, billboard?
+void C_0075C283(struct t_wm_local_30 *, struct t_wm_local_spr_0c *, struct SVECTOR *, short);//[local]put 1 sprite, billboard?
 
-//vehicule/model fx[flames, smoke, ...](1)?
+//[local]vehicule/model fx[flames, smoke, ...](1)?
 void C_0075C0FD() {
 	struct {
 		DECL_struct_MATRIX(local_36);
@@ -757,24 +758,21 @@ void C_0075C0FD() {
 				lolo.local_7.vx =
 				lolo.local_7.vz = 0;
 				lolo.local_7.vy = lolo.local_1->f_14.pad;
-				psx_RotMatrixXYZ(&lolo.local_7, &lolo.local_36);
+				psx_RotMatrix(&lolo.local_7, &lolo.local_36);
 				psx_SetRotMatrix(&lolo.local_36);
 			} else {
 				psx_SetRotMatrix(&lolo.local_19);
 			}
-			C_0075C283(&(lolo.local_1->f_24), &(D_0096D6A8[lolo.local_1->f_1c]), &lolo.local_9, lolo.local_1->f_1e);//put 1 sprite, billboard?
+			C_0075C283(&(lolo.local_1->f_24), &(D_0096D6A8[lolo.local_1->f_1c]), &lolo.local_9, lolo.local_1->f_1e);//[local]put 1 sprite, billboard?
 		}
 	}//end for
 }
 
-//put 1 sprite, billboard?
+//[local]put 1 sprite, billboard?
 void C_0075C283(struct t_wm_local_30 *bp08, struct t_wm_local_spr_0c *bp0c, struct SVECTOR *bp10, short bp14) {
 	struct {//x25c
 		//bp_1d8 and above for compiler
-		struct t_dx_rend_vertex_20 *bp_1d4;
-		struct t_dx_rend_vertex_20 *bp_1d0;
-		struct t_dx_rend_vertex_20 *bp_1cc;
-		struct t_dx_rend_vertex_20 *bp_1c8;
+		//struct t_dx_rend_vertex_20 *bp_1d4[4];
 		float fV3;//bp_1c4
 		float fV2;//bp_1c0
 		float fV1;//bp_1bc
@@ -904,7 +902,7 @@ void C_0075C283(struct t_wm_local_30 *bp08, struct t_wm_local_spr_0c *bp0c, stru
 					lolo.dwMinZ = (int)min(min(lolo.sVectFPost0.z, lolo.sVectFPost1.z), lolo.sVectFPost2.z);
 					lolo.dwMinZ = min(lolo.dwMinZ, C_0075F090(lolo.sVectFPost3.z)) >> 4;//wm:float to int
 					if(lolo.dwMinZ >= 0 && lolo.dwMinZ < 0x1000) {//else 0075CED9
-						if(C_0066E272(1, bp08->f_28)) {//else 0075CED9
+						if(dx_spr_StartPolygon(1, bp08->f_28)) {//else 0075CED9
 							if(C_0074C969()) {//wm:get "isRendering"?//else 0075CED9
 								lolo.fU0 = /*lolo.bp_220*/(float)bp08->f_00.u0 * bp08->f_28->f_24;
 								lolo.fV0 = /*lolo.bp_224*/(float)bp08->f_00.v0 * bp08->f_28->f_28;
@@ -942,12 +940,11 @@ void C_0075C283(struct t_wm_local_30 *bp08, struct t_wm_local_spr_0c *bp0c, stru
 									lolo.fW0 = lolo.fW3;
 								}
 								lolo.fZ *= lolo.fW0;
-								MK_VERTEX(&(bp08->f_28->f_70.asVertex[0]), lolo.bp_1c8, (float)bp08->f_00.x0, (float)bp08->f_00.y0, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU0, lolo.fV0);
-								MK_VERTEX(&(bp08->f_28->f_70.asVertex[1]), lolo.bp_1cc, (float)bp08->f_00.x1, (float)bp08->f_00.y1, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU1, lolo.fV1);
-								MK_VERTEX(&(bp08->f_28->f_70.asVertex[2]), lolo.bp_1d0, (float)bp08->f_00.x2, (float)bp08->f_00.y2, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU2, lolo.fV2);
-								MK_VERTEX(&(bp08->f_28->f_70.asVertex[3]), lolo.bp_1d4, (float)bp08->f_00.x3, (float)bp08->f_00.y3, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU3, lolo.fV3);
-								*(bp08->f_28->lpbCurPalette) = bp08->f_00.clut;
-								bp08->f_28->dwLastPalette = bp08->f_00.clut;
+								MK_VERTEX(bp08->f_28, 0, (float)bp08->f_00.x0, (float)bp08->f_00.y0, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU0, lolo.fV0);
+								MK_VERTEX(bp08->f_28, 1, (float)bp08->f_00.x1, (float)bp08->f_00.y1, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU1, lolo.fV1);
+								MK_VERTEX(bp08->f_28, 2, (float)bp08->f_00.x2, (float)bp08->f_00.y2, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU2, lolo.fV2);
+								MK_VERTEX(bp08->f_28, 3, (float)bp08->f_00.x3, (float)bp08->f_00.y3, lolo.fZ, 1.0f, bp08->f_2c, 0xff000000, lolo.fU3, lolo.fV3);
+								SET_PALETTE(bp08->f_28, bp08->f_00.clut);
 							}
 						}
 					}
@@ -957,7 +954,7 @@ void C_0075C283(struct t_wm_local_30 *bp08, struct t_wm_local_spr_0c *bp0c, stru
 	}
 }
 
-//vehicule/model fx[flames, smoke, ...](2)?
+//[local]vehicule/model fx[flames, smoke, ...](2)?
 void C_0075CEED() {
 	struct {//x20
 		//bp_1c and above for compiler
@@ -1120,10 +1117,7 @@ void C_0075D482(struct t_wm_local_30 *bp08, struct t_wm_local_sRect *bp0c) {
 void C_0075D544(short bp08, short bp0c, short bp10, short bp14, struct t_wm_local_30 *bp18, short bp1c) {
 	struct {//x23c
 		//local_121 and above for compiler
-		struct t_dx_rend_vertex_20 *local_120;
-		struct t_dx_rend_vertex_20 *local_119;
-		struct t_dx_rend_vertex_20 *local_118;
-		struct t_dx_rend_vertex_20 *local_117;
+		//struct t_dx_rend_vertex_20 *local_120[4];
 		float fV3;//local_116
 		float fV2;//local_115
 		float fV1;//local_114
@@ -1173,7 +1167,7 @@ int _ocal_3[3];
 	lolo.local_10.y = lolo.local_20.y = lolo.local_47.y = lolo.local_55.y = /*lolo.local_123*/(float)bp10;
 	lolo.local_22.vx = lolo.local_22.vz = 0;
 	lolo.local_22.vy = bp14;
-	psx_RotMatrixXYZ(&lolo.local_22, &lolo.local_103);
+	psx_RotMatrix(&lolo.local_22, &lolo.local_103);
 	psx_MulRotMatrix0(&lolo.local_103, &lolo.local_87);
 	psx_SetRotMatrix(&lolo.local_87);
 	C_006617E9(C_0066100D(), &lolo.local_40);//psx:transformation to D3DMATRIX(3)
@@ -1211,7 +1205,7 @@ int _ocal_3[3];
 		C_0075F090(lolo.local_44.w) > 0 &&//wm:float to int
 		C_0075F090(lolo.local_52.w) > 0//wm:float to int
 	) {//else 0075DEA6
-		if(C_0066E272(1, bp18->f_28)) {//else 0075DEA6
+		if(dx_spr_StartPolygon(1, bp18->f_28)) {//else 0075DEA6
 			if(C_0074C969()) {//wm:get "isRendering"?//else 0075DEA6
 				lolo.fU0 = /*lolo.local_128*/(float)bp18->f_00.u0 * bp18->f_28->f_24;
 				lolo.fV0 = /*lolo.local_129*/(float)bp18->f_00.v0 * bp18->f_28->f_28;
@@ -1248,12 +1242,11 @@ int _ocal_3[3];
 					lolo.local_88 = lolo.local_105;
 				}
 				lolo.fZ *= lolo.local_88;
-				MK_VERTEX(&(bp18->f_28->f_70.asVertex[0]), lolo.local_117, (float)bp18->f_00.x0, (float)bp18->f_00.y0, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU0, lolo.fV0);
-				MK_VERTEX(&(bp18->f_28->f_70.asVertex[1]), lolo.local_118, (float)bp18->f_00.x1, (float)bp18->f_00.y1, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU1, lolo.fV1);
-				MK_VERTEX(&(bp18->f_28->f_70.asVertex[2]), lolo.local_119, (float)bp18->f_00.x2, (float)bp18->f_00.y2, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU2, lolo.fV2);
-				MK_VERTEX(&(bp18->f_28->f_70.asVertex[3]), lolo.local_120, (float)bp18->f_00.x3, (float)bp18->f_00.y3, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU3, lolo.fV3);
-				*(bp18->f_28->lpbCurPalette) = bp18->f_00.clut;
-				bp18->f_28->dwLastPalette = bp18->f_00.clut;
+				MK_VERTEX(bp18->f_28, 0, (float)bp18->f_00.x0, (float)bp18->f_00.y0, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU0, lolo.fV0);
+				MK_VERTEX(bp18->f_28, 1, (float)bp18->f_00.x1, (float)bp18->f_00.y1, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU1, lolo.fV1);
+				MK_VERTEX(bp18->f_28, 2, (float)bp18->f_00.x2, (float)bp18->f_00.y2, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU2, lolo.fV2);
+				MK_VERTEX(bp18->f_28, 3, (float)bp18->f_00.x3, (float)bp18->f_00.y3, lolo.fZ, 1.0f, bp18->f_2c, 0xff000000, lolo.fU3, lolo.fV3);
+				SET_PALETTE(bp18->f_28, bp18->f_00.clut);
 			}
 		}
 	}
@@ -1284,11 +1277,11 @@ void C_0075DEAA(struct t_local_unknown_c0 *bp08) {
 		break;
 		case WM_MODELID_03:
 			lolo.bp_0c = lolo.bp_04 * 2;
-			lolo.bp_08 = (lolo.bp_04 * 3) * 2;
+			lolo.bp_08 = (lolo.bp_04 * 3) << 1;
 		break;
 		case WM_MODELID_11:
-			lolo.bp_0c = (lolo.bp_04 * 3) * 2;
-			lolo.bp_08 = (lolo.bp_04 * 3) * 4;
+			lolo.bp_0c = (lolo.bp_04 * 3) << 1;
+			lolo.bp_08 = (lolo.bp_04 * 3) << 2;
 		break;
 		default:
 			lolo.bp_0c = lolo.bp_04;

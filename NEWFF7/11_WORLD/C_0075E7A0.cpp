@@ -5,7 +5,7 @@
 */
 //WORLD MAP -- light related
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 ////////////////////////////////////////
 tBGRA D_00E360F0;

@@ -5,9 +5,9 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
-#include "menu_data.h"
+#include "../08_FF7MENU/menu_data.h"
 ////////////////////////////////////////
 #define CHOCOBOFARM_X 0x3A681
 #define CHOCOBOFARM_Y 0x2195F
@@ -43,8 +43,8 @@ struct t_wm_local_0c_qqq {//size 0xc
 };
 ////////////////////////////////////////
 //sky related info ?
-unsigned char D_00969B58[] = {0x00,0x00,0xFF,0x00};
-unsigned char D_00969B5C[] = {0xFA,0xFF,0xFF,0x00};
+struct CVECTOR D_00969B58 = {0x00,0x00,0xFF};
+struct CVECTOR D_00969B5C = {0xFA,0xFF,0xFF};
 struct t_wm_SkyPoly D_00969B60 = {
 	//-- struct POLY_G4 --
 	{
@@ -251,7 +251,7 @@ void C_0075395E(short bp08) {
 	}
 }
 
-void C_00753B73(void);
+void C_00753B73(void);//[local]
 
 //wm:randomize
 void C_00753A01(int bp08) {
@@ -275,12 +275,13 @@ void C_00753A01(int bp08) {
 		lolo.local_522[lolo.i] = (lolo.local_522[lolo.i - 0x11] << 0x17) ^ (lolo.local_522[lolo.i - 0x10] >> 9) ^ lolo.local_522[lolo.i - 1];
 	for(lolo.i = 0; lolo.i < 0x209; lolo.i ++)
 		D_00E2B550[lolo.i] = lolo.local_522[lolo.i];
-	C_00753B73();
-	C_00753B73();
-	C_00753B73();
+	C_00753B73();//[local]
+	C_00753B73();//[local]
+	C_00753B73();//[local]
 	D_00E2A138 = 0x208;
 }
 
+//[local]
 void C_00753B73() {
 	int i;
 
@@ -293,7 +294,7 @@ void C_00753B73() {
 //wm:random?
 int C_00753BE8() {
 	if(++ D_00E2A138 >= 0x209) {
-		C_00753B73();
+		C_00753B73();//[local]
 		D_00E2A138 = 0;
 	}
 
@@ -334,7 +335,7 @@ void C_00753D00(struct SVECTOR *bp08, short wAngle/*bp0c*/) {
 		lolo.sRot.vx =
 		lolo.sRot.vz = 0;
 		lolo.sRot.vy = wAngle;
-		psx_RotMatrixXYZ(&lolo.sRot, &lolo.local_11);
+		psx_RotMatrix(&lolo.sRot, &lolo.local_11);
 		psx_SetRotMatrix(&lolo.local_11);
 		psx_TransMatrix(&lolo.local_11, &lolo.local_15);
 		psx_SetTransMatrix(&lolo.local_11);
@@ -384,18 +385,18 @@ void C_00753F53() {
 
 	lolo.local_1 = &D_00969B60;
 
-	lolo.local_1->f_00.r0 = lolo.local_1->f_00.r1 = D_00969B58[0];
-	lolo.local_1->f_00.g0 = lolo.local_1->f_00.g1 = D_00969B58[1];
-	lolo.local_1->f_00.b0 = lolo.local_1->f_00.b1 = D_00969B58[2];
+	lolo.local_1->f_00.r0 = lolo.local_1->f_00.r1 = D_00969B58.r;
+	lolo.local_1->f_00.g0 = lolo.local_1->f_00.g1 = D_00969B58.g;
+	lolo.local_1->f_00.b0 = lolo.local_1->f_00.b1 = D_00969B58.b;
 
-	lolo.local_1->f_00.r2 = lolo.local_1->f_00.r3 = D_00969B5C[0];
-	lolo.local_1->f_00.g2 = lolo.local_1->f_00.g3 = D_00969B5C[1];
-	lolo.local_1->f_00.b2 = lolo.local_1->f_00.b3 = D_00969B5C[2];
+	lolo.local_1->f_00.r2 = lolo.local_1->f_00.r3 = D_00969B5C.r;
+	lolo.local_1->f_00.g2 = lolo.local_1->f_00.g3 = D_00969B5C.g;
+	lolo.local_1->f_00.b2 = lolo.local_1->f_00.b3 = D_00969B5C.b;
 
 	lolo.local_1->bgra0 =
-	lolo.local_1->bgra1 = (D_00969B58[0] << 16) | (D_00969B58[1] << 8) | D_00969B58[2];
+	lolo.local_1->bgra1 = (D_00969B58.r << 16) | (D_00969B58.g << 8) | D_00969B58.b;
 	lolo.local_1->bgra2 =
-	lolo.local_1->bgra3 = (D_00969B5C[0] << 16) | (D_00969B5C[1] << 8) | D_00969B5C[2];
+	lolo.local_1->bgra3 = (D_00969B5C.r << 16) | (D_00969B5C.g << 8) | D_00969B5C.b;
 	lolo.local_1->bgra0 |= 0x80 << 24;
 	lolo.local_1->bgra1 |= 0x80 << 24;
 	lolo.local_1->bgra2 |= 0x80 << 24;
@@ -403,6 +404,7 @@ void C_00753F53() {
 
 	lolo.local_1->f_00.x1 = lolo.local_1->f_00.x3 = D_00DE68F8;
 	lolo.local_1->f_00.y2 = lolo.local_1->f_00.y3 = D_00DE69D8 * 180;
+
 	D_00E2A134 = 0;
 }
 
@@ -457,7 +459,7 @@ void C_00754100(short wAngle/*bp08*/) {
 	lolo.sVectRot.vx =
 	lolo.sVectRot.vy = 0;
 	lolo.sVectRot.vz = C_0074D319();//wm:get camera tilt angle?
-	psx_RotMatrixXYZ(&lolo.sVectRot, &lolo.local_56);
+	psx_RotMatrix(&lolo.sVectRot, &lolo.local_56);
 	psx_SetRotMatrix(&lolo.local_56);
 
 	lolo.local_60.vx = D_00E2C424 + 160;
@@ -520,14 +522,11 @@ void C_007543D3() {
 	D_00E2AAE4 = 0;
 }
 
-//put some sprite?
+//[local]put some sprite?
 void C_00754493(struct t_wm_local_30 *bp08) {
 	struct {
 		//local_9 and above for compiler
-		struct t_dx_rend_vertex_20 *local_8;
-		struct t_dx_rend_vertex_20 *local_7;
-		struct t_dx_rend_vertex_20 *local_6;
-		struct t_dx_rend_vertex_20 *local_5;
+		//struct t_dx_rend_vertex_20 *local_8[4];
 		float local_4;
 		float local_3;
 		float local_2;
@@ -548,12 +547,12 @@ void C_00754493(struct t_wm_local_30 *bp08) {
 	bp08->f_00.y2 *= D_00DE69D8;
 	bp08->f_00.x3 *= D_00DE69D8;
 	bp08->f_00.y3 *= D_00DE69D8;
-	if(C_0066E272(1, bp08->f_28)) {
+	if(dx_spr_StartPolygon(1, bp08->f_28)) {
 		if(C_0074C969()) {//wm:get "isRendering"?
-			MK_VERTEX(&(bp08->f_28->f_70.asVertex[0]), lolo.local_5, (float)bp08->f_00.x0, (float)bp08->f_00.y0, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_2, lolo.local_4);
-			MK_VERTEX(&(bp08->f_28->f_70.asVertex[1]), lolo.local_6, (float)bp08->f_00.x1, (float)bp08->f_00.y1, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_3, lolo.local_4);
-			MK_VERTEX(&(bp08->f_28->f_70.asVertex[2]), lolo.local_7, (float)bp08->f_00.x2, (float)bp08->f_00.y2, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_2, lolo.local_1);
-			MK_VERTEX(&(bp08->f_28->f_70.asVertex[3]), lolo.local_8, (float)bp08->f_00.x3, (float)bp08->f_00.y3, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_3, lolo.local_1);
+			MK_VERTEX(bp08->f_28, 0, (float)bp08->f_00.x0, (float)bp08->f_00.y0, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_2, lolo.local_4);
+			MK_VERTEX(bp08->f_28, 1, (float)bp08->f_00.x1, (float)bp08->f_00.y1, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_3, lolo.local_4);
+			MK_VERTEX(bp08->f_28, 2, (float)bp08->f_00.x2, (float)bp08->f_00.y2, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_2, lolo.local_1);
+			MK_VERTEX(bp08->f_28, 3, (float)bp08->f_00.x3, (float)bp08->f_00.y3, 0.999f, 1.0f, bp08->f_2c, 0xff000000, lolo.local_3, lolo.local_1);
 		}
 	}
 }
@@ -617,7 +616,7 @@ void C_007547A6(short wAngle/*bp08*/) {
 		lolo.sVectRot.vx = 
 		lolo.sVectRot.vy = 0;
 		lolo.sVectRot.vz = C_0074D319();//wm:get camera tilt angle?
-		psx_RotMatrixXYZ(&lolo.sVectRot, &lolo.local_42);
+		psx_RotMatrix(&lolo.sVectRot, &lolo.local_42);
 		psx_SetRotMatrix(&lolo.local_42);
 		lolo.local_42.t[0] = D_00E2C424 + 160;
 		lolo.local_42.t[1] = 40;
@@ -637,7 +636,7 @@ void C_007547A6(short wAngle/*bp08*/) {
 			lolo.local_1->f_00.u2 = 0xc0 - D_00E28F20;
 			lolo.local_1->f_00.u3 = 0xff;
 			lolo.local_1->f_00.u1 = 0xff;
-			C_00754493(lolo.local_1);//put some sprite?
+			C_00754493(lolo.local_1);//[local]put some sprite?
 		} else {
 			lolo.local_1->f_00.x0 = lolo.local_90[0].vx;
 			lolo.local_1->f_00.x2 = lolo.local_90[1].vx;
@@ -651,7 +650,7 @@ void C_007547A6(short wAngle/*bp08*/) {
 			lolo.local_1->f_00.u2 = 0xc0 + (0xff - D_00E28F20);
 			lolo.local_1->f_00.u3 = 0xff;
 			lolo.local_1->f_00.u1 = 0xff;
-			C_00754493(lolo.local_1);//put some sprite?
+			C_00754493(lolo.local_1);//[local]put some sprite?
 			lolo.local_1 ++;
 			lolo.local_1->f_00.x0 = lolo.local_90[2].vx;
 			lolo.local_1->f_00.x2 = lolo.local_90[3].vx;
@@ -665,7 +664,7 @@ void C_007547A6(short wAngle/*bp08*/) {
 			lolo.local_1->f_00.u0 = 0;
 			lolo.local_1->f_00.u3 = 0xff;
 			lolo.local_1->f_00.u1 = 0xff;
-			C_00754493(lolo.local_1);//put some sprite?
+			C_00754493(lolo.local_1);//[local]put some sprite?
 		}
 		lolo.local_1 ++;
 		lolo.local_1->f_00.x0 = lolo.local_90[4].vx;
@@ -680,7 +679,7 @@ void C_007547A6(short wAngle/*bp08*/) {
 		lolo.local_1->f_00.u0 = 0;
 		lolo.local_1->f_00.u1 =
 		lolo.local_1->f_00.u3 = 0xff - D_00E28F20;
-		C_00754493(lolo.local_1);//put some sprite?
+		C_00754493(lolo.local_1);//[local]put some sprite?
 		//-- render meteor --
 		if(
 			D_00E2AAE4 &&
@@ -696,7 +695,7 @@ void C_007547A6(short wAngle/*bp08*/) {
 			lolo.local_91->f_00.y1 = lolo.local_90[10].vy;
 			lolo.local_91->f_00.x3 = lolo.local_90[11].vx;
 			lolo.local_91->f_00.y3 = lolo.local_90[11].vy;
-			C_00754493(lolo.local_91);//put some sprite?
+			C_00754493(lolo.local_91);//[local]put some sprite?
 		}
 	}
 }
@@ -706,7 +705,7 @@ void C_00754E10(int bp08) {
 	D_00E2AAE4 = bp08;
 }
 
-void C_00754E6B(void);
+void C_00754E6B(void);//[local]
 
 //wm:init sky color?
 void C_00754E1D() {
@@ -717,9 +716,10 @@ void C_00754E1D() {
 		D_00E28CE0[i].f_00.vy = 0;
 	}//end for
 	D_00E2BB94 = 0;
-	C_00754E6B();
+	C_00754E6B();//[local]
 }
 
+//[local]
 void C_00754E6B() {
 	if(C_0074D330() == 2)//wm:get current map id?
 		psx_SetBackColor(0x20, 0x20, 0x30);
@@ -840,42 +840,42 @@ void C_007550A7(struct VECTOR *bp08) {
 				C_0075EE10(&lolo.local_20);//wm:set some global light color?
 				C_0075EB2D(2);//wm:change light params?
 				//-- --
-				lolo.dwColorR = (lolo.dwRatio1 * D_00969B58[0] + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_14) / lolo.dwRatio2;
+				lolo.dwColorR = (lolo.dwRatio1 * D_00969B58.r + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_14) / lolo.dwRatio2;
 				if(lolo.dwColorR > 0xff)
 					lolo.dwColorR = 0xff;
 				lolo.sBGRA0_1.c.r = lolo.dwColorR;
 				lolo.local_5->f_00.r1 = lolo.sBGRA0_1.c.r;
 				lolo.local_5->f_00.r0 = lolo.sBGRA0_1.c.r;
 
-				lolo.dwColorG = (lolo.dwRatio1 * D_00969B58[1] + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_15) / lolo.dwRatio2;
+				lolo.dwColorG = (lolo.dwRatio1 * D_00969B58.g + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_15) / lolo.dwRatio2;
 				if(lolo.dwColorG > 0xff)
 					lolo.dwColorG = 0xff;
 				lolo.sBGRA0_1.c.g = lolo.dwColorG;
 				lolo.local_5->f_00.g1 = lolo.sBGRA0_1.c.g;
 				lolo.local_5->f_00.g0 = lolo.sBGRA0_1.c.g;
 
-				lolo.dwColorB = (lolo.dwRatio1 * D_00969B58[2] + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_16) / lolo.dwRatio2;
+				lolo.dwColorB = (lolo.dwRatio1 * D_00969B58.b + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_16) / lolo.dwRatio2;
 				if(lolo.dwColorB > 0xff)
 					lolo.dwColorB = 0xff;
 				lolo.sBGRA0_1.c.b = lolo.dwColorB;
 				lolo.local_5->f_00.b1 = lolo.sBGRA0_1.c.b;
 				lolo.local_5->f_00.b0 = lolo.sBGRA0_1.c.b;
 				//-- --
-				lolo.dwColorR = (lolo.dwRatio1 * D_00969B5C[0] + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_18) / lolo.dwRatio2;
+				lolo.dwColorR = (lolo.dwRatio1 * D_00969B5C.r + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_18) / lolo.dwRatio2;
 				if(lolo.dwColorR > 0xff)
 					lolo.dwColorR = 0xff;
 				lolo.sBGRA2_3.c.r = lolo.dwColorR;
 				lolo.local_5->f_00.r3 = lolo.sBGRA2_3.c.r;
 				lolo.local_5->f_00.r2 = lolo.sBGRA2_3.c.r;
 
-				lolo.dwColorG = (lolo.dwRatio1 * D_00969B5C[1] + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_19) / lolo.dwRatio2;
+				lolo.dwColorG = (lolo.dwRatio1 * D_00969B5C.g + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_19) / lolo.dwRatio2;
 				if(lolo.dwColorG > 0xff)
 					lolo.dwColorG = 0xff;
 				lolo.sBGRA2_3.c.g = lolo.dwColorG;
 				lolo.local_5->f_00.g3 = lolo.sBGRA2_3.c.g;
 				lolo.local_5->f_00.g2 = lolo.sBGRA2_3.c.g;
 
-				lolo.dwColorB = (lolo.dwRatio1 * D_00969B5C[2] + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_1a) / lolo.dwRatio2;
+				lolo.dwColorB = (lolo.dwRatio1 * D_00969B5C.b + (lolo.dwRatio2 - lolo.dwRatio1) * lolo.local_1->f_1a) / lolo.dwRatio2;
 				if(lolo.dwColorB > 0xff)
 					lolo.dwColorB = 0xff;
 				lolo.sBGRA2_3.c.b = lolo.dwColorB;
@@ -923,14 +923,14 @@ void C_00755495() {
 	D_00E2A180[2] = 0x80;
 }
 
-void C_00755BED(int);
+void C_00755BED(int);//[local]
 
 //wm:render "extra layers"?
 void C_0075551A() {
 	struct {
 		//local_18 and above for compiler
-		struct t_dx_rend_vertex_20 *local_17[4];
-		struct t_dx_rend_vertex_20 *local_13[4];
+		//struct t_dx_rend_vertex_20 *local_17[4];
+		//struct t_dx_rend_vertex_20 *local_13[4];
 		float fTexHeight;//local_9
 		float fTexWidth;//local_8
 		float fTexV;//local_7
@@ -966,7 +966,7 @@ void C_0075551A() {
 		if(D_00E2BBB0[lolo.i]) {//else 00755AD2
 			if(lolo.i) {//else 007558C4
 				//-- snow layers --
-				if(C_0066E272(1, D_00E2C3F4[lolo.i])) {//else 007558BF
+				if(dx_spr_StartPolygon(1, D_00E2C3F4[lolo.i])) {//else 007558BF
 					if(C_0074C969()) {//wm:get "isRendering"?//else 007558BF
 						lolo.fTexU = D_00E2A6D8[lolo.i][0] * (1.0f/256.0f);
 						lolo.fTexV = D_00E2A6D8[lolo.i][1] * (1.0f/256.0f);
@@ -974,16 +974,16 @@ void C_0075551A() {
 						lolo.fTexHeight = (float)D_00DE67E8 * (1.0f/256.0f);
 						lolo.local_3.c.a = 0x80;
 						//MK_QUAD_2D(D_00E2C3F4[lolo.i]->f_70.asVertex, lolo.local_13, (float)lolo.dwScrX, (float)lolo.dwScrY, (float)D_00DE68F8, (float)D_00DE67E8, 0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU, lolo.fTexV, lolo.fTexWidth, lolo.fTexHeight);
-						MK_VERTEX(&(D_00E2C3F4[lolo.i]->f_70.asVertex[0]), lolo.local_13[3], (float)lolo.dwScrX,                     (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU,                  lolo.fTexV);
-						MK_VERTEX(&(D_00E2C3F4[lolo.i]->f_70.asVertex[1]), lolo.local_13[2], (float)lolo.dwScrX,                     (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU,                  lolo.fTexV + lolo.fTexHeight);
-						MK_VERTEX(&(D_00E2C3F4[lolo.i]->f_70.asVertex[2]), lolo.local_13[1], (float)D_00DE68F8 + (float)lolo.dwScrX, (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU + lolo.fTexWidth, lolo.fTexV);
-						MK_VERTEX(&(D_00E2C3F4[lolo.i]->f_70.asVertex[3]), lolo.local_13[0], (float)D_00DE68F8 + (float)lolo.dwScrX, (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU + lolo.fTexWidth, lolo.fTexV + lolo.fTexHeight);
+						MK_VERTEX(D_00E2C3F4[lolo.i], 0, (float)lolo.dwScrX,                     (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU,                  lolo.fTexV);
+						MK_VERTEX(D_00E2C3F4[lolo.i], 1, (float)lolo.dwScrX,                     (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU,                  lolo.fTexV + lolo.fTexHeight);
+						MK_VERTEX(D_00E2C3F4[lolo.i], 2, (float)D_00DE68F8 + (float)lolo.dwScrX, (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU + lolo.fTexWidth, lolo.fTexV);
+						MK_VERTEX(D_00E2C3F4[lolo.i], 3, (float)D_00DE68F8 + (float)lolo.dwScrX, (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000, lolo.fTexU + lolo.fTexWidth, lolo.fTexV + lolo.fTexHeight);
 					}
 				}
 				//goto 00755AD2
 			} else {
 				//-- "alpha" layer[for fade in/out] --
-				if(C_0066E272(1, D_00E2C3F4[0])) {//else 00755AD2
+				if(dx_spr_StartPolygon(1, D_00E2C3F4[0])) {//else 00755AD2
 					if(C_0074C969()) {//wm:get "isRendering"?//else 00755AD2
 						if(D_00E2BBC0) {//else 0075593B
 							lolo.local_3.c.r =
@@ -1002,10 +1002,10 @@ void C_0075551A() {
 							lolo.local_3.c.b = 0;
 						}
 						//MK_QUAD_2D_NOTEXTURE(D_00E2C3F4[0]->f_70.asVertex, lolo.local_17, (float)lolo.dwScrX, (float)lolo.dwScrY, (float)D_00DE68F8, (float)D_00DE67E8, 0, 1.0f, lolo.local_3.bgra, 0xff000000);
-						MK_VERTEX_NOTEXTURE(&(D_00E2C3F4[0]->f_70.asVertex[0]), lolo.local_17[3], (float)lolo.dwScrX,                     (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000);
-						MK_VERTEX_NOTEXTURE(&(D_00E2C3F4[0]->f_70.asVertex[1]), lolo.local_17[2], (float)lolo.dwScrX,                     (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000);
-						MK_VERTEX_NOTEXTURE(&(D_00E2C3F4[0]->f_70.asVertex[2]), lolo.local_17[1], (float)D_00DE68F8 + (float)lolo.dwScrX, (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000);
-						MK_VERTEX_NOTEXTURE(&(D_00E2C3F4[0]->f_70.asVertex[3]), lolo.local_17[0], (float)D_00DE68F8 + (float)lolo.dwScrX, (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000);
+						MK_VERTEX_NOTEXTURE(D_00E2C3F4[0], 0, (float)lolo.dwScrX,                     (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000);
+						MK_VERTEX_NOTEXTURE(D_00E2C3F4[0], 1, (float)lolo.dwScrX,                     (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000);
+						MK_VERTEX_NOTEXTURE(D_00E2C3F4[0], 2, (float)D_00DE68F8 + (float)lolo.dwScrX, (float)lolo.dwScrY,                     0, 1.0f, lolo.local_3.bgra, 0xff000000);
+						MK_VERTEX_NOTEXTURE(D_00E2C3F4[0], 3, (float)D_00DE68F8 + (float)lolo.dwScrX, (float)D_00DE67E8 + (float)lolo.dwScrY, 0, 1.0f, lolo.local_3.bgra, 0xff000000);
 					}
 				}
 			}
@@ -1013,7 +1013,7 @@ void C_0075551A() {
 		if(D_00E2B768[lolo.i]) {
 			D_00E2B768[lolo.i] --;
 			if(D_00E2B768[lolo.i] == 0)
-				C_00755BED(lolo.i);
+				C_00755BED(lolo.i);//[local]
 		}
 	}//end for
 	//-- compute deltas for snow layers --
@@ -1049,6 +1049,7 @@ void C_00755BC1(int bp08) {
 	D_00E2A120[bp08] = (D_00E2BBB0[bp08] < D_00E2A180[bp08])?0x10:0;
 }
 
+//[local]
 void C_00755BED(int bp08) {
 	D_00E2A120[bp08] = (D_00E2BBB0[bp08] > 0)?-0x10:0;
 }
@@ -1219,17 +1220,17 @@ void C_00755F95() {
 		D_00E2A148[lolo.i_1].f_00 = 0;
 }
 
-void C_00756138(void);//reset Midgar Zolom?
+void C_00756138(void);//[local]reset Midgar Zolom?
 
 //wm:reset Midgar Zolom?
 void C_0075611B() {
 	if(!D_00E29F40) {
-		C_00756138();//reset Midgar Zolom?
+		C_00756138();//[local]reset Midgar Zolom?
 		D_00E29F40 = 1;
 	}
 }
 
-//reset Midgar Zolom?
+//[local]reset Midgar Zolom?
 void C_00756138() {
 	struct {
 		struct VECTOR local_5;
@@ -1261,7 +1262,7 @@ int C_007561EC() {
 	return D_00E2AB38;
 }
 
-int C_007562A9(void);//is near marshlands?
+int C_007562A9(void);//[local]is near marshlands?
 
 //wm:Midgar Zolom related(2)
 void C_007561F6(struct t_wm_TerrainChunkInfo *bp08) {
@@ -1272,7 +1273,7 @@ void C_007561F6(struct t_wm_TerrainChunkInfo *bp08) {
 		struct VECTOR local_4;
 	}lolo;
 
-	if(C_007562A9()) {//is near marshlands?
+	if(C_007562A9()) {//[local]is near marshlands?
 		lolo.local_4.vx = D_00E2A18C->f_00 + 0x34000;
 		lolo.local_4.vz = D_00E2A18C->f_02 + 0x20000;
 		C_00750134(&lolo.local_4, &lolo.local_7, &lolo.wChunkX, &lolo.wChunkY);//wm:world to chunk coordinates?
@@ -1284,7 +1285,7 @@ void C_007561F6(struct t_wm_TerrainChunkInfo *bp08) {
 	}
 }
 
-//is near marshlands?
+//[local]is near marshlands?
 int C_007562A9() {
 	struct VECTOR local_4;
 
@@ -1297,8 +1298,8 @@ int C_007562A9() {
 	)?1:0;
 }
 
-void C_007564CD(void);
-void C_0075692A(void);//Midgar Zolom related
+void C_007564CD(void);//[local]
+void C_0075692A(void);//[local]Midgar Zolom related
 
 //wm:refresh Midgar Zolom stuff?
 void C_007562FF() {
@@ -1311,22 +1312,22 @@ void C_007562FF() {
 
 	C_00762798(&lolo.local_5);//wm:get model pos(2)?
 	//-- --
-	if(C_007562A9()) {//is near marshlands?//else 00756470
+	if(C_007562A9()) {//[local]is near marshlands?//else 00756470
 		if(D_00E2A114 == 0) {//else 00756380
-			D_00E2A18C->f_00 = ((D_00E2A18C->f_00 * 0x3f) + 10000) >> 6;
-			D_00E2A18C->f_02 = ((D_00E2A18C->f_02 * 0x3f) + 15000) >> 6;
+			D_00E2A18C->f_00 = WM_ATTEN(D_00E2A18C->f_00, 10000, 6);
+			D_00E2A18C->f_02 = WM_ATTEN(D_00E2A18C->f_02, 15000, 6);
 			D_00E2AAE0 = D_00E2A18C->f_04 + 0x800;
 		}
 		D_00E2A114 = 0;
 		lolo.local_7 = inline_abs(lolo.local_5.vx - D_00E2A18C->f_00 - 0x34000) + inline_abs(lolo.local_5.vz - D_00E2A18C->f_02 - 0x20000);
 		if(lolo.local_7 > 200 || (C_00761769(BIT(WM_MODELID_02)|BIT(WM_MODELID_01)|BIT(WM_MODELID_00)) == 0 && !C_00761844())) {
-			C_007564CD();
+			C_007564CD();//[local]
 		} else {
 			//attacked by Midgar Zolom?
 			C_007640BC(7);//wm:start script(2)?
 			D_00E29F40 = 0;
 		}
-		C_0075692A();//Midgar Zolom related
+		C_0075692A();//[local]Midgar Zolom related
 	}
 	//-- set "is in marshlands flag"? --
 	lolo.dwCurrentTerrain = C_00762136() & 0x1f;//wm:get current terrain?
@@ -1340,6 +1341,7 @@ void C_007562FF() {
 	//-- --
 }
 
+//[local]
 void C_007564CD() {
 	struct {
 		DECL_short(local_11);
@@ -1404,7 +1406,7 @@ void C_007564CD() {
 		D_00E2AAE0 -= 0x1000;
 }
 
-//Midgar Zolom related
+//[local]Midgar Zolom related
 void C_0075692A() {
 	struct {
 		int dwDiff;//local_8
@@ -1455,7 +1457,7 @@ void C_00756A95() {
 
 }
 
-void C_00756F45(struct t_wm_TerrainChunkInfo *);
+void C_00756F45(struct t_wm_TerrainChunkInfo *);//[local]
 
 void C_00756B0C(struct t_wm_TerrainChunkInfo *bp08) {
 	struct {
@@ -1465,7 +1467,7 @@ void C_00756B0C(struct t_wm_TerrainChunkInfo *bp08) {
 	}lolo;
 
 	if(D_00E2B764 && bp08 && D_00E2BB80 == bp08->wChunkX && D_00E2BB8C == bp08->wChunkY) {//else 00756F31
-		C_00756F45(bp08);
+		C_00756F45(bp08);//[local]
 		if(
 			C_0074CC07(bp08, &D_00E28F38, 0, &lolo.bp_04, &lolo.bp_08, 0, 0) &&
 			!(lolo.bp_08->f_0b & 0x40) &&
@@ -1511,14 +1513,14 @@ void C_00756B0C(struct t_wm_TerrainChunkInfo *bp08) {
 				}//end switch
 				//-- --
 				if(lolo.bp_0c == 0)
-					C_0074C9A0(0x48);
+					C_0074C9A0(0x48);//<empty>:some error management?
 				//-- --
 				D_00E2BB90->f_00 = bp08;
 				D_00E2BB90->f_04 = lolo.bp_08;
 				D_00E2BB90->f_08 = lolo.bp_0c;
 				D_00E2B764 = 0;
 			} else {
-				C_0074C9A0(0x49);
+				C_0074C9A0(0x49);//<empty>:some error management?
 			}
 		} else {
 			D_00E2B764 = -1;
@@ -1526,6 +1528,7 @@ void C_00756B0C(struct t_wm_TerrainChunkInfo *bp08) {
 	}
 }
 
+//[local]
 void C_00756F45(struct t_wm_TerrainChunkInfo *bp08) {
 	struct {
 		struct t_wm_TerrainTriangle *local_2;
@@ -1541,7 +1544,7 @@ void C_00756F45(struct t_wm_TerrainChunkInfo *bp08) {
 		if(lolo.local_1 >= D_00E2BB7C) {
 			//-- --
 			if(D_00E2BB7C >= &(D_00E2AAE8[0x14]))
-				C_0074C9A0(0x47);
+				C_0074C9A0(0x47);//<empty>:some error management?
 			//-- --
 			*(D_00E2BB7C ++) = bp08;
 			for(lolo.local_2 = &(bp08->f_04[0]); lolo.local_2 < &(bp08->f_04[bp08->wTriangleCount]); lolo.local_2 ++)
@@ -1562,7 +1565,7 @@ void C_00756FF9(struct t_wm_TerrainChunkInfo *bp08, struct t_wm_TerrainTriangle 
 		D_00E2A178 = 0;
 		D_00E2B764 = 0;
 		D_00E2BB7C = &(D_00E2AAE8[0]);
-		C_00756F45(bp08);
+		C_00756F45(bp08);//[local]
 		if(bp0c)
 			bp0c->f_0b |= 0x40;
 		D_00E36110 = 0;
@@ -1575,7 +1578,7 @@ void C_00756FF9(struct t_wm_TerrainChunkInfo *bp08, struct t_wm_TerrainTriangle 
 	}
 }
 
-void C_00757260(struct t_wm_local_0c_qqq *, struct VECTOR *);
+void C_00757260(struct t_wm_local_0c_qqq *, struct VECTOR *);//[local]
 
 void C_007570E8(int bp08) {
 	struct {
@@ -1595,19 +1598,19 @@ void C_007570E8(int bp08) {
 			case 1:
 				D_00E28F28[lolo.dwIndex] = D_00E2A178;
 				D_00E2AB40[lolo.dwIndex] = 5;
-				C_00757260(D_00E28F28[lolo.dwIndex], &lolo.local_4);
+				C_00757260(D_00E28F28[lolo.dwIndex], &lolo.local_4);//[local]
 				C_007621EF(&lolo.local_4);
 			break;
 			case 2:
 				D_00E28F28[lolo.dwIndex] = /*lolo.local_9*/min(&(D_00E2A190[2])/*00E2A1A8*/, D_00E2A178);
 				D_00E2AB40[lolo.dwIndex] = 7;
-				C_00757260(D_00E28F28[lolo.dwIndex], &lolo.local_4);
+				C_00757260(D_00E28F28[lolo.dwIndex], &lolo.local_4);//[local]
 				C_007621EF(&lolo.local_4);
 			break;
 			case 3:
 				D_00E28F28[lolo.dwIndex] = /*lolo.local_10*/min(&(D_00E2A190[0]), D_00E2A178);
 				C_00762047(WM_MODELID_04);//wm:set current model
-				C_00757260(D_00E28F28[lolo.dwIndex], &lolo.local_4);
+				C_00757260(D_00E28F28[lolo.dwIndex], &lolo.local_4);//[local]
 				C_007621EF(&lolo.local_4);
 				D_00E2AB40[lolo.dwIndex] = 7;
 			break;
@@ -1616,6 +1619,7 @@ void C_007570E8(int bp08) {
 	}
 }
 
+//[local]
 void C_00757260(struct t_wm_local_0c_qqq *bp08, struct VECTOR *bp0c) {
 	struct {
 		struct SVECTOR *local_2;
@@ -1658,12 +1662,12 @@ void C_0075732C(int bp08) {
 	}//end switch
 }
 
-void C_00757494(void);
-void C_007585B7(void);
+void C_00757494(void);//[local]
+void C_007585B7(void);//[local]
 
 //wm:chocobo related refresh?
 void C_007573D9() {
-	C_00757494();
+	C_00757494();//[local]
 	//-- chocobo farm related?[seems unused] --
 	if(D_00E2BBA8) {//else 00757456
 		if(D_00E2BB88 == 3) {//else 00757415
@@ -1683,19 +1687,21 @@ void C_007573D9() {
 		if((D_00E2BB88 == 2 || D_00E2BB88 == 3) && D_00E2AB40[0] == 0 && D_00E2AB40[1] == 0)
 			C_007570E8(3);
 	}
-	C_007585B7();
+	C_007585B7();//[local]
 }
 
-void C_0075749E(void);
+void C_0075749E(void);//[local]
 
+//[local]
 void C_00757494() {
-	C_0075749E();
+	C_0075749E();//[local]
 }
 
-int C_0075783C(unsigned char, unsigned char);
-int C_00757CD4(unsigned char, unsigned char, unsigned char);
-int C_00758313(struct t_wm_local_0c_qqq *);
+int C_0075783C(unsigned char, unsigned char);//[local]
+int C_00757CD4(unsigned char, unsigned char, unsigned char);//[local]
+int C_00758313(struct t_wm_local_0c_qqq *);//[local]
 
+//[local]
 void C_0075749E() {
 	struct {
 		struct t_wm_TerrainTriangle *bp_0c;
@@ -1709,51 +1715,51 @@ void C_0075749E() {
 		D_00E36110 = lolo.bp_0c;
 		switch(D_00E2BB90->f_08 & 7) {
 			case 0:
-				lolo.bp_04 = C_00758313(D_00E2BB90);
+				lolo.bp_04 = C_00758313(D_00E2BB90);//[local]
 				D_00E2BB90->f_08 |= lolo.bp_04;
 				switch(lolo.bp_04) {
-					case 1: lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1); break;
-					case 2: lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2); break;
-					case 4: lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0); break;
+					case 1: lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1); break;//[local]
+					case 2: lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2); break;//[local]
+					case 4: lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0); break;//[local]
 				}//end switch
 			break;
 			case 6:
 				D_00E2BB90->f_08 = 7;
-				lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1);
+				lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1);//[local]
 			break;
 			case 5:
 				D_00E2BB90->f_08 = 7;
-				lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2);
+				lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2);//[local]
 			break;
 			case 3:
 				D_00E2BB90->f_08 = 7;
-				lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0);
+				lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0);//[local]
 			break;
 			case 4:
-				if(C_00757CD4(lolo.bp_0c->vect0, lolo.bp_0c->vect1, lolo.bp_0c->vect2)) {
+				if(C_00757CD4(lolo.bp_0c->vect0, lolo.bp_0c->vect1, lolo.bp_0c->vect2)) {//[local]
 					D_00E2BB90->f_08 = 5;
-					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1);
+					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1);//[local]
 				} else {
 					D_00E2BB90->f_08 = 6;
-					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2);
+					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2);//[local]
 				}
 			break;
 			case 1:
-				if(C_00757CD4(lolo.bp_0c->vect1, lolo.bp_0c->vect2, lolo.bp_0c->vect0)) {
+				if(C_00757CD4(lolo.bp_0c->vect1, lolo.bp_0c->vect2, lolo.bp_0c->vect0)) {//[local]
 					D_00E2BB90->f_08 = 3;
-					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2);
+					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect1, lolo.bp_0c->vect2);//[local]
 				} else {
 					D_00E2BB90->f_08 = 5;
-					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0);
+					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0);//[local]
 				}
 			break;
 			case 2:
-				if(C_00757CD4(lolo.bp_0c->vect2, lolo.bp_0c->vect0, lolo.bp_0c->vect1)) {
+				if(C_00757CD4(lolo.bp_0c->vect2, lolo.bp_0c->vect0, lolo.bp_0c->vect1)) {//[local]
 					D_00E2BB90->f_08 = 6;
-					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0);
+					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect2, lolo.bp_0c->vect0);//[local]
 				} else {
 					D_00E2BB90->f_08 = 3;
-					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1);
+					lolo.bp_08 = C_0075783C(lolo.bp_0c->vect0, lolo.bp_0c->vect1);//[local]
 				}
 			break;
 			case 7:
@@ -1783,6 +1789,7 @@ void C_0075749E() {
 	}
 }
 
+//[local]
 int C_0075783C(unsigned char bp08, unsigned char bp0c) {
 	struct {
 		DECL_short(wY1);
@@ -1892,6 +1899,7 @@ int C_0075783C(unsigned char bp08, unsigned char bp0c) {
 	return lolo.local_2;
 }
 
+//[local]
 int C_00757CD4(unsigned char bp08, unsigned char bp0c, unsigned char bp10) {
 	struct {
 		struct SVECTOR *local_5;
@@ -1917,6 +1925,7 @@ int C_00757CD4(unsigned char bp08, unsigned char bp0c, unsigned char bp10) {
 	}
 }
 
+//[local]
 int C_00758313(struct t_wm_local_0c_qqq *bp08) {
 	struct {
 		struct VECTOR local_18;
@@ -1970,6 +1979,7 @@ int C_00758313(struct t_wm_local_0c_qqq *bp08) {
 	return lolo.local_6;
 }
 
+//[local]
 void C_007585B7() {
 	struct {
 		struct VECTOR local_12;
@@ -1990,7 +2000,7 @@ void C_007585B7() {
 			C_00762763(&lolo.local_5);//wm:get model pos(1)?
 			if(D_00E2AB40[lolo.i] & 4) {//else 0075869A
 				if(lolo.local_5.vx == 0 && lolo.local_5.vz == 0) {//else 0075867E
-					C_00757260(D_00E28F28[lolo.i], &lolo.local_5);
+					C_00757260(D_00E28F28[lolo.i], &lolo.local_5);//[local]
 					C_007621EF(&lolo.local_5);
 				} else {
 					D_00E2AB40[lolo.i] += 4;
@@ -2000,9 +2010,9 @@ void C_007585B7() {
 				if(D_00E2AB40[lolo.i] & 1) {//else 007587DD
 					D_00E2AB40[lolo.i] &= ~1;
 					D_00E28F28[lolo.i] += (D_00E2AB40[lolo.i] & 2) - 1;
-					C_00757260(D_00E28F28[lolo.i], &(D_00E29F50[lolo.i]));
+					C_00757260(D_00E28F28[lolo.i], &(D_00E29F50[lolo.i]));//[local]
 					if(D_00E28F28[lolo.i] > &(D_00E2A190[0]) && D_00E28F28[lolo.i] < D_00E2A178) {//else 007587AA
-						C_00757260(D_00E28F28[lolo.i] + (D_00E2AB40[lolo.i] & 2) - 1, &lolo.local_12);
+						C_00757260(D_00E28F28[lolo.i] + (D_00E2AB40[lolo.i] & 2) - 1, &lolo.local_12);//[local]
 						D_00E29F50[lolo.i].vx = (lolo.local_12.vx + D_00E29F50[lolo.i].vx) >> 1;
 						D_00E29F50[lolo.i].vz = (lolo.local_12.vz + D_00E29F50[lolo.i].vz) >> 1;
 					}
@@ -2140,7 +2150,7 @@ int C_00758D76() {
 	;
 }
 
-struct t_wm_bridgeInfo *C_00759151(short, short);//wm:get bridge info at?
+struct t_wm_bridgeInfo *C_00759151(short, short);//[local]get bridge info at?
 
 //wm:refresh bridge at?
 void C_00758DA5(short wChunkX/*bp08*/, short wChunkY/*bp0c*/) {
@@ -2159,14 +2169,14 @@ void C_00758DA5(short wChunkX/*bp08*/, short wChunkY/*bp0c*/) {
 		struct t_wm_bridgeInfo *local_1;
 	}lolo;
 
-	lolo.local_1 = C_00759151(wChunkX, wChunkY);//wm:get bridge info at?
+	lolo.local_1 = C_00759151(wChunkX, wChunkY);//[local]get bridge info at?
 	if(lolo.local_1 && lolo.local_1->wSFXCounter) {//else 00759138
 		lolo.local_5 = (D_00E2B760 << 6) & 0xfff;
 		D_00E2B760 ++;
 		lolo.local_4.vx = 0;
 		lolo.local_4.vy = lolo.local_1->f_04;
 		lolo.local_4.vz = (lolo.local_1->wSFXCounter * psx_rsin(lolo.local_5)) >> 0x11;
-		psx_RotMatrixXYZ(&lolo.local_4, &lolo.local_21);
+		psx_RotMatrix(&lolo.local_4, &lolo.local_21);
 		psx_SetRotMatrix(&lolo.local_21);
 		lolo.local_10.vx =
 		lolo.local_10.vz = 0;
@@ -2199,11 +2209,17 @@ void C_00758DA5(short wChunkX/*bp08*/, short wChunkY/*bp0c*/) {
 			D_00E2A140 = lolo.local_28.vz;
 			//goto 00759136
 		} else {
-			lolo.local_6 = (lolo.local_1->wSFXCounter * /*lolo.local_31*/max(0, 3500 - inline_abs(lolo.local_12.vx - lolo.local_1->f_00) - inline_abs(lolo.local_12.vz - lolo.local_1->f_02))) >> 0xc;
+			lolo.local_6 = FIX_MUL(
+				lolo.local_1->wSFXCounter,
+				/*lolo.local_31*/max(
+					0,
+					3500 - inline_abs(lolo.local_12.vx - lolo.local_1->f_00) - inline_abs(lolo.local_12.vz - lolo.local_1->f_02)
+				)
+			);
 			lolo.local_4.vx = 0;
 			lolo.local_4.vy = lolo.local_1->f_04;
 			lolo.local_4.vz = (lolo.local_6 * psx_rcos(lolo.local_5)) >> 0x10;
-			psx_RotMatrixXYZ(&lolo.local_4, &lolo.local_21);
+			psx_RotMatrix(&lolo.local_4, &lolo.local_21);
 			psx_SetRotMatrix(&lolo.local_21);
 			lolo.local_12.vx = 0;
 			lolo.local_12.vy = lolo.local_10.vy - 20000;
@@ -2218,7 +2234,7 @@ void C_00758DA5(short wChunkX/*bp08*/, short wChunkY/*bp0c*/) {
 	}
 }
 
-//wm:get bridge info at?
+//[local]get bridge info at?
 struct t_wm_bridgeInfo *C_00759151(short wChunkX/*bp08*/, short wChunkY/*bp0c*/) {
 	return
 		(wChunkX == 5 && wChunkY == 18)?&(D_00969CA8[0]):
@@ -2248,7 +2264,7 @@ void C_007591F3() {
 	if(C_00762136() == 0xe/*bridge?*/ && (C_007186B9() & 0xf000)) {//menu_input:get "current mask"
 		C_00762798(&lolo.local_5);//wm:get model pos(2)?
 		C_00750134(&lolo.local_5, 0, &lolo.wChunkX, &lolo.wChunkY);//wm:world to chunk coordinates?
-		lolo.local_1 = C_00759151(lolo.wChunkX, lolo.wChunkY);//wm:get bridge info at?
+		lolo.local_1 = C_00759151(lolo.wChunkX, lolo.wChunkY);//[local]get bridge info at?
 		if(lolo.local_1 && lolo.local_1->wSFXCounter < 100)
 			lolo.local_1->wSFXCounter += 10;
 		C_0075E6CC(0xcb);//wm:start/stop SFX?

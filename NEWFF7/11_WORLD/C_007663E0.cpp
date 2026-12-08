@@ -5,9 +5,9 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
-#include "menu_data.h"
+#include "../08_FF7MENU/menu_data.h"
 ////////////////////////////////////////
 unsigned char D_00E3A860[8];
 unsigned char *D_00E3A868;
@@ -116,7 +116,7 @@ void C_00766574() {
 	}
 }
 
-int C_007666FF(void);//can leave vehicle here?
+int C_007666FF(void);//[local]can leave vehicle here?
 
 //wm:"X" button short trigger?
 void C_0076667C() {
@@ -124,7 +124,7 @@ void C_0076667C() {
 
 	dwModelType = C_00761735();//wm:get model type(2)?
 	if(D_00E3A86C == 0) {//else 007666FB
-		if(C_007666FF()) {//can leave vehicle here?//else 007666E7
+		if(C_007666FF()) {//[local]can leave vehicle here?//else 007666E7
 			if(dwModelType == WM_MODELID_03 || (dwModelType == WM_MODELID_05 && C_00761FE8())) {
 				C_0074D4F7(-1);//wm:set "highwind" state?
 			} else {
@@ -140,7 +140,7 @@ void C_0076667C() {
 	}
 }
 
-//can leave vehicle here?
+//[local]can leave vehicle here?
 int C_007666FF() {
 	int bp_04;
 

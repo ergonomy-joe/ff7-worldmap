@@ -5,7 +5,7 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 ////////////////////////////////////////
 struct t_wm_unused_stuff_24 {//size 0x24
@@ -82,7 +82,7 @@ void C_007689F7() {
 	}
 }
 
-void C_00768B36(short);
+void C_00768B36(short);//[local]
 
 struct t_wm_b8 *C_00768A37(short wModelId/*bp08*/) {
 	struct {
@@ -94,7 +94,7 @@ struct t_wm_b8 *C_00768A37(short wModelId/*bp08*/) {
 		wModelId = WM_MODELID_00;
 	if(D_00E3B0F8[wModelId] < 0) {//else 00768A8B
 		if(wModelId < 3) {
-			C_00768B36(wModelId);
+			C_00768B36(wModelId);//[local]
 		} else if(wModelId  < 0x20) {
 			return 0;
 		}
@@ -118,8 +118,9 @@ struct t_wm_b8 *C_00768A37(short wModelId/*bp08*/) {
 	return 0;
 }
 
-void C_00768B82(void);
+void C_00768B82(void);//[local]
 
+//[local]
 void C_00768B36(short wModelId/*bp08*/) {
 	if(!D_00E3A8AC && C_007538C9(2)) {//wm:start something(unused)?
 		D_00E3B128 = 0;
@@ -127,19 +128,21 @@ void C_00768B36(short wModelId/*bp08*/) {
 		D_00E3A8AC = 1;
 	}
 	D_00E3B12C = wModelId;
-	C_00768B82();
+	C_00768B82();//[local]
 }
 
-void C_00768BA9(void);
+void C_00768BA9(void);//[local]
 
+//[local]
 void C_00768B82() {
 	if(D_00E3A8AC) {
 		D_00E3A8AC = 0;
 		C_0075395E(2);//wm:stop something(unused)?
-		C_00768BA9();
+		C_00768BA9();//[local]
 	}
 }
 
+//[local]
 void C_00768BA9() {
 	D_00E3B128 = 1;
 	D_00E3B0F8[0] =
@@ -148,11 +151,11 @@ void C_00768BA9() {
 	D_00E3B0F8[D_00E3B12C] = 0;
 }
 
-void C_00768BF5(void);
+void C_00768BF5(void);//[local]
 
 void C_00768BE2(short bp08) {
 	D_00E3A8B4 = bp08;
-	C_00768BF5();
+	C_00768BF5();//[local]
 }
 
 //correspondance [modelId]->[model list index]
@@ -172,6 +175,7 @@ char D_0096DF10[0xd][0x20] = {
 	{ 0, 0, 0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1, 1, 2, 3,-1,-1,-1,-1,-1,-1,-1,-1}
 };
 
+//[local]
 void C_00768BF5() {
 	int i;
 

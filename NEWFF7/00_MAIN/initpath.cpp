@@ -5,8 +5,8 @@
 */
 #define __FF7FILE__ "C:\\FF7\\Src\\main\\initpath.cpp"
 
-#include "ff7.h"
-#include "menu_data.h"
+#include "../ff7.h"
+#include "../08_FF7MENU/menu_data.h"
 ////////////////////////////////////////
 const char D_007B6550[] = FF7_REG_PATH;
 const char D_007B6580[] = "AppPath";
@@ -63,7 +63,7 @@ void C_00406D10(void) {
 	lolo.dwResult = RegOpenKeyEx(HKEY_LOCAL_MACHINE, D_007B6550, 0, KEY_READ/*0x20019*/, &lolo.hKey);
 	FormatMessage(FORMAT_MESSAGE_FROM_SYSTEM/*0x1000*/, 0, GetLastError(), 0, (char *)&lolo.local_129, 0x100, 0);
 	if(lolo.dwResult == 0) {
-		//"DataDrive"
+		//-- "DataDrive" --
 #ifndef FORCE_PATH
 		lolo.cbData = 0x100;
 		lolo.dwResult = RegQueryValueEx(lolo.hKey, D_007B6598, 0, &lolo.dwType, (LPBYTE)lolo.local_065, &lolo.cbData);
@@ -71,7 +71,7 @@ void C_00406D10(void) {
 #else
 		strcpy(D_009A06C0, "\\");
 #endif
-		//"Sound"
+		//-- "Sound" --
 		lolo.cbData = 0x100;
 		lolo.dwResult = RegQueryValueEx(lolo.hKey, lolo.local_135, 0, &lolo.dwType, (LPBYTE)lolo.local_065, &lolo.cbData);
 		if(lolo.dwResult == 0) {
@@ -82,7 +82,7 @@ void C_00406D10(void) {
 		} else {
 			D_009A06A0 = 1;
 		}
-		//"Midi"
+		//-- "Midi" --
 		lolo.cbData = 0x100;
 		lolo.dwResult = RegQueryValueEx(lolo.hKey, lolo.local_132, 0, &lolo.dwType, (LPBYTE)lolo.local_065, &lolo.cbData);
 		if(lolo.dwResult == 0) {
@@ -93,7 +93,7 @@ void C_00406D10(void) {
 		} else {
 			D_009A06B0 = 1;
 		}
-		//"AppPath"
+		//-- "AppPath" --
 #ifndef FORCE_PATH
 		lolo.cbData = 0x100;
 		lolo.dwResult = RegQueryValueEx(lolo.hKey, D_007B6580, 0, &lolo.dwType, (LPBYTE)lolo.local_065, &lolo.cbData);
@@ -105,7 +105,7 @@ void C_00406D10(void) {
 #else
 		strcpy(D_009A0698, "\\WORKSPACE\\FF7test\\INSTALL\\");
 #endif
-		//"DataPath"
+		//-- "DataPath" --
 #ifndef FORCE_PATH
 		lolo.cbData = 0x100;
 		lolo.dwResult = RegQueryValueEx(lolo.hKey, D_007B65A8, 0, &lolo.dwType, (LPBYTE)lolo.local_065, &lolo.cbData);
@@ -117,7 +117,7 @@ void C_00406D10(void) {
 #else
 		strcpy(D_009A06B8, "\\WORKSPACE\\FF7test\\INSTALL\\" "data\\");
 #endif
-		//"MoviePath"
+		//-- "MoviePath" --
 #ifndef FORCE_PATH
 		lolo.cbData = 0x100;
 		lolo.dwResult = RegQueryValueEx(lolo.hKey, D_007B6588, 0, &lolo.dwType, (LPBYTE)lolo.local_065, &lolo.cbData);
@@ -129,7 +129,7 @@ void C_00406D10(void) {
 #else
 		strcpy(D_009A069C, "\\WORKSPACE\\FF7test\\INSTALL\\" "movies\\");
 #endif
-		//"FullInstall"
+		//-- "FullInstall" --
 		lolo.cbData = 4;
 		lolo.dwResult = RegQueryValueEx(lolo.hKey, D_007B65D8, 0, &lolo.dwType, (LPBYTE)&D_009A06BC, &lolo.cbData);
 		if(lolo.dwResult == 0) {//else 004072B2
@@ -143,7 +143,7 @@ void C_00406D10(void) {
 			strcpy(D_009A06B4, D_009A06C0);
 			strcat(D_009A06B4, "ff7/");
 		}
-
+		//-- --
 		strcpy(D_009A06A8, D_009A06B8);
 		strcat(D_009A06A8, "sound");
 
@@ -329,80 +329,82 @@ const char *C_00407933() {
 	return D_009A06C4;
 }
 
+//midi path
 const char *__004079A4() {
 	return D_009A06AC;
 }
 
+//sound path
 const char *__004079AE() {
 	return D_009A06A8;
 }
 
 const char *__004079B8(int bp08) {
-	const char *bp_04;
+	const char *local_1;
 
 	switch(bp08) {
-		case 0x00:
+		case ARCHIVE_00:
 			strcpy(D_009A0598, D_009A06B4);
 			strcat(D_009A0598, "field/char.lgp");
 		break;
-		case 0x01:
+		case ARCHIVE_01:
 			strcpy(D_009A0598, D_009A06B4);
 			strcat(D_009A0598, "field/flevel.lgp");
 		break;
-		case 0x02:
+		case ARCHIVE_02:
 			strcpy(D_009A0598, D_009A06B8);
 			strcat(D_009A0598, "battle/battle.lgp");
 		break;
-		case 0x03:
+		case ARCHIVE_03:
 			strcpy(D_009A0598, D_009A06B8);
 			strcat(D_009A0598, "battle/magic.lgp");
 		break;
-		case 0x04:
+		case ARCHIVE_04:
 			strcpy(D_009A0598, D_009A06B8);
 			strcat(D_009A0598, "menu/menu_us.lgp");
 		break;
-		case 0x05:
+		case ARCHIVE_05:
 			strcpy(D_009A0598, D_009A06B4);
 			strcat(D_009A0598, "wm/world_us.lgp");
 		break;
-		case 0x06:
+		case ARCHIVE_06:
 			strcpy(D_009A0598, C_0040776F());
 			strcat(D_009A0598, "condor.lgp");
 		break;
-		case 0x07:
+		case ARCHIVE_07:
 			strcpy(D_009A0598, C_004076FE());
 			strcat(D_009A0598, "chocobo.lgp");
 		break;
-		case 0x08:
+		case ARCHIVE_08:
 			strcpy(D_009A0598, C_004077E0());
 			strcat(D_009A0598, "high-us.lgp");
 		break;
-		case 0x09:
+		case ARCHIVE_09:
 			strcpy(D_009A0598, C_00407851());
 			strcat(D_009A0598, "coaster.lgp");
 		break;
-		case 0x0a:
+		case ARCHIVE_0A:
 			strcpy(D_009A0598, C_004078C2());
 			strcat(D_009A0598, "snowboard-us.lgp");
 		break;
-		case 0x0b:
-			bp_04 = C_007443E7();//MIDI:get archive's name
-			if(bp_04)
-				strcpy(D_009A0598, bp_04);
+		case ARCHIVE_0B:
+			local_1 = C_007443E7();//MIDI:get archive's name
+			if(local_1)
+				strcpy(D_009A0598, local_1);
 		break;
-		case 0x0e:
+		case ARCHIVE_0E:
 			strcpy(D_009A0598, D_009A06B8);
 			strcat(D_009A0598, "cd/moviecam.lgp");
 		break;
-		case 0x0f:
+		case ARCHIVE_0F:
 			strcpy(D_009A0598, D_009A06B8);
 			strcat(D_009A0598, "cd/cr_us.lgp");
 		break;
-		case 0x10:
+		case ARCHIVE_10:
 			strcpy(D_009A0598, C_004076EA());
 			strcat(D_009A0598, "cd/disc_us.lgp");
 		break;
-		case 0x11:
+		case ARCHIVE_11:
 			strcpy(D_009A0598, C_00407933());
 			strcat(D_009A0598, "sub.lgp");
 		break;

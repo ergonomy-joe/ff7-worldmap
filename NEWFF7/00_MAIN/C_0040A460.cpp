@@ -3,7 +3,7 @@
 	(c) 1997 Square
 	decompiled by ergonomy_joe in 2018
 */
-#include "ff7.h"
+#include "../ff7.h"
 ////////////////////////////////////////
 const char D_007B6730[] = FF7_REG_PATH;
 const char D_007B6760[] = "MIDI_DeviceID";
@@ -15,6 +15,8 @@ const char D_007B67A0[] = "Options";
 const char D_007B67A8[] = FF7_REG_PATH "\\1.00\\Sound";
 const char D_007B67E0[] = FF7_REG_PATH "\\1.00\\Midi";
 ////////////////////////////////////////
+char __009A06E4[4];
+char __009A06E8[4];
 HKEY D_009A06EC;
 ////////////////////////////////////////
 int __0040A460() {

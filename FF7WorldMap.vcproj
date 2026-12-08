@@ -176,71 +176,71 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
-				RelativePath=".\NEWFF7\C_0074BA80.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_0074BA80.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_0074C9A0.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_0074C9A0.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_0074FFC0.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_0074FFC0.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_00753860.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_00753860.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_0075AC80.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_0075AC80.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_0075E7A0.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_0075E7A0.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_0075EE50.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_0075EE50.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_0075F090.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_0075F090.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_00760FB0.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_00760FB0.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_007663E0.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_007663E0.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_00766B70.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_00766B70.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_00767D40.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_00767D40.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_007688E0.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_007688E0.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_00768C70.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\C_00768C70.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\wm_data.h"
+				RelativePath=".\NEWFF7\11_WORLD\wm_data.h"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\wmdefine.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\wmdefine.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\wmfile.cpp"
+				RelativePath=".\NEWFF7\11_WORLD\wmfile.cpp"
 				>
 			</File>
 		</Filter>
@@ -258,7 +258,7 @@
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\ff7_sound.h"
+				RelativePath=".\NEWFF7\10_FF7SND\ff7_sound.h"
 				>
 			</File>
 			<File
@@ -266,19 +266,19 @@
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\field_data.h"
+				RelativePath=".\NEWFF7\05_FIELD\field_data.h"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\loadmenu.h"
+				RelativePath=".\NEWFF7\08_FF7MENU\loadmenu.h"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\menu_data.h"
+				RelativePath=".\NEWFF7\08_FF7MENU\menu_data.h"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\psx.h"
+				RelativePath=".\NEWFF7\07_FF7LIB\psx.h"
 				>
 			</File>
 		</Filter>
@@ -286,24 +286,24 @@
 			Name="REGISTRY"
 			>
 			<File
-				RelativePath=".\NEWFF7\C_00404D80.cpp"
+				RelativePath=".\NEWFF7\00_MAIN\C_00404D80.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_004067A0.cpp"
+				RelativePath=".\NEWFF7\00_MAIN\C_004067A0.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\C_0040A460.cpp"
+				RelativePath=".\NEWFF7\00_MAIN\C_0040A460.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\NEWFF7\initpath.cpp"
+				RelativePath=".\NEWFF7\00_MAIN\initpath.cpp"
 				>
 			</File>
 		</Filter>
 		<File
-			RelativePath=".\NEWFF7\C_0041A1B0.cpp"
+			RelativePath=".\NEWFF7\00_MAIN\C_0041A1B0.cpp"
 			>
 		</File>
 		<File

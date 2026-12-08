@@ -5,10 +5,10 @@
 */
 //WORLD MAP -- 
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
-#include "field_data.h"
-#include "menu_data.h"
+#include "../05_FIELD/field_data.h"
+#include "../08_FF7MENU/menu_data.h"
 ////////////////////////////////////////
 #define WM_MAINSTATE_0 0
 #define WM_MAINSTATE_1 1
@@ -256,7 +256,7 @@ void *C_0074CBC2() {
 	return lolo.local_2;
 }
 
-int C_0074CECA(int, unsigned char);//terrain/vehicle check?
+int C_0074CECA(int, unsigned char);//[local]terrain/vehicle check?
 
 int C_0074CC07(struct t_wm_TerrainChunkInfo *bp08, struct SVECTOR *bp0c, struct t_wm_local_08 *bp10, short *bp14, struct t_wm_TerrainTriangle **bp18, short *bp1c, unsigned char bModelId/*bp20*/) {
 	struct {
@@ -289,7 +289,7 @@ int C_0074CC07(struct t_wm_TerrainChunkInfo *bp08, struct SVECTOR *bp0c, struct 
 				lolo.dwTerrainInfo = lolo.local_5->f_00->f_03 | (lolo.local_5->f_00->f_0b << 8);
 				lolo.local_11 = lolo.local_1;
 				lolo.local_3 = -1;
-				if(C_0074CECA(lolo.dwTerrainInfo, bModelId)) {//terrain/vehicle check?
+				if(C_0074CECA(lolo.dwTerrainInfo, bModelId)) {//[local]terrain/vehicle check?
 					lolo.local_10 = lolo.local_5->f_00;
 					lolo.local_3 = 1;
 				}
@@ -323,7 +323,7 @@ int C_0074CC07(struct t_wm_TerrainChunkInfo *bp08, struct SVECTOR *bp0c, struct 
 				bp10->wChunkX = bp08->wChunkX;
 				bp10->wChunkY = bp08->wChunkY;
 			}
-			if(!C_0074CECA(lolo.dwTerrainInfo, bModelId)) {//terrain/vehicle check?
+			if(!C_0074CECA(lolo.dwTerrainInfo, bModelId)) {//[local]terrain/vehicle check?
 				lolo.local_10 = 0;
 				lolo.local_3 = 0;
 			}
@@ -339,9 +339,9 @@ int C_0074CC07(struct t_wm_TerrainChunkInfo *bp08, struct SVECTOR *bp0c, struct 
 	return lolo.local_3 > 0;
 }
 
-int C_0074DB52(void);//get chocobo tint?
+int C_0074DB52(void);//[local]get chocobo tint?
 
-//terrain/vehicle check?
+//[local]terrain/vehicle check?
 int C_0074CECA(int dwTerrainInfo/*bp08*/, unsigned char bModelId/*bp0c*/) {
 	struct {
 		int bp_08;
@@ -670,13 +670,13 @@ void C_0074D8EF(int bp08) {
 
 //wm:get string from "mes"
 unsigned char *C_0074D915(short bp08) {
-	if(bp08 >= 0 && bp08 < *(short *)(D_00E36118 + 8))
-		return (D_00E36118 + 8) + ((short *)(D_00E36118 + 8 + 2))[bp08];
+	if(bp08 >= 0 && bp08 < *(short *)D_00E36118.f_08)
+		return D_00E36118.f_08 + ((short *)(D_00E36118.f_08 + 2))[bp08];
 
 	return 0;
 }
 
-//reset some fade in/out?
+//[local]reset some fade in/out?
 void C_0074D946() {
 	D_00DFC494 = 0;
 }
@@ -697,7 +697,7 @@ void C_0074D955(int bp08) {
 	D_00DFC494 = bp08;
 }
 
-//refresh some fade in/out?
+//[local]refresh some fade in/out?
 void C_0074D9B3() {
 	struct {
 		int dwFrameCount;//local_2
@@ -736,7 +736,7 @@ void C_0074DA40(int bp08) {
 	D_00DFC498 = bp08;
 }
 
-//refresh some zoom/rotation?
+//[local]refresh some zoom/rotation?
 //(this functionality is used when Ruby Weapon
 //emerges from the earth, or during the warship
 //cutscenes sequences, for instance)
@@ -780,7 +780,7 @@ void C_0074DB45(int bp08) {
 	D_00DE6B54 = bp08;
 }
 
-//get chocobo tint?
+//[local]get chocobo tint?
 int C_0074DB52() {
 	return D_00DE6B54;
 }
@@ -795,17 +795,17 @@ void C_0074DB61() {
 	}
 }
 
-void C_0074E1E9(short);
-void C_0074E48A(void);
-void C_0074E505(void);
-void C_0074E633(int);//render sky gradation?
-void C_0074E802(int);//texture animation
-void C_0074E8CE(short);//compute camera matrix?
-void C_0074EA48(void);//controls update?
-void C_0074F87D(void);
-void C_0074FBCA(void);
-void C_0074FBEC(void);
-void C_0074FE89(void);//refresh camera "altitude"
+void C_0074E1E9(short);//[local]
+void C_0074E48A(void);//[local]
+void C_0074E505(void);//[local]
+void C_0074E633(int);//[local]render sky gradation?
+void C_0074E802(int);//[local]texture animation
+void C_0074E8CE(short);//[local]compute camera matrix?
+void C_0074EA48(void);//[local]controls update?
+void C_0074F87D(void);//[local]
+void C_0074FBCA(void);//[local]
+void C_0074FBEC(void);//[local]
+void C_0074FE89(void);//[local]refresh camera "altitude"
 
 int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBattle/*bp10*/, int always_0/*bp14*/) {
 	struct {
@@ -824,20 +824,28 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 		//-- init/reset some stuff --
 		if(!D_00DE69E0) {//else 0074DE7C
 			//-- set map id --
+			//*pForField values:
+			//	0x01e wm29
+			//	0x01f wm30
+			//	0x02a wm41[Underwater]
+			//	0x038 wm55
+			//	0x03c~ wm59~[snow maze]
 			D_00E045E8 =
 				/*lolo.local_8*/*pForDispatcher != 0?C_00766C6E()://wm:get saved map id?
-				/*lolo.local_10*/(D_00E045E4 == WM_MAINSTATE_6 || *pForField == 0x1e || *pForField == 0x1f || *pForField == 0x2a || *pForField == 0x38)?2:
-				/*lolo.local_9*/(D_00E045E4 != WM_MAINSTATE_7 && *pForField >= 0x3c)?3:
+				/*lolo.local_10*/(D_00E045E4 == WM_MAINSTATE_6 || *pForField == 0x01e || *pForField == 0x01f || *pForField == 0x02a || *pForField == 0x038)?2:
+				/*lolo.local_9*/(D_00E045E4 != WM_MAINSTATE_7 && *pForField >= 0x03c)?3:
 				0
 			;
 			//-- --
+			//*pForField values:
+			//	0x024~0x027 wm35~wm38[ship events]
 			lolo.local_2 = C_00766B9F();
 			C_0074E1E9(
 				//warship cutscenes?
-				/*lolo.local_11*/(*pForDispatcher == 0 && *pForField >= 0x24 && *pForField <= 0x27)?(lolo.local_2 > 0)?10:9:
+				/*lolo.local_11*/(*pForDispatcher == 0 && *pForField >= 0x024 && *pForField <= 0x027)?(lolo.local_2 > 0)?10:9:
 				//
 				(D_00E045E8 == 0)?lolo.local_2:D_00E045E8 + 9
-			);
+			);//[local]
 			C_0075E683();//wm:stop sfx and music?
 			C_00768C4C(lolo.local_2 == 3 || lolo.local_2 == 4 || lolo.local_2 == 6 || lolo.local_2 == 8);//wm:set "highwind has reactor"?
 			D_00DFC4B4 = 0;
@@ -847,16 +855,16 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 			if(D_00E045E8 == 2)
 				C_0074D3D1(2);//wm:set view mode?
 			D_00DE741C = 0;
-			C_0074F87D();
-			C_0074E48A();
+			C_0074F87D();//[local]
+			C_0074E48A();//[local]
 			C_007538BA();
 			C_00754E1D();//wm:init sky color?
 			C_00755495();
 			C_00756A95();
 			C_00767501();
 			C_00767533(1);//wm:set random inhibits encounter?
-			C_0074D946();//reset some fade in/out?
-			C_0075EE50(D_00E36118);
+			C_0074D946();//[local]reset some fade in/out?
+			C_0075EE50(&D_00E36118);
 			C_00755F95();//wm:midgar zolom related.init/reset?
 			C_007543D3();//wm:init meteor related stuff?
 			C_0075AC80();
@@ -883,15 +891,16 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 				C_0075E63A();//wm:play current song?
 			else
 				C_0075E5C0(1);//wm:play song
-			C_0074EA48();//controls update?
+			C_0074EA48();//[local]controls update?
 			D_00E045E4 = -15;
+			//-- --
 			D_00DE69E0 = 1;
 		}
 		//-- --
 		if(D_00E045E4 < WM_MAINSTATE_6) {//else 0074E16B
 			if(!D_00E045EC) {//else 0074DFBF
-				C_0074E505();
-				C_0074E802(D_00DFC480 - (D_00DFC480 == 1));//texture animation
+				C_0074E505();//[local]
+				C_0074E802(D_00DFC480 - (D_00DFC480 == 1));//[local]texture animation
 				D_00E37520 = 0;
 				C_0076315C();
 				//-- --
@@ -900,23 +909,23 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 				if(D_00DFC48C != 2) {//else 0074DF6C
 					D_00DE6A04 = /*lolo.local_16*/(C_00761F77() == 0 && lolo.local_1 <= 200)?
 						/*lolo.local_15*/(lolo.local_1 > 50)?D_00DE6A04 + ((lolo.local_6.vy > D_00DE6A04)?50:-50):lolo.local_6.vy:
-						((D_00DE6A04 * 7 + lolo.local_6.vy) >> 3)
+						WM_ATTEN(D_00DE6A04, lolo.local_6.vy, 3)
 					;
 				}
-				C_0074EA48();//controls update?
-				C_0074DA4D();//refresh some zoom/rotation?
+				C_0074EA48();//[local]controls update?
+				C_0074DA4D();//[local]refresh some zoom/rotation?
 				//-- --
 				C_00762798(&lolo.local_6);//wm:get model pos(2)?
 				C_007550A7(&lolo.local_6);//wm:sky color transition?
 				//-- --
 				C_007641A7();//wm:execute scripts?
-				C_0074E8CE(D_00DFC474);//compute camera matrix?
+				C_0074E8CE(D_00DFC474);//[local]compute camera matrix?
 				C_0075079D(D_00DFC474, 1);//wm:refresh terrain stuff?
 				C_00765F61();//wm:refresh script stuff?
-				C_0074FE89();//refresh camera "altitude"
+				C_0074FE89();//[local]refresh camera "altitude"
 			}
 			//-- --
-			C_0074FBEC();
+			C_0074FBEC();//[local]
 			//-- --
 			if(!D_00E045EC) {//else 0074E16B
 				if(D_00E045E4 < WM_MAINSTATE_9)
@@ -943,7 +952,7 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 				C_00754100(D_00DFC474);//wm:update sky related infos
 				C_007547A6(D_00DFC474);//wm:render clouds(+meteor)
 				//-- --
-				C_0074D9B3();//refresh some fade in/out?
+				C_0074D9B3();//[local]refresh some fade in/out?
 				C_0075551A();//wm:render "extra layers"?
 				if(D_00E045E4 < WM_MAINSTATE_9 && D_00E045E8 != 3)
 					C_00767D68(D_00DFC474);//wm:render map/radar
@@ -957,7 +966,7 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 				C_007689F7();
 				if(D_00E045E4 == WM_MAINSTATE_1)
 					C_00767540();
-				C_0074E633(D_00DFC480 - (D_00DFC480 == 1));//render sky gradation?
+				C_0074E633(D_00DFC480 - (D_00DFC480 == 1));//[local]render sky gradation?
 			}
 			//-- --
 		}
@@ -970,11 +979,12 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 			C_00767039(pForDispatcher, pForField, pForBattle);
 			if(*pForDispatcher == 1) {
 				C_007538C9(3);//wm:start something(unused)?
-				C_0074FBCA();
+				C_0074FBCA();//[local]
 			}
 			C_0075E683();//wm:stop sfx and music?
 			if(D_00E045E4 == WM_MAINSTATE_9)
 				D_00DE69DC = 1;
+			//-- --
 			D_00DE69E0 = 0;
 		}
 		//-- --
@@ -983,6 +993,7 @@ int C_0074DB8C(int *pForDispatcher/*bp08*/, int *pForField/*bp0c*/, int *pForBat
 	return C_0074C9A5();//wm:get backbuffer index[unused]?
 }
 
+//[local]
 void C_0074E1E9(short bp08) {
 	struct {
 		int _ocal_10;
@@ -992,8 +1003,8 @@ void C_0074E1E9(short bp08) {
 		int _ocal_5[5];
 	}lolo;
 
-	D_00DFC4F0[0].f_4070 = &(D_00E2D5FC[0]);
-	D_00DFC4F0[1].f_4070 = &(D_00E2D5FC[0xd00]);
+	D_00DFC4F0[0].f_4070 = &(D_00E2D5FC[0]);//[0x801bd800]
+	D_00DFC4F0[1].f_4070 = &(D_00E2D5FC[0xd00]);//[0x801de000]
 	//-- underwater/snowfield --
 	if(bp08 > 10)
 		D_00DFC488 = 0;
@@ -1012,7 +1023,7 @@ void C_0074E1E9(short bp08) {
 	if(D_00E045E8 > 1)
 		*(int *)D_00DE7420 = 0;
 	C_0075931B(C_0074CAEC(3/*"WM?.EV"*/, D_00E045E8), 0x7000, D_00DF5448, 0);//wmfile:read file(archive)
-	C_0075931B(/*00969B0C*/"mes", 0x1000, D_00E36118 + 8, 0);//wmfile:read file(archive)
+	C_0075931B(/*00969B0C*/"mes", 0x1000, D_00E36118.f_08, 0);//wmfile:read file(archive)
 	C_0075931B(/*00969B10*/"field.tbl", 0x600, D_00E37D30, 0);//wmfile:read file(archive)//0x80 * 0xc = 0x600
 	C_0075931B(/*00969B1C*/"atn.tbl", 0x200 * 2, D_00E37120, 0);//wmfile:read file(archive)
 	C_0075931B(/*00969B24*/"enc_w.bin", 0x8A0, &D_00DE6B78, 0);//wmfile:read file(archive)
@@ -1063,6 +1074,7 @@ void C_0074E1E9(short bp08) {
 	D_00E045F0 = 0;
 }
 
+//[local]
 void C_0074E48A() {
 	struct {
 		int j;//bp_0c
@@ -1079,34 +1091,35 @@ void C_0074E48A() {
 	C_00753F53();
 }
 
-void C_0074E5CB(void);//switch backbuffer?
+void C_0074E5CB(void);//[local]switch backbuffer?
 
+//[local]
 void C_0074E505() {
 	struct {
-		int local_2;
-		int local_1;
+		int dwScreenY;//local_2
+		int dwScreenX;//local_1
 	}lolo;
 
-	C_0074E5CB();//switch backbuffer?
+	C_0074E5CB();//[local]switch backbuffer?
 	psx_SetGeomScreen(some_world_obj.D_009699E0);
 	if(D_00DFC4A0) {//else 0074E58D
 		//-- earthquake effect --
 		if(D_00DE69D8 == 1) {
-			lolo.local_1 = (C_00753BE8() >> 6) - 2;
-			lolo.local_2 = D_00DE6B4C - 122 + (C_00753BE8() >> 6);
+			lolo.dwScreenX = (C_00753BE8() >> 6) - 2;
+			lolo.dwScreenY = D_00DE6B4C - 122 + (C_00753BE8() >> 6);
 		} else {
-			lolo.local_1 = ((C_00753BE8() >> 6) - 2) * 2;
-			lolo.local_2 = (D_00DE6B4C - 122 + (C_00753BE8() >> 6)) * 2;
+			lolo.dwScreenX = ((C_00753BE8() >> 6) - 2) * 2;
+			lolo.dwScreenY = (D_00DE6B4C - 122 + (C_00753BE8() >> 6)) * 2;
 		}
-		C_00661B68(lolo.local_1, lolo.local_2);//psx:set view x,y?
+		psx_SetGeomOffset_alt(lolo.dwScreenX, lolo.dwScreenY);
 	} else {
 		//-- normal --
-		lolo.local_2 = (D_00DE69D8 == 1)?D_00DE6B4C - 120:(D_00DE6B4C - 120) * 2;
-		C_00661B68(0, lolo.local_2);//psx:set view x,y?
+		lolo.dwScreenY = (D_00DE69D8 == 1)?D_00DE6B4C - 120:(D_00DE6B4C - 120) * 2;
+		psx_SetGeomOffset_alt(0, lolo.dwScreenY);
 	}
 }
 
-//switch backbuffer?
+//[local]switch backbuffer?
 void C_0074E5CB() {
 	D_00DE6A1C = !D_00DE6A1C;
 	D_00DE6A10 =
@@ -1115,10 +1128,10 @@ void C_0074E5CB() {
 	D_00DF543C = D_00DFC4F0[D_00DE6A1C].f_0000;
 }
 
-//render sky gradation?
+//[local]render sky gradation?
 void C_0074E633(int _p08) {
 	struct {
-		struct t_dx_rend_vertex_20 *local_6[4];
+//		struct t_dx_rend_vertex_20 *local_6[4];
 		struct t_wm_SkyPoly *local_2;
 		int local_1;
 	}lolo;
@@ -1129,13 +1142,13 @@ void C_0074E633(int _p08) {
 		lolo.local_1 = 0xfff;
 	//-- --
 	if(D_00DFC4AC) {
-		if(C_0066E272(1, D_00E2C3E8)) {
+		if(dx_spr_StartPolygon(1, D_00E2C3E8)) {
 			if(C_0074C969()) {//wm:get "isRendering"?
 				lolo.local_2 = C_007540E5();
-				MK_VERTEX_NOTEXTURE(&(D_00E2C3E8->f_70.asVertex[0]), lolo.local_6[3], lolo.local_2->f_00.x0, lolo.local_2->f_00.y0, 0.9999f, 1.0f, lolo.local_2->bgra0, 0xff000000);
-				MK_VERTEX_NOTEXTURE(&(D_00E2C3E8->f_70.asVertex[1]), lolo.local_6[2], lolo.local_2->f_00.x1, lolo.local_2->f_00.y1, 0.9999f, 1.0f, lolo.local_2->bgra1, 0xff000000);
-				MK_VERTEX_NOTEXTURE(&(D_00E2C3E8->f_70.asVertex[2]), lolo.local_6[1], lolo.local_2->f_00.x2, lolo.local_2->f_00.y2, 0.9999f, 1.0f, lolo.local_2->bgra2, 0xff000000);
-				MK_VERTEX_NOTEXTURE(&(D_00E2C3E8->f_70.asVertex[3]), lolo.local_6[0], lolo.local_2->f_00.x3, lolo.local_2->f_00.y3, 0.9999f, 1.0f, lolo.local_2->bgra3, 0xff000000);
+				MK_VERTEX_NOTEXTURE(D_00E2C3E8, 0, lolo.local_2->f_00.x0, lolo.local_2->f_00.y0, 0.9999f, 1.0f, lolo.local_2->bgra0, 0xff000000);
+				MK_VERTEX_NOTEXTURE(D_00E2C3E8, 1, lolo.local_2->f_00.x1, lolo.local_2->f_00.y1, 0.9999f, 1.0f, lolo.local_2->bgra1, 0xff000000);
+				MK_VERTEX_NOTEXTURE(D_00E2C3E8, 2, lolo.local_2->f_00.x2, lolo.local_2->f_00.y2, 0.9999f, 1.0f, lolo.local_2->bgra2, 0xff000000);
+				MK_VERTEX_NOTEXTURE(D_00E2C3E8, 3, lolo.local_2->f_00.x3, lolo.local_2->f_00.y3, 0.9999f, 1.0f, lolo.local_2->bgra3, 0xff000000);
 			}
 		}
 	}
@@ -1148,28 +1161,28 @@ struct t_wm_local_ta_08 {//size 8
 	/*07*/unsigned char f_07;//cycle speed parameter
 };
 
-//texture animation
+//[local]texture animation
 void C_0074E802(int _p08) {
 	struct {
 		int _ocal_5;
 		unsigned i;//local_4
 		int _ocal_3;
-		int *local_2;
+		int *local_2_unused;
 		struct t_wm_local_ta_08 *local_1;
 	}lolo;
 
 	lolo.local_1 = (struct t_wm_local_ta_08 *)(D_00DE7420 + 4);
 	for(lolo.i = 0; lolo.i < *(int *)D_00DE7420; lolo.i ++) {
-		lolo.local_2 = (int *)D_00DE7420 + (lolo.local_1->f_00 >> 2) + (lolo.local_1->f_04 >> 2) * (((unsigned)C_0040AC84() / lolo.local_1->f_07) % lolo.local_1->f_06);
-		//lolo.local_2 points to some unused texture/animation info.
+		lolo.local_2_unused = (int *)D_00DE7420 + (lolo.local_1->f_00 >> 2) + (lolo.local_1->f_04 >> 2) * (((unsigned)C_0040AC84() / lolo.local_1->f_07) % lolo.local_1->f_06);
+		//lolo.local_2_unused points to some unused texture/animation info.
 		D_00E2BBD8[D_0096B448[lolo.i]] = D_00E2C658[D_009699B0[lolo.i] + (((unsigned)C_0040AC84() / lolo.local_1->f_07) % lolo.local_1->f_06)];
 		lolo.local_1 ++;
 	}//end for
 }
 
-int C_0074F916(void);//get camera tilt?
+int C_0074F916(void);//[local]get camera tilt?
 
-//compute camera matrix?
+//[local]compute camera matrix?
 void C_0074E8CE(short wAngle/*bp08*/) {
 	struct {
 		DECL_struct_MATRIX(local_27);
@@ -1180,10 +1193,10 @@ void C_0074E8CE(short wAngle/*bp08*/) {
 		int dwTemp;//local_1
 	}lolo;
 
-	lolo.local_3.vx = C_0074F916();//get camera tilt?
+	lolo.local_3.vx = C_0074F916();//[local]get camera tilt?
 	lolo.local_3.vy =
 	lolo.local_3.vz = 0;
-	psx_RotMatrixXYZ(&lolo.local_3, &lolo.local_27);
+	psx_RotMatrix(&lolo.local_3, &lolo.local_27);
 	lolo.local_11.vx =
 	lolo.local_11.vy =
 	lolo.local_11.vz = 0;
@@ -1210,15 +1223,15 @@ void C_0074E8CE(short wAngle/*bp08*/) {
 	lolo.local_3.vx = D_00E37120[lolo.dwTemp] + 0x800;
 	lolo.local_3.vy = wAngle;
 	lolo.local_3.vz = 0;
-	psx_RotMatrixXYZ(&lolo.local_3, &lolo.local_27);
+	psx_RotMatrix(&lolo.local_3, &lolo.local_27);
 	lolo.local_3.vx =
 	lolo.local_3.vy = 0;
 	lolo.local_3.vz = D_00DE6B70;
-	psx_RotMatrixXYZ(&lolo.local_3, &lolo.local_19);
+	psx_RotMatrix(&lolo.local_3, &lolo.local_19);
 	psx_MulMatrix0(&lolo.local_19, &lolo.local_27, &D_00DFC448);
 }
 
-//controls update?
+//[local]controls update?
 void C_0074EA48() {
 	struct {//0xd0
 		//local_33 and above for compiler
@@ -1295,8 +1308,8 @@ void C_0074EA48() {
 				lolo.dwDeltaY = -lolo.dwDelta;
 				D_00DF5430 = 0x800;
 			} else {
-				lolo.dwDeltaX = (lolo.dwDeltaX * 3) >> 2;
-				lolo.dwDeltaY = (lolo.dwDelta * -3) >> 2;
+				lolo.dwDeltaX = (lolo.dwDeltaX * 3) >> 2;//75%
+				lolo.dwDeltaY = (lolo.dwDelta * -3) >> 2;//75%
 				D_00DF5430 += D_00DF5430 >> 1;
 			}
 		}
@@ -1305,8 +1318,8 @@ void C_0074EA48() {
 				lolo.dwDeltaY = lolo.dwDelta;
 				D_00DF5430 = 0;
 			} else {
-				lolo.dwDeltaX = (lolo.dwDeltaX * 3) >> 2;
-				lolo.dwDeltaY = (lolo.dwDelta * 3) >> 2;
+				lolo.dwDeltaX = (lolo.dwDeltaX * 3) >> 2;//75%
+				lolo.dwDeltaY = (lolo.dwDelta * 3) >> 2;//75%
 				D_00DF5430 -= D_00DF5430 >> 1;
 			}
 		}
@@ -1338,7 +1351,7 @@ void C_0074EA48() {
 
 			if(D_00DFC4B4 == 3 || D_00E045E8 == 2) {//else 0074F121
 				lolo.local_32 = ((lolo.dwInputMask & (lolo.dwStrafing?0xf000:PAD_05))?~0:0) & lolo.dwDelta;
-				D_00DE6A18 = /*lolo.local_40*/(D_00E045E8 == 2)?lolo.local_32:(D_00DE6A18 * 3 + lolo.local_32) >> 2;
+				D_00DE6A18 = /*lolo.local_40*/(D_00E045E8 == 2)?lolo.local_32:WM_ATTEN(D_00DE6A18, lolo.local_32, 2);
 				if(lolo.dwStrafing) {//else 0074F0FB
 					lolo.dwDeltaX = /*lolo.local_41*/(lolo.dwInputMask & PAD_LEFT)?-D_00DE6A18:(lolo.dwInputMask & PAD_RIGHT)?D_00DE6A18:0;
 					lolo.dwDeltaY = /*lolo.local_43*/(lolo.dwInputMask & PAD_UP)?-D_00DE6A18:(lolo.dwInputMask & PAD_DOWN)?D_00DE6A18:0;
@@ -1357,7 +1370,7 @@ void C_0074EA48() {
 			lolo.local_5.vx =
 			lolo.local_5.vz = 0;
 			lolo.local_5.vy = -D_00DFC484;
-			psx_RotMatrixXYZ(&lolo.local_5, &lolo.local_23);
+			psx_RotMatrix(&lolo.local_5, &lolo.local_23);
 			lolo.local_9.vx =
 			lolo.local_9.vy =
 			lolo.local_9.vz = 0;
@@ -1398,13 +1411,12 @@ void C_0074EA48() {
 			}
 			//-- highwind tilt --
 			if(D_00DFC4B4 == 3) {//else 0074F3F3
-				lolo.dwShift = ((/*lolo.local_46*/!(((C_00761F44() == 0 || inline_abs(D_00DE6B70) < 0x10) && lolo.local_02 == 0)) << 1) | (D_00DFC480 == 1)) + 3;//3~6
-				D_00DE6B70 = (
-					((1 << lolo.dwShift) - 1) * D_00DE6B70 +
-					lolo.local_02 +
-					(1 << (lolo.dwShift - 1))
-				) >> lolo.dwShift;
-				D_00E045E0 = (D_00E045E0 * 3 + lolo.dwVSpeed) >> 2;
+				lolo.dwShift = 3 + (
+					(/*lolo.local_46*/!((C_00761F44() == 0 || inline_abs(D_00DE6B70) < 0x10) && lolo.local_02 == 0) << 1) |
+					(D_00DFC480 == 1)
+				);//3~6
+				D_00DE6B70 = WM_ATTEN(D_00DE6B70, lolo.local_02 + (1 << (lolo.dwShift - 1)), lolo.dwShift);
+				D_00E045E0 = WM_ATTEN(D_00E045E0, lolo.dwVSpeed, 2);
 				C_00762F75(D_00E045E0 + 4, D_00DE6B70 << 2, -D_00DE6B70 << 1);//wm:set model tilt x,y,z?
 			}
 			//-- --
@@ -1485,21 +1497,18 @@ void C_0074EA48() {
 		C_0076296E();
 	}
 	if(D_00DFC4B4 != 3)
-		D_00DE6B4C = (D_00DE6B4C * 3 + D_00DF542C) >> 2;
+		D_00DE6B4C = WM_ATTEN(D_00DE6B4C, D_00DF542C, 2);
 	if(D_00DFC474 < D_00DFC484 - 0x800)
 		D_00DFC474 += 0x1000;
 	else if(D_00DFC474 > D_00DFC484 + 0x800)
 		D_00DFC474 -= 0x1000;
 	D_00DFC474 = /*lolo.local_51*/(3)?
-		/*lolo.local_50*/(D_00DFC480 == 1)?
-			(D_00DFC474 * 31 + D_00DFC484) >> 5:
-			(D_00DFC474 * 15 + D_00DFC484) >> 4:
-		/*lolo.local_52*/(D_00DFC480 == 1)?
-			(D_00DFC474 *  7 + D_00DFC484) >> 3:
-		(D_00DFC474 *  3 + D_00DFC484) >> 2
+		/*lolo.local_50*/(D_00DFC480 == 1)?WM_ATTEN(D_00DFC474, D_00DFC484, 5):WM_ATTEN(D_00DFC474, D_00DFC484, 4):
+		/*lolo.local_52*/(D_00DFC480 == 1)?WM_ATTEN(D_00DFC474, D_00DFC484, 3):WM_ATTEN(D_00DFC474, D_00DFC484, 2)
 	;
 }
 
+//[local]
 void C_0074F87D() {
 	D_00DE6B4C = /*local_1*/(D_00E045DC == 0)?
 		120 - ((D_00DE6A40 * 30) >> 8):
@@ -1510,7 +1519,7 @@ void C_0074F87D() {
 	D_00E045D8 = 5000 - ((D_00DE6A40 * 2500) >> 8);
 }
 
-//get camera tilt?
+//[local]get camera tilt?
 int C_0074F916() {
 	struct {
 		int local_11;
@@ -1537,7 +1546,7 @@ int C_0074F916() {
 				D_00DE6A40 = 0;
 			else if(D_00DE6A40 > 0x100)
 				D_00DE6A40 = 0x100;
-			C_0074F87D();
+			C_0074F87D();//[local]
 			C_00762798(&lolo.local_5);//wm:get model pos(2)?
 			C_00762802(&lolo.local_10);//wm:get model previous pos(2)?
 			lolo.local_6 = C_0076201E();
@@ -1555,13 +1564,14 @@ int C_0074F916() {
 	}
 	lolo.local_11 = /*lolo.local_13*/(D_00DE6A08 < 0 && D_00E045DC == 0)?0:D_00DFC4B4;
 	lolo.local_1 = /*lolo.local_14*/D_00DE6A0C?D_00DE6A0C:D_00969A58[lolo.local_11] + D_00DF5438;
-	D_00DFC468 = /*lolo.local_15*/(D_00DFC480 == 1)?(D_00DFC468 * 7 + lolo.local_1) >> 3:(D_00DFC468 * 3 + lolo.local_1) >> 2;
+	D_00DFC468 = /*lolo.local_15*/(D_00DFC480 == 1)?WM_ATTEN(D_00DFC468, lolo.local_1, 3):WM_ATTEN(D_00DFC468, lolo.local_1, 2);
 	lolo.local_1 = /*lolo.local_16*/D_00DFC47C?D_00DFC47C:D_00969A68[lolo.local_11];
-	D_00DFC478 = /*lolo.local_17*/(D_00DFC480 == 1)?(D_00DFC478 * 7 + lolo.local_1) >> 3:(D_00DFC478 * 3 + lolo.local_1) >> 2;
+	D_00DFC478 = /*lolo.local_17*/(D_00DFC480 == 1)?WM_ATTEN(D_00DFC478, lolo.local_1, 3):WM_ATTEN(D_00DFC478, lolo.local_1, 2);
 
 	return (D_00DE6A40 * ((D_00DE6A04 >> 5) + 1750) + (0x100 - D_00DE6A40) * D_00DFC468) >> 8;
 }
 
+//[local]
 void C_0074FBCA() {
 	if(D_00CC0888 == 1) {
 		C_006CC3E8();//compute party's weapon/armor/accessory/materia/... related stuff?
@@ -1570,8 +1580,9 @@ void C_0074FBCA() {
 	}
 }
 
-void C_0074FE84(void);//<empty>
+void C_0074FE84(void);//[local]<empty>
 
+//[local]
 void C_0074FBEC() {
 	struct VECTOR bp_10;
 
@@ -1611,8 +1622,8 @@ void C_0074FBEC() {
 						C_00767473(C_00762162());//wm:save location name?
 						C_00766ECB();
 						C_007538C9(3);//wm:start something(unused)?
-						C_0074FBCA();
-						C_0074FE84();//<empty>
+						C_0074FBCA();//[local]
+						C_0074FE84();//[local]<empty>
 						D_00E045EC = 1;
 						C_0075551A();//wm:render "extra layers"?
 					} else {
@@ -1620,8 +1631,8 @@ void C_0074FBEC() {
 						C_0075395E(3);//wm:stop something(unused)?
 						C_0074D438(1, 1);//wm:set enable something?
 						C_0076741C();
-						C_0074E48A();
-						C_0074E505();
+						C_0074E48A();//[local]
+						C_0074E505();//[local]
 						C_00755B70(0x10, 1);//wm:start fade in?
 						D_00E045E4 = WM_MAINSTATE_1;
 						D_00E045EC = 0;
@@ -1659,14 +1670,14 @@ void C_0074FBEC() {
 	}//end switch
 }
 
-//<empty>
+//[local]<empty>
 void C_0074FE84() {
 }
 
-//refresh camera "altitude"
+//[local]refresh camera "altitude"
 void C_0074FE89() {
 	if(D_00E045E4 == WM_MAINSTATE_1 && D_00E045E8 != 2) {
-		D_00DE6B6C = ((D_00DE6B6C * 7) + (D_00E37520 << 8)) >> 3;
+		D_00DE6B6C = WM_ATTEN(D_00DE6B6C, (D_00E37520 << 8), 3);
 		D_00DE6B58 = (D_00DE6B6C > 0x80);
 		D_00DE6B64 = /*local_1*/D_00DE6B58?D_00DE6B64 + 1:0;
 		if(D_00DF5440 != D_00DE6B58) {

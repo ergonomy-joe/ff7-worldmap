@@ -4,7 +4,7 @@
 	decompiled by ergonomy_joe in 2018
 */
 
-#include "ff7.h"
+#include "../ff7.h"
 ////////////////////////////////////////
 const char D_007B64A0[] = FF7_REG_PATH;
 const char D_007B64D0[] = FF7_REG_PATH "\\1.00\\Graphics";
@@ -15,6 +15,11 @@ const char D_007B6530[] = "Mode";
 const char D_007B6538[] = "Options";
 const char D_007B6540[] = "SSI_DEBUG";
 ////////////////////////////////////////
+//NOTE: when declaring in an array instead of
+// a constant string in the code, we fix a
+// padding problem during the link phase.
+char D_007BA738[] = "SHOWMETHEAPPLOG";
+////////////////////////////////////////
 struct t_config_local {//size 0x124, or more?
 	/*000*/unsigned char f_00[0x10];//"DD_GUID"
 	/*010*/int dwHasDD_GUID;
@@ -24,7 +29,7 @@ struct t_config_local {//size 0x124, or more?
 	/*120*/int dwOptions;
 };
 ////////////////////////////////////////
-int D_009A054C;//not in this module:should be extern?
+extern int D_009A054C;//not in this module:should be extern?
 ////////////////////////////////////////
 //get SSI_DEBUG option
 int C_004067A0() {
@@ -40,7 +45,7 @@ int C_004067A0() {
 	if(RegOpenKeyEx(HKEY_LOCAL_MACHINE, D_007B64A0, 0, KEY_QUERY_VALUE, &lolo.hKey) == 0) {
 		lolo.cbData = 0x10;
 		if(RegQueryValueEx(lolo.hKey, D_007B6540, 0, &lolo.dwType, (LPBYTE)lolo.local_68, &lolo.cbData) == 0) {
-			if(lolo.cbData == 0x10 && stricmp("SHOWMETHEAPPLOG", lolo.local_68) == 0)
+			if(lolo.cbData == 0x10 && _stricmp(D_007BA738, lolo.local_68) == 0)
 				lolo.dwResult = 1;
 		}
 		RegCloseKey(lolo.hKey);

@@ -5,7 +5,7 @@
 */
 #define __FF7FILE__ "C:\\FF7\\src\\wm\\wmfile.cpp"
 
-#include "ff7.h"
+#include "../ff7.h"
 #include "wm_data.h"
 ////////////////////////////////////////
 struct t_wmfile_14 {//size 0x14
@@ -919,16 +919,16 @@ int C_007592E0(int bp08) {
 //wmfile:read file(archive)
 int C_0075931B(const char *bp08, int bp0c, void *bp10, int _p14) {
 	struct {
-		char local_194[4];
-		char local_193[256];
-		char local_129[256];
+		char drive[_MAX_DRIVE]; char _ocal_194;
+		char dir[_MAX_DIR];//local_193
+		char ext[_MAX_EXT];//local_129
 		int local_65;
-		char local_64[256];
+		char fname[_MAX_FNAME];//local_64
 	}lolo;
 
-	_splitpath(bp08, lolo.local_194, lolo.local_193, lolo.local_64, lolo.local_129);
-	strcat(lolo.local_64, lolo.local_129);
-	lolo.local_65 = C_006759D2(lolo.local_64, ARCHIVE_05);//is_lib:get entry offset?
+	_splitpath(bp08, lolo.drive, lolo.dir, lolo.fname, lolo.ext);
+	strcat(lolo.fname, lolo.ext);
+	lolo.local_65 = C_006759D2(lolo.fname, ARCHIVE_05);//is_lib:get entry offset?
 	if(lolo.local_65) {
 		C_0067633E(lolo.local_65, 5, bp10, bp0c);//is_lib:load entry
 		return 0;
@@ -941,7 +941,7 @@ int C_0075931B(const char *bp08, int bp0c, void *bp10, int _p14) {
 int C_007593CD(const char *bp08, int bp0c, int bp10, void *bp14, int _p18) {
 	struct t_file_18 *local_1 = 0;
 
-	local_1 = file_open(0, bp08);
+	local_1 = file_open(0/*READ*/, bp08);
 	if(local_1) {
 		file_lseek(local_1, bp0c);
 		file_read(bp10, bp14, local_1);
@@ -1006,7 +1006,7 @@ void C_0075942C(int bp08) {
 		lolo.bp_418.fScaling = D_00E2C808[lolo.i].f_38;
 		//
 		//-- --
-		lolo.bp_418.dwRSDFlags = RSD_02000000 | RSD_00100000;
+		lolo.bp_418.dwRSDFlags = RSD_25 | RSD_20;
 		if(bp08 == 0xb) {
 			if(lolo.i == 1 || lolo.i == 2 || lolo.i == 4) {
 				lolo.bp_418.f_58 |= 1;//palette related flag
@@ -1020,7 +1020,7 @@ void C_0075942C(int bp08) {
 			lolo.bp_418.f_30 = 0;
 		//-- north crater barrier? --
 		if(strcmp(D_00E2BBD0[lolo.i].f_00, "barrier") == 0) {
-			C_00674659(0, &lolo.bp_418);//rsd:set blend mode?
+			C_00674659(BLEND_MODE_0, &lolo.bp_418);//rsd:set blend mode?
 			D_00E2C808[lolo.i].dwIsTransparent = 1;
 		} else {
 			D_00E2C808[lolo.i].dwIsTransparent = 0;
@@ -1033,7 +1033,7 @@ void C_0075942C(int bp08) {
 			C_00693E0D(1, lolo.bp_3a4);//plytopd:set skeleton "active"?
 			D_00E2C808[lolo.i].f_40 = lolo.bp_3a4;
 			D_00E2C808[lolo.i].f_24 = 0;
-			C_00695945(&(D_00E2C808[lolo.i].f_44));
+			C_00695945(&(D_00E2C808[lolo.i].f_44));//plytopd:reset struct
 			D_00E2C808[lolo.i].f_3c = (struct t_animationHeader **)mem_malloc(D_00E2BBD0[lolo.i].bAnimationCount * sizeof(struct t_animationHeader *), __FF7FILE__, 0x115);
 			D_00E2C808[lolo.i].bAnimationCount = D_00E2BBD0[lolo.i].bAnimationCount;
 			for(lolo.j = 0; lolo.j < D_00E2BBD0[lolo.i].bAnimationCount; lolo.j ++) {
@@ -1104,7 +1104,7 @@ void C_00759A65(int dwModelId/*bp08*/) {
 		lolo.bp_418.fScaling = D_00E2C430[lolo.i].f_38;
 		D_00E2C430[lolo.i].dwIsTransparent = 0;
 		//-- --
-		lolo.bp_418.dwRSDFlags = RSD_02000000 | RSD_00100000;
+		lolo.bp_418.dwRSDFlags = RSD_25 | RSD_20;
 		lolo.bp_418.f_30 = D_00E360F8;
 		//
 		//
@@ -1131,7 +1131,7 @@ void C_00759A65(int dwModelId/*bp08*/) {
 			C_00693E0D(1, lolo.bp_3a4);//plytopd:set skeleton "active"?
 			D_00E2C430[lolo.i].f_40 = lolo.bp_3a4;
 			D_00E2C430[lolo.i].f_24 = 0;
-			C_00695945(&(D_00E2C430[lolo.i].f_44));
+			C_00695945(&(D_00E2C430[lolo.i].f_44));//plytopd:reset struct
 			D_00E2C430[lolo.i].f_3c = (struct t_animationHeader **)mem_malloc(D_00E2D160[lolo.i].bAnimationCount * sizeof(struct t_animationHeader *), __FF7FILE__, 0x19a);
 			D_00E2C430[lolo.i].bAnimationCount = D_00E2D160[lolo.i].bAnimationCount;
 			for(lolo.j = 0; lolo.j < D_00E2D160[lolo.i].bAnimationCount; lolo.j ++) {
@@ -1167,7 +1167,7 @@ void C_00759EEA() {
 			D_00E2C808[lolo.i].f_40 = 0;
 			for(lolo.j = 0; lolo.j < D_00E2BBD0[lolo.i].bAnimationCount; lolo.j ++) {
 				if(D_00E2C808[lolo.i].f_3c[lolo.j]) {
-					C_00691E8E(D_00E2C808[lolo.i].f_3c[lolo.j]);//".A":release?
+					C_00691E8E(D_00E2C808[lolo.i].f_3c[lolo.j]);//plytopd:".A":release?
 					D_00E2C808[lolo.i].f_3c[lolo.j] = 0;
 				}
 			}
@@ -1191,7 +1191,7 @@ void C_0075A01D() {
 			D_00E2C430[lolo.i].f_40 = 0;
 			for(lolo.j = 0; lolo.j < D_00E2D160[lolo.i].bAnimationCount; lolo.j ++) {
 				if(D_00E2C430[lolo.i].f_3c[lolo.j]) {
-					C_00691E8E(D_00E2C430[lolo.i].f_3c[lolo.j]);//".A":release?
+					C_00691E8E(D_00E2C430[lolo.i].f_3c[lolo.j]);//plytopd:".A":release?
 					D_00E2C430[lolo.i].f_3c[lolo.j] = 0;
 				}
 			}//end for
@@ -1202,6 +1202,7 @@ void C_0075A01D() {
 	}//end for
 }
 
+//[local]
 int C_0075A150(int bp08) {
 	int bp_04;
 
@@ -1228,7 +1229,7 @@ int C_0075A150(int bp08) {
 	return bp_04;
 }
 
-void C_0075A5D5(int);//wmfile:init textures & models?
+void C_0075A5D5(int);//[local]init textures & models?
 
 //wmfile:secure init?
 void C_0075A1C6(int bp08) {
@@ -1241,14 +1242,14 @@ void C_0075A1C6(int bp08) {
 
 	lolo.local_1 = 0;
 	lolo.local_4 = 0;
-	lolo.local_3 = C_0075A150(bp08);
+	lolo.local_3 = C_0075A150(bp08);//[local]
 	lolo.local_2 = C_00676578();
 	C_0067453A(0);//rsd:set "use PSX resources" flag
 	if(D_0096B414 != (lolo.local_3 & 0xf)) {//else 0075A273
 		if(D_00E2C420)
 			C_0075A921();//wmfile:clean textures & models?
 		D_0096B414 = lolo.local_3 & 0xf;
-		C_0075A5D5(lolo.local_3);//wmfile:init textures & models?
+		C_0075A5D5(lolo.local_3);//[local]init textures & models?
 		//-- --
 		if(D_00E360F4)
 			C_0075EACE();//wm:secure clean light(2)
@@ -1278,7 +1279,7 @@ void C_0075A283(int bp08) {
 	lolo.local_1 = C_00676578();
 	lolo.local_3 = 0;
 	lolo.local_5 = 0;
-	C_006745E6(4, &lolo.local_34);//rsd:init with blend mode?
+	C_006745E6(BLEND_MODE_4, &lolo.local_34);//rsd:init with blend mode?
 	lolo.local_34.f_40.dwUseArchive = 1;
 	lolo.local_34.f_40.dwArchiveId = ARCHIVE_05;
 	lolo.local_34.f_40.f_0c = 0;
@@ -1309,7 +1310,7 @@ void C_0075A283(int bp08) {
 		break;
 	}//end switch
 	lolo.local_34.f_2c |= 2;//LH/RH related?
-	C_00674659(4, &lolo.local_34);//rsd:set blend mode?
+	C_00674659(BLEND_MODE_4, &lolo.local_34);//rsd:set blend mode?
 	for(lolo.i = 0; lolo.i < D_00E2C420; lolo.i ++) {
 		if(!C_007592E0(lolo.i))//wmfile:texture is animated?
 			D_00E2BBD8[lolo.i] = C_006710AC(1, DX_SFX_TYPE_06, &lolo.local_34, lolo.local_2[lolo.i], lolo.local_1->f_910);//dx_sfx:alloc/create?
@@ -1319,7 +1320,7 @@ void C_0075A283(int bp08) {
 		lolo.local_2 = D_0096A150;
 		lolo.local_34.szDir = "";//00E2D1D0
 		lolo.local_34.f_2c |= 2;//LH/RH related?
-		C_00674659(4, &lolo.local_34);//rsd:set blend mode?
+		C_00674659(BLEND_MODE_4, &lolo.local_34);//rsd:set blend mode?
 		for(lolo.i = 0; lolo.i < 0x6c; lolo.i ++) {
 			lolo.local_3 = 0;
 			if(lolo.i < 0x28 && (lolo.i % 8))
@@ -1335,19 +1336,19 @@ void C_0075A283(int bp08) {
 			}
 		}//end for
 	} else if(bp08 == 3) {
-		C_006745E6(4, &lolo.local_34);//rsd:init with blend mode?
+		C_006745E6(BLEND_MODE_4, &lolo.local_34);//rsd:init with blend mode?
 		lolo.local_34.f_40.dwUseArchive = 1;
 		lolo.local_34.f_40.dwArchiveId = ARCHIVE_05;
 		lolo.local_34.f_40.f_0c = 0;
 		lolo.local_34.szDir = "";//00E2D1D4
-		C_00674659(1, &lolo.local_34);//rsd:set blend mode?
+		C_00674659(BLEND_MODE_1, &lolo.local_34);//rsd:set blend mode?
 		for(lolo.i = 0; lolo.i < 2; lolo.i ++) {
 			D_00E2C3F4[lolo.i + 1] = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_34, /*lolo.local_36*/(lolo.i == 0)?"snow4.tim":"snow5.tim", lolo.local_1->f_910);//dx_sfx:alloc/create?
 		}//end for
 	}
 }
 
-//wmfile:init textures & models?
+//[local]init textures & models?
 void C_0075A5D5(int bp08) {
 	struct {
 		const char *local_32;
@@ -1357,12 +1358,12 @@ void C_0075A5D5(int bp08) {
 	}lolo;
 
 	lolo.local_1 = C_00676578();
-	C_006745E6(4, &lolo.local_31);//rsd:init with blend mode?
+	C_006745E6(BLEND_MODE_4, &lolo.local_31);//rsd:init with blend mode?
 	lolo.local_31.f_40.dwUseArchive = 1;
 	lolo.local_31.f_40.dwArchiveId = ARCHIVE_05;
 	lolo.local_31.f_40.f_0c = 0;
 	lolo.local_31.szDir = "";//00E2D1D8
-	lolo.local_2 = 0;
+	lolo.local_2 = BLEND_MODE_0;
 	C_00674659(lolo.local_2, &lolo.local_31);//rsd:set blend mode?
 	if(bp08 & 0x80) {
 		lolo.local_32 = "midlmap2.tim";
@@ -1376,41 +1377,41 @@ void C_0075A5D5(int bp08) {
 	lolo.local_32 = "map.tim";
 	D_00E2C3E4 = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 	//-- layer for fade in/out --
-	lolo.local_31.f_70 |= SWRENDERFLAG_00004000;
+	lolo.local_31.f_70 |= SWRENDERFLAG_14;
 	D_00E2C3F4[0] = C_006710AC(1, DX_SFX_TYPE_08, &lolo.local_31, 0, lolo.local_1->f_910);//dx_sfx:alloc/create?
-	lolo.local_31.f_70 &= ~SWRENDERFLAG_00004000;
+	lolo.local_31.f_70 &= ~SWRENDERFLAG_14;
 	//-- --
 	lolo.local_31.f_2c |= 2;//LH/RH related?
-	C_00674659(1, &lolo.local_31);//rsd:set blend mode?
+	C_00674659(BLEND_MODE_1, &lolo.local_31);//rsd:set blend mode?
 	D_00E2C3E0 = C_006710AC(1, DX_SFX_TYPE_02, &lolo.local_31, 0, lolo.local_1->f_910);//dx_sfx:alloc/create?
 	//-- --
 	if(bp08 != 2) {
 		lolo.local_32 = "shadow.tim";
-		C_00674659(0, &lolo.local_31);//rsd:set blend mode?
+		C_00674659(BLEND_MODE_0, &lolo.local_31);//rsd:set blend mode?
 		D_00E2C400 = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 	}
 	//-- --
 	lolo.local_32 = "dfx.tim";
-	C_00674659(0, &lolo.local_31);//rsd:set blend mode?
+	C_00674659(BLEND_MODE_0, &lolo.local_31);//rsd:set blend mode?
 	D_00E2C404[0] = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 	lolo.local_32 = "dfx.tim";
-	C_00674659(1, &lolo.local_31);//rsd:set blend mode?
+	C_00674659(BLEND_MODE_1, &lolo.local_31);//rsd:set blend mode?
 	D_00E2C404[1] = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 	lolo.local_32 = "dfx.tim";
-	C_00674659(2, &lolo.local_31);//rsd:set blend mode?
+	C_00674659(BLEND_MODE_2, &lolo.local_31);//rsd:set blend mode?
 	D_00E2C404[2] = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 	lolo.local_32 = "dfx.tim";
-	C_00674659(3, &lolo.local_31);//rsd:set blend mode?
+	C_00674659(BLEND_MODE_3, &lolo.local_31);//rsd:set blend mode?
 	D_00E2C404[3] = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 	//-- --
 	if(bp08 == 0) {
 		lolo.local_32 = "midg.tim";
-		C_00674659(4, &lolo.local_31);//rsd:set blend mode?
+		C_00674659(BLEND_MODE_4, &lolo.local_31);//rsd:set blend mode?
 		D_00E2C414 = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 
 		D_00E2C3E8 = C_006710AC(1, DX_SFX_TYPE_0A, &lolo.local_31, 0, lolo.local_1->f_910);//dx_sfx:alloc/create?
 		lolo.local_32 = "wm_kumo.tim";
-		C_00674659(1, &lolo.local_31);//rsd:set blend mode?
+		C_00674659(BLEND_MODE_1, &lolo.local_31);//rsd:set blend mode?
 		D_00E2C3EC = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
 		lolo.local_32 = "meteo.tim";
 		D_00E2C3F0 = C_006710AC(1, DX_SFX_TYPE_0C, &lolo.local_31, lolo.local_32, lolo.local_1->f_910);//dx_sfx:alloc/create?
@@ -1463,18 +1464,22 @@ void C_0075A921() {
 	D_00E2C420 = 0;
 }
 
-int __0075AADD(const char *pFileName/*bp08*/, int _bp0c, void *bp10, void (*bp14)()) {
+//looks like "C_004192D9//smcdfile:load & inflate file?"
+int __0075AADD(const char *pPath/*bp08*/, int _bp0c, void *bp10, void (*bp14)()) {
 	struct {
 		void *local_2;
 		int dwSize;//local_1
 	}lolo;
 
-	lolo.local_2 = file_allocLoad(&lolo.dwSize, pFileName);
+	lolo.local_2 = file_allocLoad(&lolo.dwSize, pPath);
 	if(lolo.local_2) {
+		//
 		C_0041CF10((unsigned char *)lolo.local_2, (unsigned char *)bp10);//some inflate function?
 		if(bp14)
 			bp14();
 		mem_free(lolo.local_2, __FF7FILE__, 0x398);
+	//
+		//
 	}
 
 	return lolo.dwSize;

@@ -3,10 +3,12 @@
 	(c) 1997 Square
 	decompiled by ergonomy_joe in 2018
 */
-#include "ff7.h"
+#include "../ff7.h"
 
 const char D_007B6448[] = FF7_REG_PATH "\\1.00\\Graphics";
 const char D_007B6488[] = "Mode";
+
+int D_009A054C;//in this module?
 
 //Get "Graphics/Mode" Key
 int C_00404D80() {

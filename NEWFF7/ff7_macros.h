@@ -30,62 +30,89 @@
 #define FIX_DIV(a,b) (((a)<<0xc)/(b))
 #define FIX_MUL(a,b) (((a)*(b))>>0xc)
 ////////////////////////////////////////
-#define MK_VERTEX_0(p, vx, _x, _y, _z, _rhw, col, tx, ty) \
-			vx = p; \
-			vx->x = _x; \
-			vx->y = _y; \
-			vx->z = _z; \
-			vx->rhw = _rhw; \
-			vx->color.bgra = col; \
-			vx->tu = tx; \
-			vx->tv = ty;
+#define MK_VERTEX_NOTEXTURE_0(p, idx, _x, _y, _z, col) {       \
+	struct t_dx_rend_vertex_20 *vx = &(p->f_70.asVertex[idx]); \
+	vx->x = _x;                                                \
+	vx->y = _y;                                                \
+	vx->z = _z;                                                \
+	vx->color.bgra = col;                                      \
+}
 
-#define MK_VERTEX(p, vx, _x, _y, _z, _rhw, col, sp, tx, ty) \
-			vx = p; \
-			vx->x = _x; \
-			vx->y = _y; \
-			vx->z = _z; \
-			vx->rhw = _rhw; \
-			vx->color.bgra = col; \
-			vx->specular = sp; \
-			vx->tu = tx; \
-			vx->tv = ty;
+#define MK_VERTEX_NOTEXTURE_1(p, idx, _x, _y, _z, _rhw, col) { \
+	struct t_dx_rend_vertex_20 *vx = &(p->f_70.asVertex[idx]); \
+	vx->x = _x;                                                \
+	vx->y = _y;                                                \
+	vx->z = _z;                                                \
+	vx->rhw = _rhw;                                            \
+	vx->color.bgra = col;                                      \
+}
 
-#define MK_VERTEX_NOTEXTURE_0(p, vx, _x, _y, _z, col) \
-			vx = p; \
-			vx->x = _x; \
-			vx->y = _y; \
-			vx->z = _z; \
-			vx->color.bgra = col;
+#define MK_VERTEX_0(p, idx, _x, _y, _z, _rhw, col, tx, ty) {   \
+	struct t_dx_rend_vertex_20 *vx = &(p->f_70.asVertex[idx]); \
+	vx->x = _x;                                                \
+	vx->y = _y;                                                \
+	vx->z = _z;                                                \
+	vx->rhw = _rhw;                                            \
+	vx->color.bgra = col;                                      \
+	vx->tu = tx;                                               \
+	vx->tv = ty;                                               \
+}
 
-#define MK_VERTEX_NOTEXTURE_1(p, vx, _x, _y, _z, _rhw, col) \
-			vx = p; \
-			vx->x = _x; \
-			vx->y = _y; \
-			vx->z = _z; \
-			vx->rhw = _rhw; \
-			vx->color.bgra = col;
+#define MK_VERTEX_NOTEXTURE(p, idx, _x, _y, _z, _rhw, col, sp) { \
+	struct t_dx_rend_vertex_20 *vx = &(p->f_70.asVertex[idx]);   \
+	vx->x = _x;                                                  \
+	vx->y = _y;                                                  \
+	vx->z = _z;                                                  \
+	vx->rhw = _rhw;                                              \
+	vx->color.bgra = col;                                        \
+	vx->specular = sp;                                           \
+}
 
-#define MK_VERTEX_NOTEXTURE(p, vx, _x, _y, _z, _rhw, col, sp) \
-			vx = p; \
-			vx->x = _x; \
-			vx->y = _y; \
-			vx->z = _z; \
-			vx->rhw = _rhw; \
-			vx->color.bgra = col; \
-			vx->specular = sp;
+#define MK_VERTEX(p, idx, _x, _y, _z, _rhw, col, sp, tx, ty) { \
+	struct t_dx_rend_vertex_20 *vx = &(p->f_70.asVertex[idx]); \
+	vx->x = _x;                                                \
+	vx->y = _y;                                                \
+	vx->z = _z;                                                \
+	vx->rhw = _rhw;                                            \
+	vx->color.bgra = col;                                      \
+	vx->specular = sp;                                         \
+	vx->tu = tx;                                               \
+	vx->tv = ty;                                               \
+}
 
-#define MK_QUAD_2D_NOTEXTURE(p, vx, x, y, w, h, z, rhw, col, sp)     \
-	MK_VERTEX_NOTEXTURE(p,     vx[3], x,     y,     z, rhw, col, sp) \
-	MK_VERTEX_NOTEXTURE(p + 1, vx[2], x,     y + h, z, rhw, col, sp) \
-	MK_VERTEX_NOTEXTURE(p + 2, vx[1], x + w, y,     z, rhw, col, sp) \
-	MK_VERTEX_NOTEXTURE(p + 3, vx[0], x + w, y + h, z, rhw, col, sp)
+#define MK_VERTEX_NOTEX_F4(pF4, col, idx, p) {                                                   \
+	float fRHW = 1.0f / (pF4)->w;                                                                \
+	MK_VERTEX_NOTEXTURE_1(p, idx, (pF4)->x * fRHW, (pF4)->y * fRHW, (pF4)->z * fRHW, fRHW, col); \
+}
 
-#define MK_QUAD_2D(p, vx, x, y, w, h, z, rhw, col, sp, tx, ty, tw, th)       \
-	MK_VERTEX(p,     vx[3], x,     y,     z, rhw, col, sp, tx,      ty     ) \
-	MK_VERTEX(p + 1, vx[2], x,     y + h, z, rhw, col, sp, tx,      ty + th) \
-	MK_VERTEX(p + 2, vx[1], x + w, y,     z, rhw, col, sp, tx + tw, ty     ) \
-	MK_VERTEX(p + 3, vx[0], x + w, y + h, z, rhw, col, sp, tx + tw, ty + th)
+#define MK_VERTEX_0_F4(pF4, col, tx, ty, idx, p) {                                             \
+	float fRHW = 1.0f / (pF4)->w;                                                              \
+	MK_VERTEX_0(p, idx, (pF4)->x * fRHW, (pF4)->y * fRHW, (pF4)->z * fRHW, fRHW, col, tx, ty); \
+}
+
+#define MK_QUAD_2D_NOTEXTURE(x, y, w, h, z, rhw, col, sp, p) \
+	MK_VERTEX_NOTEXTURE(p, 0, x,     y,     z, rhw, col, sp) \
+	MK_VERTEX_NOTEXTURE(p, 1, x,     y + h, z, rhw, col, sp) \
+	MK_VERTEX_NOTEXTURE(p, 2, x + w, y,     z, rhw, col, sp) \
+	MK_VERTEX_NOTEXTURE(p, 3, x + w, y + h, z, rhw, col, sp)
+
+#define MK_QUAD_2D(x, y, w, h, z, rhw, col, sp, tx, ty, tw, th, p)   \
+	MK_VERTEX(p, 0, x,     y,     z, rhw, col, sp, tx,      ty     ) \
+	MK_VERTEX(p, 1, x,     y + h, z, rhw, col, sp, tx,      ty + th) \
+	MK_VERTEX(p, 2, x + w, y,     z, rhw, col, sp, tx + tw, ty     ) \
+	MK_VERTEX(p, 3, x + w, y + h, z, rhw, col, sp, tx + tw, ty + th)
+
+#define NEXT_POLYGON(p) (p)->f_70.asUnsignedChar += (p)->f_40
+
+#define NEXT_POLYGON_PAL(p)                \
+	(p)->f_70.asUnsignedChar += (p)->f_40, \
+	(p)->lpbCurPalette ++
+
+//NOTE: the fact that there is not () around pal
+// on the second line is very important
+#define SET_PALETTE(p,pal)         \
+	*((p)->lpbCurPalette) = (unsigned char)pal, \
+	(p)->dwLastPalette = (pal)
 ////////////////////////////////////////
 #define DX_DRAWPRIMITIVE_BIS(hr, lpd3dd2, pt, vtd, lpvt, vtcnt, flgs, app_ignored) \
 	do { \

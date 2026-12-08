@@ -6,7 +6,9 @@
 #ifndef __WM_DATA_H__
 #define __WM_DATA_H__
 
-#include "psx.h"
+#include "../07_FF7LIB/psx.h"
+////////////////////////////////////////
+#define WM_ATTEN(a,b,c) ((((1 << c) - 1) * a + b) >> c)
 ////////////////////////////////////////
 #define inline_abs(a) ((a)>0?(a):-(a))
 #define BIT_ISSET_2(mask,bit) (((mask)>>((bit)&0x1f))&1)
@@ -212,6 +214,18 @@ struct t_local_unknown_c0 {//size 0xc0
 	/*60*/struct t_wm_local_08 f_60[6];
 	/*90*/struct t_wm_local_30 f_90;//rendering infos for shadow
 };
+
+struct t_wm_mes_1008 {
+	//----
+	//Those first 8 bytes will be cast as a mock
+	// "struct t_script_20". Only field f_04
+	// will be accessed. Why only 8 bytes and not 32 ?
+	// Is this a previous version of the header?
+	//----
+	/*00*/char __00[8];
+	//-- --
+	/*08*/unsigned char f_08[0x1000];//"mes"
+};
 ////////////////////////////////////////
 extern int D_0096B414;//from wmfile?
 extern short D_0096B418[];
@@ -256,7 +270,7 @@ extern struct t_light_5ac *D_00E360F8;//light system(1)
 extern int D_00E3610C;
 extern struct t_wm_TerrainTriangle *D_00E36110;
 extern int *D_00E36114;
-extern unsigned char D_00E36118[/*8 + 0x1000*/];//"mes"
+extern struct t_wm_mes_1008 D_00E36118;//"mes"
 extern short D_00E37120[/*0x200*/];//"atn.tbl"
 extern int D_00E37520;
 extern int D_00E37524;//[undersea fog]distance threshold?
@@ -458,7 +472,7 @@ extern void C_0075EB1E(void);//wm:clean lights?
 extern void C_0075EB2D(int);//wm:change light params?
 extern void C_0075EE10(struct MATRIX *);//wm:set some global light color?
 //-- C_0075EE50.cpp --
-extern void C_0075EE50(void *);
+extern void C_0075EE50(struct t_wm_mes_1008 *);
 extern void C_0075EE86(int);
 extern void C_0075EEBB(short, short, short);
 extern int C_0075EF01(void);
